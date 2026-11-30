@@ -4,7 +4,7 @@ id: precice
 name: preCICE
 url: https://github.com/precice/precice
 org: preCICE (U. Stuttgart, TU Munich)
-last_commit: '2026-11-26'
+last_commit: '2026-11-30'
 license: LGPL-3.0
 code: C++
 disciplines: [aeroelastic]

@@ -4,7 +4,7 @@ id: jsbsim
 name: JSBSim
 url: https://github.com/JSBSim-Team/jsbsim
 org: JSBSim Team
-last_commit: '2026-11-27'
+last_commit: '2026-11-29'
 code: C++, Python
 disciplines: [flightsim]
 map: [flightsim, L0]
