@@ -4,7 +4,7 @@ id: eilmer
 name: Eilmer (GDTk)
 url: https://github.com/gdtk-uq/gdtk
 org: University of Queensland, Centre for Hypersonics
-last_commit: '2026-11-23'
+last_commit: '2026-11-29'
 license: GPL-3.0
 code: D, Lua
 disciplines: [cfd]

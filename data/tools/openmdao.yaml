@@ -4,7 +4,7 @@ id: openmdao
 name: OpenMDAO
 url: https://github.com/OpenMDAO/OpenMDAO
 org: NASA Glenn
-last_commit: '2026-11-23'
+last_commit: '2026-11-27'
 code: Python
 disciplines: [mdo]
 map: [mdo, L1]

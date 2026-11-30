@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.16.1 — 2026-11-30
+
+- Робот свежести: новые даты и статусы (12): ardupilot, eilmer, fluidx3d, jsbsim, kitemodels-jl, openmdao, openrocket, precice, px4, pybamm, tigl, tudat.
+
+- Freshness bot: new dates and statuses (12): ardupilot, eilmer, fluidx3d, jsbsim, kitemodels-jl, openmdao, openrocket, precice, px4, pybamm, tigl, tudat.
+
 ## 0.16.0 — 2026-11-28
 
 - Новый раздел «Порядок разработки» (data/process.yaml): этапы с воротами и уровнями готовности, четыре способа проверки, порядок доработки со списком влияния и критерием малого и большого изменения, карточка испытания, где авиация и море расходятся, 11 стандартов-источников с датой и доступом (NASA SP-2016-6105, SAE ARP4754B, ARP4761A, EIA-649C, 14 CFR 21.93, FAA AC 90-89C, IMO MSC.1/Circ.1592, TRL и др.); MCP-инструмент get_process (24 инструмента); термины TRL, список опасностей, управление конфигурацией.

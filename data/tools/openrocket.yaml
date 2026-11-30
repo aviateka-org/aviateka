@@ -4,7 +4,7 @@ id: openrocket
 name: OpenRocket
 url: https://github.com/openrocket/openrocket
 org: OpenRocket community (S. Niskanen and others)
-last_commit: '2026-11-25'
+last_commit: '2026-11-28'
 license: GPL-3.0
 code: Java
 disciplines: [flightsim, stability]
