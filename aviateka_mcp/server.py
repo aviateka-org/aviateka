@@ -376,10 +376,13 @@ def plan_design(aircraft_type: str, goal: str, lang: str = "ru") -> str:
 def main() -> None:
     if "--http" in sys.argv:
         port = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8000
+        # --host 0.0.0.0 для облака (Hugging Face Space, Docker); по умолчанию только этот компьютер.
+        # --host 0.0.0.0 for a cloud host (Hugging Face Space, Docker); default is this machine only.
+        host = sys.argv[sys.argv.index("--host") + 1] if "--host" in sys.argv else "127.0.0.1"
         try:
-            server.run("streamable-http", port=port)
-        except TypeError:                       # SDK 1.x takes port from settings
-            server.settings.port = port
+            server.run("streamable-http", host=host, port=port)
+        except TypeError:                       # SDK 1.x takes host and port from settings
+            server.settings.host, server.settings.port = host, port
             server.run("streamable-http")
     else:
         server.run("stdio")

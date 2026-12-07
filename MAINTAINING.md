@@ -54,3 +54,9 @@ grep -rl "aviateka-org.github.io/aviateka" --exclude-dir=.git . | xargs sed -i "
 3. **mcp.so** — форма «Submit» на сайте или обращение в их репозитории.
 
 The official MCP Registry updates itself on every release. Other directories are manual and they are what brings people and agents: Glama first (sign in with the maintainer's GitHub account listed in `glama.json`, Add Server), then awesome-mcp-servers (its bot requires the Glama link; entry line above), then mcp.so.
+
+## MCP без установки / Remote MCP (Hugging Face Space)
+
+Файлы Space лежат в `deploy/hf-space/` (Dockerfile и карточка). Создать Space типа Docker на аккаунте хранителя, загрузить оба файла — Space соберёт образ из PyPI и поднимет сервер на `/mcp`. После нового выпуска на PyPI нажать в настройках Space «Factory rebuild», чтобы подтянуть версию. Проверка: `npx @modelcontextprotocol/inspector` с адресом `https://<space-host>/mcp`.
+
+Space files are in `deploy/hf-space/`. Create a Docker Space on the maintainer's account and upload both files; it builds from PyPI and serves `/mcp`. After a PyPI release, use Factory rebuild in the Space settings.
