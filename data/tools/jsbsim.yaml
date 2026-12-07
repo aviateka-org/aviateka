@@ -18,9 +18,9 @@ use:
   ru: 'Тренажёр проекта: пролететь задачу руками, нелинейные режимы.'
   en: 'A project simulator: fly the mission by hand, nonlinear regimes.'
 sources:
-- https://jsbsim.sourceforge.net/JSBSim/classJSBSim_1_1FGMars.html
+- https://github.com/JSBSim-Team/jsbsim/blob/master/src/models/atmosphere/FGMars.h
 - https://wiki.flightgear.org/JSBSim_Buoyant_forces
-- https://jsbsim-team.github.io/jsbsim/classJSBSim_1_1FGRotor.html
+- https://github.com/JSBSim-Team/jsbsim/blob/master/src/models/propulsion/FGRotor.h
 - https://wiki.flightgear.org/Howto:Modelling_hydrodynamics_in_JSBSim
 mcp:
 - name: jsbsim-mcp
