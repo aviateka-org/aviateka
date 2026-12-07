@@ -86,6 +86,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}td,th{bord
 ul{padding-left:20px}li{margin:4px 0}main{overflow-wrap:anywhere}table{table-layout:fixed}td:last-child{width:2.5em}
 section+section{border-top:2px solid var(--line);margin-top:32px}
 footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+pre{background:var(--sea);padding:10px 12px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 @media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:8px}}"""
 
 
@@ -113,6 +114,15 @@ def page(cat, path, title, description, body, depth):
 """
 
 
+BADGE = ('<svg xmlns="http://www.w3.org/2000/svg" width="118" height="20" role="img" aria-label="Aviateka: listed">'
+         '<title>Aviateka: listed</title><linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/>'
+         '<stop offset="1" stop-opacity=".1"/></linearGradient><clipPath id="r"><rect width="118" height="20" rx="3" fill="#fff"/></clipPath>'
+         '<g clip-path="url(#r)"><rect width="63" height="20" fill="#555"/><rect x="63" width="55" height="20" fill="#1f6feb"/>'
+         '<rect width="118" height="20" fill="url(#s)"/></g><g fill="#fff" text-anchor="middle" '
+         'font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11"><text x="31.5" y="14">Aviateka</text>'
+         '<text x="89.5" y="14">listed</text></g></svg>')
+
+
 def write_api(cat, dist, by_tool_wf, by_tool_val):
     """api/index.json (оглавление), api/tools/<id>.json, api/workflows.json, api/gaps.json, api/validation.json.
     Агент без MCP берёт оглавление и одну-две карточки вместо всего data.json."""
@@ -127,6 +137,7 @@ def write_api(cat, dist, by_tool_wf, by_tool_val):
              "statuses": {k: v["en"] for k, v in cat["statuses"].items()},
              "tools": [{k: t.get(k) for k in keys} | {"summary": t["summary"]["en"]} for t in sorted(cat["tools"], key=lambda t: t["id"])]}
     dump("index.json", index)
+    open(os.path.join(dist, "badge.svg"), "w", encoding="utf-8").write(BADGE)
     for t in cat["tools"]:
         card = dict(t, workflows=[w["id"] for w in by_tool_wf.get(t["id"], [])],
                     validation=by_tool_val.get(t["id"], []), page=base + f"tools/{t['id']}.html",
@@ -167,12 +178,14 @@ def build(cat, dist):
                                 "stg": "Этапы проекта", "air": "Аппараты", "status": "Статус", "commit": "последний коммит",
                                 "lic": "Лицензия", "code": "Язык", "org": "Разработчик", "links": "Ссылки",
                                 "site": "Сайт или репозиторий", "src": "Источники", "val": "Сверка с опытом",
-                                "wf": "Входит в рабочие цепочки", "none": "не указана", "fix": "Предложить правку карточки"}),
+                                "wf": "Входит в рабочие цепочки", "none": "не указана", "fix": "Предложить правку карточки",
+                                "edit": "править файл карточки на GitHub"}),
                         ("en", {"use": "Use", "cav": "Caveats", "disc": "Discipline", "fid": "Fidelity level",
                                 "stg": "Design stages", "air": "Aircraft", "status": "Status", "commit": "last commit",
                                 "lic": "Licence", "code": "Language", "org": "Developer", "links": "Links",
                                 "site": "Website or repository", "src": "Sources", "val": "Validation against tests",
-                                "wf": "Used in workflows", "none": "not stated", "fix": "Suggest a correction to this card"})):
+                                "wf": "Used in workflows", "none": "not stated", "fix": "Suggest a correction to this card",
+                                "edit": "edit the card file on GitHub"})):
             status = st.get(t["status"], {}).get(lang, t["status"])
             if t.get("last_commit"):
                 status += f" ({L['commit']} {t['last_commit']})"
@@ -201,8 +214,15 @@ def build(cat, dist):
             wfs = by_tool_wf.get(t["id"], [])
             if wfs:
                 s.append(f"<h3>{L['wf']}</h3><ul>" + "".join(f"<li>{E(w['title'][lang])}: {E(w['goal'][lang])}</li>" for w in wfs) + "</ul>")
-            s.append(f'<p><a href="{E(fix_link(t))}">{L["fix"]}</a></p></section>')
+            edit = f"{repo}/edit/main/data/tools/{t['id']}.yaml"
+            s.append(f'<p><a href="{E(fix_link(t))}">{L["fix"]}</a> · <a href="{E(edit)}">{L["edit"]}</a></p></section>')
             sec.append("\n".join(s))
+        badge_md = f"[![Aviateka](https://aviateka-org.github.io/aviateka/badge.svg)]({base}tools/{t['id']}.html)"
+        sec.append('<section class="authors"><h3>Вы автор {0}? <span lang="en">/ Are you the author of {0}?</span></h3>'
+                   '<p>Карточку можно поправить по ссылкам выше. Значок для README — ссылка на эту страницу:'
+                   ' <span lang="en">Fix the card with the links above. A badge for your README, linking to this page:</span></p>'
+                   '<p><img src="../badge.svg" alt="Aviateka" width="118" height="20"></p>'
+                   '<pre><code>{1}</code></pre></section>'.format(E(t["name"]), E(badge_md)))
         title = f"{t['name']} — {t['summary']['ru']} | Авиатека"
         desc = f"{t['summary']['ru']} {t['summary']['en']}"
         path = f"tools/{t['id']}.html"
