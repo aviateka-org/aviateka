@@ -16,6 +16,12 @@ body:
 
       Drag files (tables, plots, inputs) into any field.
 - type: input
+  id: task
+  attributes:
+    label: Задача-эталон, если это она / Benchmark task, if it is one
+    description: 'id задачи: e387-re200k, wig-ombor-h0113, prop-apc10x7e — или пусто / task id, or leave empty'
+    placeholder: e387-re200k
+- type: input
   id: tool
   attributes:
     label: Программа и версия / Code and version

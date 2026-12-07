@@ -19,3 +19,19 @@ use:
 sources:
 - https://mdolab.engin.umich.edu/wiki/aircraft-design-software
 - https://dspace.lib.cranfield.ac.uk/handle/1826/20872
+mcp:
+- name: avl-mcp
+  url: https://github.com/rhyne1012/avl-mcp
+  author: rhyne1012
+  license: GPL-2.0-or-later
+  tools: 14
+  updated: '2026-10-25'
+  transport: [stdio]
+  needs:
+    ru: Исполняемый файл AVL 3.52, ставится отдельно; Python 3.11+. Автор проверял на macOS Apple Silicon и Ubuntu 24.04.
+    en: An AVL 3.52 executable installed separately; Python 3.11+. The author tested on macOS Apple Silicon and Ubuntu 24.04.
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: Расчёт по файлу геометрии, балансировка, проверка сетки на сходимость, серии расчётов. Ставится из репозитория.
+    en: Runs a geometry file, trims, checks mesh convergence, runs sweeps. Installs from the repository.

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml jsonschema
+      - run: pip install pyyaml jsonschema "mcp>=1.2"
       - name: Даты и ссылки / Dates and links
         run: python scripts/freshness.py --write --report freshness-report.md
       - name: Новая версия, если карточки изменились / New version if cards changed
@@ -34,10 +34,23 @@ jobs:
           python scripts/bump.py \
             --ru "Робот свежести: новые даты и статусы ($n): $names." \
             --en "Freshness bot: new dates and statuses ($n): $names."
-      - name: Проверка данных / Data check
+      # Те же проверки, что в check.yml: запрос робота открывается, только если они прошли.
+      # Запросы от github-actions[bot] GitHub запускает лишь после ручного «Approve and run»;
+      # раз проверки уже пройдены здесь, это нажатие не обязательно.
+      # The same checks as check.yml: the bot opens its pull request only if they pass. GitHub runs workflows on
+      # github-actions[bot] pull requests only after a manual "Approve and run"; with the checks done here, that click is optional.
+      - name: Проверки как в check.yml / Checks as in check.yml
         run: |
           python scripts/build_catalog.py
           python scripts/build_catalog.py --check
+          python web/build_page.py
+          python tests/test_mcp.py
+          {
+            echo ""
+            echo "---"
+            echo "✅ Робот уже прогнал проверки из check.yml: данные, сборка сайта, сервер MCP. «Approve and run» нажимать не обязательно — можно сразу сливать."
+            echo "✅ The bot already ran the check.yml checks: data, site build, MCP server. \"Approve and run\" is optional — you can merge right away."
+          } >> freshness-report.md
       - name: Запрос на слияние / Pull request
         uses: peter-evans/create-pull-request@v7
         with:

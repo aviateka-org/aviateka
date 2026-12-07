@@ -24,3 +24,20 @@ caveat:
 sources:
 - https://github.com/techwinder/flow5/wiki
 - https://pypi.org/project/flow5ctl/
+mcp:
+- name: flow5ctl
+  url: https://pypi.org/project/flow5ctl/
+  author: 97kuek
+  license: Apache-2.0
+  tools: 13
+  updated: '2026-09-05'
+  transport: [stdio]
+  install: pip install flow5ctl
+  needs:
+    ru: Установленный flow5 (его пакетный режим без окон); проверка установки — flow5ctl doctor. Python 3.11+.
+    en: An installed flow5 (its headless batch engine); flow5ctl doctor checks the install. Python 3.11+.
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: Проект аппарата, профили, расчёт, балансировка, серии, графики, выгрузка. Дата — последний выпуск на PyPI; репозиторий, указанный в пакете, 7 декабря 2026 года не открылся без входа.
+    en: Craft design, airfoils, analysis, trim, sweeps, plots, export. The date is the last PyPI release; the repository named in the package did not open without signing in on 7 December 2026.

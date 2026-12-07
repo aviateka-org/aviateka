@@ -60,8 +60,10 @@ def _text(t: dict) -> str:
 
 
 def _brief(t: dict, lang: str) -> dict:
-    return L({k: t[k] for k in ("id", "name", "url", "status", "last_commit", "license", "disciplines", "fidelity", "aircraft", "summary", "use")}
-             | {"status_label": CAT["statuses"][t["status"]]}, lang)
+    b = {k: t[k] for k in ("id", "name", "url", "status", "last_commit", "license", "disciplines", "fidelity", "aircraft", "summary", "use")}
+    if t.get("mcp"):
+        b["mcp"] = [{k: m[k] for k in ("name", "url", "status", "tools")} for m in t["mcp"]]
+    return L(b | {"status_label": CAT["statuses"][t["status"]]}, lang)
 
 
 INSTRUCTIONS = (
@@ -72,6 +74,7 @@ INSTRUCTIONS = (
     "Statuses: active = code changed within 365 days; stale = older; unknown = date not checked. "
     "Licences marked null were not verified: check the repository. Calculators go through calculate(name, params): atmosphere, reynolds_mach, stall_speed, wing_loading, froude_model, cavitation, parachute_descent, buoyancy, rotor_hover, rocket_delta_v, entry_heating; calculate(name='help') lists their parameters. "
     "Covers flying craft of every kind: aircraft and rotorcraft, fabric craft and balloons, airships, seaplanes, WIG and hydrofoil craft, high-speed and entry vehicles, civil rockets; get_classifier shows the craft classes and how well each is covered. get_process gives a development and verification procedure for small teams (stages with gates, verification methods, the change procedure, a test card) built from NASA, SAE ARP4754B/4761A, EIA-649C, 14 CFR 21.93, FAA AC 90-89C and IMO sources. get_validation shows how well tools matched measurements. "
+    "Many tools have an MCP server of their own (XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim…): search_tools(has_mcp=True) lists them, get_tool shows how to install each, what it needs and how it was checked. "
     "get_changelog lists versions and what changed; how_to_contribute says how to send corrections and calculations. "
     "Pass lang='en' for English, default is Russian."
 )
@@ -98,11 +101,11 @@ def get_changelog(lang: str = "ru") -> dict:
 
 @server.tool()
 def search_tools(query: str = "", discipline: str = "", aircraft: str = "", stage: str = "", fidelity: str = "",
-                 include_stale: bool = True, lang: str = "ru", limit: int = 20) -> dict:
+                 include_stale: bool = True, has_mcp: bool = False, lang: str = "ru", limit: int = 20) -> dict:
     """Search open aircraft-design tools. query: free text in Russian or English (e.g. 'флаттер', 'propeller', 'low Reynolds').
     Filters take taxonomy ids: discipline (aero, airfoil, cfd, propulsion, stability, flightsim, sysid, structures, aeroelastic, mdo, geometry, hydro),
     aircraft (transport, ga, racer, glider, rc, uav, hale, evtol, rotorcraft, autogyro, compound, cyclocopter, hpa, flapping, wig, hydrofoil, seaplane, paraglider, hangglider, parachute, kite, balloon, airship, highspeed, reentry, rocket, planetary, hovercraft), stage (concept, preliminary, detail, test),
-    fidelity (L0, L1, L2, L3, EXP). Active tools come first."""
+    fidelity (L0, L1, L2, L3, EXP). has_mcp=True keeps only tools with an MCP server an agent can connect to run them. Active tools come first."""
     lang = _lang(lang)
     words = [w for w in re.split(r"\W+", query.lower()) if w]
     res = []
@@ -116,6 +119,8 @@ def search_tools(query: str = "", discipline: str = "", aircraft: str = "", stag
         if fidelity and fidelity not in t["fidelity"]:
             continue
         if not include_stale and t["status"] in ("stale", "legacy"):
+            continue
+        if has_mcp and not t.get("mcp"):
             continue
         text = _text(t)
         score = sum(text.count(w) for w in words) if words else 1
@@ -322,17 +327,27 @@ server.tool()(calculate)
 
 
 @server.tool()
-def get_validation(tool_id: str = "", quantity: str = "", lang: str = "ru") -> dict:
+def get_validation(tool_id: str = "", quantity: str = "", task: str = "", lang: str = "ru") -> dict:
     """Validation matrix: who computed what with which tool and how far it was from measurements (diff_pct, direction over/under).
     Filter by tool_id (catalog id) or quantity (CL, CD, Cm…). Each row names its source, the comparison case and caveats.
-    Use it before trusting a tool's absolute numbers."""
+    Use it before trusting a tool's absolute numbers. Benchmark tasks (one case with open test data that anyone can compute
+    and send in): the reply lists them; task=<id> gives the task in full and only the rows that answer it."""
     lang = _lang(lang)
-    rows = [v for v in CAT.get("validation", []) if (not tool_id or v.get("tool") == tool_id)]
+    tasks = CAT.get("tasks", [])
+    if task and task not in {t["id"] for t in tasks}:
+        raise ToolError("unknown task; use one of " + ", ".join(t["id"] for t in tasks))
+    rows = [v for v in CAT.get("validation", []) if (not tool_id or v.get("tool") == tool_id) and (not task or v.get("task") == task)]
     if quantity:
         q = quantity.lower()
         rows = [dict(v, points=[p for p in v["points"] if p["quantity"].lower() == q]) for v in rows]
         rows = [v for v in rows if v["points"]]
-    return L({"count": len(rows), "rows": rows, "how_to_add": _contribute_links()["calculation"]}, lang)
+    out = {"count": len(rows), "rows": rows, "how_to_add": _contribute_links()["calculation"]}
+    if task:
+        out["task"] = next(t for t in tasks if t["id"] == task)
+        out["how_to_add"] += "&task=" + task
+    else:
+        out["tasks"] = [{"id": t["id"], "title": t["title"], "entries": len(t["entries"])} for t in tasks]
+    return L(out, lang)
 
 
 def _contribute_links() -> dict:

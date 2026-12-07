@@ -17,3 +17,20 @@ summary:
 use:
   ru: Когда проект передаётся между командами и программами.
   en: When a design is passed between teams and programs.
+mcp:
+- name: tigl-mcp
+  url: https://github.com/cmudrc/tigl-mcp
+  author: cmudrc (Carnegie Mellon)
+  license: MIT
+  tools: 11
+  updated: '2026-10-28'
+  transport: [stdio, http]
+  install: pip install tigl-mcp
+  needs:
+    ru: Библиотека TiGL — своя или в контейнере; без неё запросы геометрии честно отвечают ошибкой, а не выдуманными числами. Python 3.12+.
+    en: The TiGL library, native or in a container; without it geometry queries return an error rather than made-up numbers. Python 3.12+.
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: Открытие и осмотр файла CPACS, параметры, выгрузка CAD и сетки. На PyPI лежит 0.2.0, в репозитории 0.4.0.
+    en: Opens and inspects a CPACS file, reads and sets parameters, exports CAD and meshes. PyPI has 0.2.0, the repository 0.4.0.

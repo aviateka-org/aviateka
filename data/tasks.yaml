@@ -1,0 +1,64 @@
+# Задачи-эталоны: один и тот же случай с открытыми опытными данными для любой программы.
+# Benchmark tasks: one case with open test data, for any code.
+# Присланные результаты становятся строками в validation.yaml с полем task: <id>.
+# Submitted results become rows in validation.yaml with task: <id>.
+# Опытные данные мы не копируем — даём ссылку на первоисточник: у наборов свои условия использования.
+# We do not copy the test data — we link the primary source: the datasets have their own terms.
+- id: e387-re200k
+  title:
+    ru: Профиль Eppler 387 при Re 200 000
+    en: Eppler 387 airfoil at Re 200,000
+  why:
+    ru: Малый Рейнольдс — область авиамоделей, БПЛА и лопастей малых винтов. Здесь пузырь ламинарного отрыва сильно меняет сопротивление, и программы расходятся сильнее всего.
+    en: Low Reynolds number is the realm of model aircraft, UAVs and small propeller blades. A laminar separation bubble changes the drag a lot here, and codes disagree most.
+  case:
+    ru: Профиль E387, Re 200 000, малая скорость (M ≈ 0), углы атаки от −2° до 10°, переход свободный.
+    en: E387 airfoil, Re 200,000, low speed (M ≈ 0), angle of attack −2° to 10°, free transition.
+  report:
+    ru: cl, cd и cm при α = 0°, 4° и 8°; максимум cl, если программа его даёт. Для каждой точки — расчёт, опыт и расхождение в процентах.
+    en: cl, cd and cm at α = 0°, 4° and 8°; cl_max if the code gives it. For each point — computed, measured and the mismatch in percent.
+  data:
+    ru: Продувки UIUC (Selig и McGranahan, 2004), с которыми они сверили данные трубы NASA LTPT; координаты профиля — там же.
+    en: UIUC tunnel tests (Selig and McGranahan, 2004), checked there against the NASA LTPT data; airfoil coordinates in the same source.
+  sources:
+  - https://m-selig.web.engr.illinois.edu/pubs/SeligMcGranahan-2004-AIAA-2004-1188.pdf
+  tools: [xfoil, xflr5, neuralfoil, aerosandbox, su2, openfoam]
+- id: wig-ombor-h0113
+  title:
+    ru: Модель экраноплана на воде, высота 0,113 хорды
+    en: Water-borne WIG craft model at 0.113 chord height
+  why:
+    ru: Крыло у самой воды — главная область экранопланов. Опытных данных мало, а программы ошибаются здесь в разы.
+    en: A wing right above the water is the core of WIG craft. Test data are scarce and codes can be off by a factor of two here.
+  case:
+    ru: Модель из диссертации Ombor (Ньюкасл, 2023), высота крыла 0,113 хорды, нулевая осадка, дифферент 0°, 2°, 4° и 6°.
+    en: The model from Ombor's thesis (Newcastle, 2023), wing height 0.113 chord, zero draught, trim 0°, 2°, 4° and 6°.
+  report:
+    ru: CL и CD при каждом дифференте — расчёт, опыт и расхождение в процентах.
+    en: CL and CD at each trim — computed, measured and the mismatch in percent.
+  data:
+    ru: Привязные модельные испытания и геометрия модели — в той же диссертации.
+    en: Captive model tests and the model geometry are in the same thesis.
+  sources:
+  - https://theses.ncl.ac.uk/jspui/bitstream/10443/6199/1/Ombor%20P%20G%202023.pdf
+  tools: [autowing, avl, openvsp, flow5, aerosandbox, xflr5]
+- id: prop-apc10x7e
+  title:
+    ru: Винт APC 10×7 Thin Electric в трубе
+    en: APC 10×7 Thin Electric propeller in a wind tunnel
+  why:
+    ru: Самый ходовой класс винтов для БПЛА. Программы на основе теории элемента лопасти обычно завышают КПД маленьких винтов — насколько, видно только по опыту.
+    en: The most common propeller class for UAVs. Blade-element codes usually over-predict the efficiency of small propellers — by how much shows only against tests.
+  case:
+    ru: Винт APC 10×7E, обороты ближе всего к 5000 в минуту из имеющихся в наборе, поступь J от 0,2 до 0,7.
+    en: APC 10×7E propeller, the speed closest to 5000 rpm in the dataset, advance ratio J from 0.2 to 0.7.
+  report:
+    ru: CT, CP и КПД при J = 0,3, 0,5 и 0,7 — расчёт, опыт и расхождение в процентах; какую геометрию лопасти брали.
+    en: CT, CP and efficiency at J = 0.3, 0.5 and 0.7 — computed, measured and the mismatch in percent; which blade geometry you used.
+  data:
+    ru: База винтов UIUC, том 1 (Brandt и Selig) — обдувка в трубе и обмер геометрии. Геометрию также даёт сам APC.
+    en: The UIUC Propeller Database, volume 1 (Brandt and Selig) — tunnel data and measured geometry. APC also publishes the geometry.
+  sources:
+  - https://m-selig.ae.illinois.edu/props/volume-1/propDB-volume-1.html
+  - https://www.apcprop.com/technical-information/file-downloads/
+  tools: [qprop, xrotor, crotor, ccblade, openprop, aerosandbox]

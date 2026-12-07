@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.18.0 — 2026-12-07
+
+- Карта серверов MCP: поле mcp в карточке (10 серверов для XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim; новая карточка aerospace-mcp), фильтр «есть сервер MCP» на сайте и search_tools(has_mcp=True), страница mcp-servers.html. Таблица сверки: 7 записей (было 2). Задачи-эталоны: E387 при Re 200 000, экраноплан у воды, винт APC 10×7E — get_validation(task=…), страница tasks.html. 10 страниц-ответов с разметкой FAQ. Лёгкий каталог для телефона lite.html (около 20 КБ). Три новых блокнота Colab: бесхвостка, квадрокоптер, парашют. Исправлены битые ссылки. Робот свежести сам прогоняет все проверки; робот статистики читает GoatCounter.
+
+- MCP server map: an mcp field on tool cards (10 servers for XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim; new aerospace-mcp card), a 'has an MCP server' filter on the site and search_tools(has_mcp=True), page mcp-servers.html. Validation matrix: 7 rows (was 2). Benchmark tasks: E387 at Re 200,000, a WIG model near water, the APC 10×7E propeller — get_validation(task=…), page tasks.html. 10 answer pages with FAQ markup. A light phone catalog, lite.html (about 20 KB). Three new Colab notebooks: flying wing, quadcopter, parachute. Broken links fixed. The freshness bot runs all checks itself; the stats bot reads GoatCounter.
+
 ## 0.17.1 — 2026-12-07
 
 - Робот свежести: новые даты и статусы (22): ardupilot, aviary, dafoam, eilmer, flow5, fluidx3d, jsbsim, kitemodels-jl, nasa-cea, openaerostruct, openmdao, openrocket, optvl, precice, pterasoftware, px4, pybamm, pynastran, rocketpy, sharpy, tigl, tudat.

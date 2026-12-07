@@ -90,9 +90,9 @@ pre{background:var(--sea);padding:10px 12px;border-radius:6px;white-space:pre-wr
 @media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:8px}}"""
 
 
-def page(cat, path, title, description, body, depth):
+def page(cat, path, title, description, body, depth, jsonld=None):
     up = "../" * depth
-    extra = head_extra(cat, "static", title, description, path)
+    extra = head_extra(cat, "static", title, description, path, jsonld)
     return f"""<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -104,7 +104,7 @@ def page(cat, path, title, description, body, depth):
 {extra}<style>{CSS}</style>
 </head>
 <body>
-<header><a class="brand" href="{up}index.html">Авиатека</a><a href="{up}catalog.html">Каталог / Catalog</a><a href="{up}tools/index.html">Все инструменты / All tools</a></header>
+<header><a class="brand" href="{up}index.html">Авиатека</a><a href="{up}catalog.html">Каталог / Catalog</a><a href="{up}tools/index.html">Все инструменты / All tools</a><a href="{up}mcp-servers.html">Серверы MCP / MCP servers</a><a href="{up}tasks.html">Задачи-эталоны / Benchmarks</a><a href="{up}q/index.html">Вопросы / Questions</a></header>
 <main>
 {body}
 </main>
@@ -135,7 +135,8 @@ def write_api(cat, dist, by_tool_wf, by_tool_val):
              "license": {"data": "CC-BY-4.0", "code": "MIT"},
              "card_url": base + "api/tools/{id}.json", "page_url": base + "tools/{id}.html",
              "statuses": {k: v["en"] for k, v in cat["statuses"].items()},
-             "tools": [{k: t.get(k) for k in keys} | {"summary": t["summary"]["en"]} for t in sorted(cat["tools"], key=lambda t: t["id"])]}
+             "mcp_url": base + "api/mcp.json",
+             "tools": [{k: t.get(k) for k in keys} | {"summary": t["summary"]["en"], "has_mcp": bool(t.get("mcp"))} for t in sorted(cat["tools"], key=lambda t: t["id"])]}
     dump("index.json", index)
     open(os.path.join(dist, "badge.svg"), "w", encoding="utf-8").write(BADGE)
     for t in cat["tools"]:
@@ -146,6 +147,162 @@ def write_api(cat, dist, by_tool_wf, by_tool_val):
     dump("workflows.json", cat["workflows"])
     dump("gaps.json", cat["gaps"])
     dump("validation.json", cat.get("validation", []))
+    dump("mcp.json", cat.get("mcp_servers", []))
+    dump("tasks.json", cat.get("tasks", []))
+    # лёгкий каталог для телефона / the light phone catalog (lite.html)
+    pick = lambda arr: [{"id": x["id"], "ru": x["name"]["ru"], "en": x["name"]["en"]} for x in arr]
+    dump("lite.json", {"version": cat["version"], "as_of": cat["as_of"],
+                       "aircraft": pick(cat["aircraft"]), "stages": pick(cat["stages"]),
+                       "statuses": [{"id": k, "ru": v["ru"], "en": v["en"]} for k, v in cat["statuses"].items()],
+                       "tools": [{"id": t["id"], "name": t["name"], "st": t["status"], "lc": t.get("last_commit"),
+                                  "d": t["disciplines"], "a": t["aircraft"], "s": t["stages"], "f": t["fidelity"],
+                                  "m": 1 if t.get("mcp") else 0, "sr": t["summary"]["ru"], "se": t["summary"]["en"]}
+                                 for t in sorted(cat["tools"], key=lambda t: t["name"].lower())]})
+
+
+def mcp_block(m, lang, L, st):
+    state = st.get(m["status"], {}).get(lang, m["status"])
+    rows = [(L["mneeds"], E(m["needs"][lang]))]
+    if m.get("install"):
+        rows.append((L["minst"], f"<code>{E(m['install'])}</code>"))
+    rows.append(("", E(f"{m['tools']} {L['mtools']} · {state}, {L['mupd']} {m['updated']} · {m['license']} · {m['author']} · {L['mchk'][m['checked']]} ({m['checked_on']})")))
+    note = f"<p>{E(m['note'][lang])}</p>" if m.get("note") else ""
+    dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
+    return f'<p><a href="{E(m["url"])}"><b>{E(m["name"])}</b></a></p>{note}<dl>{dl}</dl>'
+
+
+def write_question_pages(cat, dist):
+    """Страницы-ответы: заголовок — вопрос, под ним короткий ответ и всё, на что он опирается.
+    Answer pages: the heading is the question, then a short answer and everything it rests on."""
+    base = site_base(cat)
+    tools = {t["id"]: t for t in cat["tools"]}
+    wfs = {w["id"]: w for w in cat["workflows"]}
+    val = {v["id"]: v for v in cat.get("validation", [])}
+    gaps = {g["id"]: g for g in cat["gaps"]}
+    tasks = {t["id"]: t for t in cat.get("tasks", [])}
+    st = cat["statuses"]
+    os.makedirs(os.path.join(dist, "q"), exist_ok=True)
+    paths = []
+    for q in cat.get("questions", []):
+        secs = []
+        for lang, L in (("ru", {"tools": "Программы", "wf": "Цепочка", "check": "Проверка результата", "val": "Сверка с опытом",
+                                "task": "Задача-эталон", "gaps": "Чего пока нет", "links": "Ещё", "all": "Все вопросы"}),
+                        ("en", {"tools": "Tools", "wf": "Workflow", "check": "Acceptance check", "val": "Validation against tests",
+                                "task": "Benchmark task", "gaps": "What does not exist yet", "links": "More", "all": "All questions"})):
+            h = "h1" if lang == "ru" else "h2"
+            out = [f'<section lang="{lang}"><{h}>{E(q["q"][lang])}</{h}><p class="lead">{E(q["a"][lang])}</p>']
+            out.append(f"<h3>{L['tools']}</h3><ul>" + "".join(
+                f'<li><a href="../tools/{E(i)}.html">{E(tools[i]["name"])}</a> — {E(tools[i]["summary"][lang])} '
+                f'<span class="muted">· {E(st.get(tools[i]["status"], {}).get(lang, tools[i]["status"]))}'
+                + (" · MCP" if tools[i].get("mcp") else "") + "</span></li>" for i in q["tools"]) + "</ul>")
+            w = wfs.get(q.get("workflow"))
+            if w:
+                out.append(f"<h3>{L['wf']}: {E(w['title'][lang])}</h3><ol>" + "".join(
+                    f'<li><a href="../tools/{E(x["tool"])}.html">{E(tools[x["tool"]]["name"])}</a> — {E(x["what"][lang])}</li>' for x in w["steps"]) + "</ol>")
+                if w.get("check"):
+                    out.append(f"<p><b>{L['check']}.</b> {E(w['check'][lang])}</p>")
+            if q.get("validation"):
+                out.append(f"<h3>{L['val']}</h3><ul>" + "".join(
+                    f'<li>{E(val[i]["case"][lang])}: {E(val[i]["summary"][lang])} <a href="{E(val[i]["source"])}">↗</a></li>' for i in q["validation"]) + "</ul>")
+            if q.get("task"):
+                t = tasks[q["task"]]
+                out.append(f'<p><b>{L["task"]}.</b> <a href="../tasks.html#{E(t["id"])}">{E(t["title"][lang])}</a> — {E(t["report"][lang])}</p>')
+            if q.get("gaps"):
+                out.append(f"<h3>{L['gaps']}</h3><ul>" + "".join(f"<li>{E(gaps[g]['title'][lang])}</li>" for g in q["gaps"]) + "</ul>")
+            if q.get("links"):
+                out.append(f"<p><b>{L['links']}:</b> " + " · ".join(f'<a href="{E(u)}">{E(u)}</a>' for u in q["links"]) + "</p>")
+            out.append(f'<p><a href="index.html">{L["all"]}</a></p></section>')
+            secs.append("".join(out))
+        path = f"q/{q['id']}.html"
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": ["ru", "en"],
+              "mainEntity": [{"@type": "Question", "name": q["q"][l], "acceptedAnswer": {"@type": "Answer", "text": q["a"][l]}} for l in ("ru", "en")]}
+        open(os.path.join(dist, path), "w", encoding="utf-8").write(page(
+            cat, path, f"{q['q']['ru']} — {q['q']['en']} | Авиатека", q["a"]["ru"][:150] + " " + q["a"]["en"][:150], "".join(secs), 1, ld))
+        paths.append(path)
+    items = "".join(f'<li><a href="{E(q["id"])}.html">{E(q["q"]["ru"])}</a> <span class="muted" lang="en">/ {E(q["q"]["en"])}</span></li>'
+                    for q in cat.get("questions", []))
+    body = ('<h1>Частые вопросы <span class="muted" lang="en">/ Common questions</span></h1>'
+            '<p class="lead">Короткие ответы из карточек, цепочек и таблицы сверки. <span lang="en">Short answers built from the cards, workflows and validation matrix.</span></p>'
+            f"<ul>{items}</ul>")
+    open(os.path.join(dist, "q/index.html"), "w", encoding="utf-8").write(page(
+        cat, "q/index.html", "Частые вопросы / Common questions | Авиатека",
+        "Чем посчитать крыло экраноплана, чем заменить XFOIL, как посчитать винт и другие вопросы проектирования. "
+        "Common aircraft-design questions with short sourced answers.", body, 1))
+    return paths + ["q/index.html"]
+
+
+def write_tasks_page(cat, dist):
+    """Задачи-эталоны с ответами из таблицы сверки / benchmark tasks with their answers from the validation matrix."""
+    tools = {t["id"]: t for t in cat["tools"]}
+    val = {v["id"]: v for v in cat.get("validation", [])}
+    form = f"https://github.com/{cat['repo']}/issues/new?template=calculation.yml&task="
+    secs = []
+    for lang, L in (("ru", {"h": "Задачи-эталоны", "lead": "Один и тот же случай с открытыми опытными данными. Посчитайте его своей программой и пришлите цифры — результат встанет в таблицу сверки с вашим именем. Опытные данные мы не копируем: по ссылке — первоисточник со своими условиями использования.",
+                            "why": "Зачем", "case": "Случай", "rep": "Что прислать", "data": "Опыт", "tools": "Чем можно считать", "ans": "Ответы", "none": "Ответов пока нет — будьте первым.", "send": "Прислать расчёт"}),
+                    ("en", {"h": "Benchmark tasks", "lead": "One case with open test data. Compute it with your code and send the numbers — the result joins the validation matrix under your name. We do not copy the test data: the link goes to the primary source, which has its own terms.",
+                            "why": "Why", "case": "Case", "rep": "What to send", "data": "Test data", "tools": "Codes that can do it", "ans": "Answers", "none": "No answers yet — be the first.", "send": "Send a calculation"})):
+        h = "h1" if lang == "ru" else "h2"
+        out = [f'<section lang="{lang}"><{h}>{L["h"]}</{h}><p class="lead">{L["lead"]}</p>']
+        for t in cat.get("tasks", []):
+            srcs = " · ".join(f'<a href="{E(u)}">{E(u)}</a>' for u in t["sources"])
+            tl = ", ".join(f'<a href="tools/{E(x)}.html">{E(tools[x]["name"])}</a>' for x in t["tools"])
+            ans = "".join(f'<li>{E(tools[val[i]["tool"]]["name"] if val[i]["tool"] else val[i]["tool_name"])}: {E(val[i]["summary"][lang])} '
+                          f'<a href="{E(val[i]["source"])}">↗</a></li>' for i in t["entries"])
+            out.append(f'<h3 id="{E(t["id"])}">{E(t["title"][lang])}</h3><dl><dt>{L["why"]}</dt><dd>{E(t["why"][lang])}</dd>'
+                       f'<dt>{L["case"]}</dt><dd>{E(t["case"][lang])}</dd><dt>{L["rep"]}</dt><dd>{E(t["report"][lang])}</dd>'
+                       f'<dt>{L["data"]}</dt><dd>{E(t["data"][lang])} {srcs}</dd><dt>{L["tools"]}</dt><dd>{tl}</dd></dl>'
+                       f'<p><b>{L["ans"]}.</b></p>' + (f"<ul>{ans}</ul>" if ans else f'<p class="muted">{L["none"]}</p>')
+                       + f'<p><a href="{E(form + t["id"])}">{L["send"]}</a></p>')
+        out.append("</section>")
+        secs.append("".join(out))
+    path = "tasks.html"
+    open(os.path.join(dist, path), "w", encoding="utf-8").write(page(
+        cat, path, "Задачи-эталоны / Benchmark tasks | Авиатека",
+        "Три случая с открытыми опытными данными: профиль при малом Рейнольдсе, экраноплан у воды, малый винт. "
+        "Three cases with open test data: a low-Reynolds airfoil, a WIG model near water, a small propeller.", "".join(secs), 0))
+    return path
+
+
+def write_mcp_page(cat, dist):
+    """Страница-карта серверов MCP для самих программ / the map of MCP servers for the programs themselves."""
+    tools = {t["id"]: t for t in cat["tools"]}
+    st = cat["statuses"]
+    servers = cat.get("mcp_servers", [])
+    def rows(lang):
+        out = []
+        for m in servers:
+            progs = ", ".join(f'<a href="tools/{E(p)}.html">{E(tools[p]["name"])}</a>' for p in m["programs"])
+            state = st.get(m["status"], {}).get(lang, m["status"])
+            out.append(f'<tr><td><a href="{E(m["url"])}">{E(m["name"])}</a></td><td>{progs}</td><td>{m["tools"]}</td>'
+                       f'<td>{E(state)}, {E(m["updated"])}</td><td>{E(m["needs"][lang])}</td></tr>')
+        return "".join(out)
+    n = len(servers)
+    progs = sorted({p for m in servers for p in m["programs"]})
+    body = (f'<section lang="ru"><h1>Серверы MCP для авиационных программ</h1>'
+            f'<p class="lead">{n} серверов других авторов для {len(progs)} программ из каталога. Через них ИИ-агент сам запускает расчёт: '
+            f'строит поляру в XFOIL, правит геометрию в OpenVSP, считает AVL или SU2.</p>'
+            '<p>Авиатека подсказывает, чем считать и насколько верить результату. Эти серверы дают сам расчёт. Почти всем нужна '
+            'установленная программа — она указана в последнем столбце. Мы читали их код и пересчитали инструменты, но расчёты через '
+            'них не запускали. Если вы запускали — <a href="https://github.com/' + E(cat["repo"]) + '/issues/new/choose">напишите</a>, '
+            'отметим в карточке. Состояние: «живой» — код менялся за последний год.</p>'
+            '<table><tr><th>Сервер</th><th>Программа</th><th>Инструментов</th><th>Состояние</th><th>Что поставить</th></tr>' + rows("ru") + '</table>'
+            '<p>Подключить: команда установки и подробности — на странице программы. Сама Авиатека тоже сервер MCP: <code>uvx aviateka-mcp</code>, '
+            'а <code>search_tools(has_mcp=True)</code> отдаёт этот список агенту.</p></section>'
+            f'<section lang="en"><h2>MCP servers for aircraft-design programs</h2>'
+            f'<p class="lead">{n} servers by other authors for {len(progs)} programs in the catalog. Through them an AI agent runs the calculation '
+            'itself: an XFOIL polar, an OpenVSP geometry edit, an AVL or SU2 run.</p>'
+            '<p>Aviateka tells you what to compute with and how far to trust it; these servers do the computing. Almost all need the program '
+            'installed — see the last column. We read their code and counted their tools, but did not run calculations through them. If you have, '
+            '<a href="https://github.com/' + E(cat["repo"]) + '/issues/new/choose">tell us</a> and the card will say so. State: "active" means the code changed within a year.</p>'
+            '<table><tr><th>Server</th><th>Program</th><th>Tools</th><th>State</th><th>What to install</th></tr>' + rows("en") + '</table>'
+            '<p>Install commands and details are on each program page. Aviateka itself is an MCP server too: <code>uvx aviateka-mcp</code>; '
+            '<code>search_tools(has_mcp=True)</code> gives this list to an agent. JSON: <a href="api/mcp.json">api/mcp.json</a>.</p></section>')
+    path = "mcp-servers.html"
+    open(os.path.join(dist, path), "w", encoding="utf-8").write(page(
+        cat, path, "Серверы MCP для авиационных программ / MCP servers for aircraft-design programs | Авиатека",
+        f"{n} серверов MCP: XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim — что нужно поставить и живы ли. "
+        f"{n} MCP servers for aircraft-design programs: what each needs and whether it is alive.", body, 0))
+    return path
 
 
 def build(cat, dist):
@@ -179,13 +336,19 @@ def build(cat, dist):
                                 "lic": "Лицензия", "code": "Язык", "org": "Разработчик", "links": "Ссылки",
                                 "site": "Сайт или репозиторий", "src": "Источники", "val": "Сверка с опытом",
                                 "wf": "Входит в рабочие цепочки", "none": "не указана", "fix": "Предложить правку карточки",
-                                "edit": "править файл карточки на GitHub"}),
+                                "edit": "править файл карточки на GitHub", "mcp": "Сервер MCP — запуск агентом",
+                                "mtools": "инструментов", "mneeds": "Что поставить", "minst": "Установка", "mupd": "обновлён",
+                                "mchk": {"listed": "видели в каталоге", "code": "код прочитан, инструменты пересчитаны; расчёт через него не запускали", "run": "расчёт через него запускали"},
+                                "mall": "все серверы MCP"}),
                         ("en", {"use": "Use", "cav": "Caveats", "disc": "Discipline", "fid": "Fidelity level",
                                 "stg": "Design stages", "air": "Aircraft", "status": "Status", "commit": "last commit",
                                 "lic": "Licence", "code": "Language", "org": "Developer", "links": "Links",
                                 "site": "Website or repository", "src": "Sources", "val": "Validation against tests",
                                 "wf": "Used in workflows", "none": "not stated", "fix": "Suggest a correction to this card",
-                                "edit": "edit the card file on GitHub"})):
+                                "edit": "edit the card file on GitHub", "mcp": "MCP server — run it from an agent",
+                                "mtools": "tools", "mneeds": "What to install", "minst": "Install", "mupd": "updated",
+                                "mchk": {"listed": "seen in a directory", "code": "code read, tools counted; no calculation run through it", "run": "a calculation was run through it"},
+                                "mall": "all MCP servers"})):
             status = st.get(t["status"], {}).get(lang, t["status"])
             if t.get("last_commit"):
                 status += f" ({L['commit']} {t['last_commit']})"
@@ -205,6 +368,8 @@ def build(cat, dist):
             h = "h1" if lang == "ru" else "h2"
             s = [f'<section lang="{lang}">', f"<{h}>{E(t['name'])}</{h}>", f'<p class="lead">{E(t["summary"][lang])}</p>', f"<dl>{dl}</dl>",
                  f"<h3>{L['links']}</h3><ul><li>{L['site']}: <a href=\"{E(t['url'])}\">{E(t['url'])}</a></li></ul>"]
+            if t.get("mcp"):
+                s.append(f"<h3>{L['mcp']}</h3>" + "".join(mcp_block(m, lang, L, st) for m in t["mcp"]) + f'<p><a href="../mcp-servers.html">{L["mall"]}</a></p>')
             if srcs:
                 s.append(f"<h3>{L['src']}</h3><ul>{srcs}</ul>")
             vals = by_tool_val.get(t["id"], [])
@@ -254,7 +419,10 @@ def build(cat, dist):
     write_api(cat, dist, by_tool_wf, by_tool_val)
 
     # карта сайта / sitemap
-    urls = ["", "catalog.html"] + pages
+    pages.append(write_mcp_page(cat, dist))
+    pages.append(write_tasks_page(cat, dist))
+    pages += write_question_pages(cat, dist)
+    urls = ["", "catalog.html", "lite.html"] + pages
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{E(base + u)}</loc><lastmod>{cat['as_of']}</lastmod></url>" for u in urls]
     sm.append("</urlset>")
@@ -277,9 +445,18 @@ def build(cat, dist):
           f"- [Whole catalog as JSON]({base}data.json): tools, workflows, gaps, benchmarks, glossary, validation matrix (large)",
           f"- [Full text of every card]({base}llms-full.txt): the same content as Markdown",
           f"- [All tools]({base}tools/index.html): one static page per tool", "",
+          "## MCP servers for the programs themselves", "",
+          f"- [Common questions]({base}q/index.html): short answers built from the cards, workflows and validation matrix — "
+          + "; ".join(f"[{q['q']['en']}]({base}q/{q['id']}.html)" for q in cat.get("questions", [])),
+          f"- [Benchmark tasks]({base}tasks.html): three cases with open test data (low-Reynolds airfoil, WIG model near water, small propeller) — compute one with any code and send the numbers",
+          f"- [List of MCP servers]({base}mcp-servers.html) ([JSON]({base}api/mcp.json)): servers by other authors that let an agent run XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim and more; what each needs installed, its state, and how we checked it",
+          "",
           "## Runnable examples", "",
           f"- [Hydrofoil: section polar to cavitation onset (Colab)](https://colab.research.google.com/github/{cat['repo']}/blob/main/notebooks/01_hydrofoil_cavitation.ipynb)",
-          f"- [Wing near water: ground-effect lift and induced drag, checked against tests (Colab)](https://colab.research.google.com/github/{cat['repo']}/blob/main/notebooks/02_wig_ground_effect.ipynb)", "",
+          f"- [Wing near water: ground-effect lift and induced drag, checked against tests (Colab)](https://colab.research.google.com/github/{cat['repo']}/blob/main/notebooks/02_wig_ground_effect.ipynb)",
+          f"- [Flying wing: neutral point, CG and trim versus washout (Colab)](https://colab.research.google.com/github/{cat['repo']}/blob/main/notebooks/03_flying_wing_stability.ipynb)",
+          f"- [Quadcopter: hover power, propeller size and flight time (Colab)](https://colab.research.google.com/github/{cat['repo']}/blob/main/notebooks/04_quadcopter_hover.ipynb)",
+          f"- [Parachute: canopy size, descent and drift, gore pattern (Colab)](https://colab.research.google.com/github/{cat['repo']}/blob/main/notebooks/05_parachute.ipynb)", "",
           "## Contribute", "",
           f"- [Forms: new tool, correction, calculation, topic]({repo}/issues/new/choose)",
           f"- [Repository]({repo})", "",

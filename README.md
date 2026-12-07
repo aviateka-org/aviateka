@@ -2,7 +2,7 @@
 
 <!-- mcp-name: io.github.aviateka-org/aviateka -->
 
-[![PyPI](https://img.shields.io/pypi/v/aviateka-mcp?label=PyPI)](https://pypi.org/project/aviateka-mcp/) [![Проверка / Check](https://github.com/aviateka-org/aviateka/actions/workflows/check.yml/badge.svg)](https://github.com/aviateka-org/aviateka/actions/workflows/check.yml) [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/aviateka-mcp?label=PyPI)](https://pypi.org/project/aviateka-mcp/) [![Проверка / Check](https://github.com/aviateka-org/aviateka/actions/workflows/check.yml/badge.svg)](https://github.com/aviateka-org/aviateka/actions/workflows/check.yml) [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE-DATA.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE) [![aviateka MCP server](https://glama.ai/mcp/servers/aviateka-org/aviateka/badges/score.svg)](https://glama.ai/mcp/servers/aviateka-org/aviateka)
 
 **Открытая библиотека инструментов для проектирования летательных аппаратов всех видов: самолётов и винтокрылых, тканевых аппаратов и аэростатов, дирижаблей, гидросамолётов, экранопланов и судов на подводных крыльях, сверхзвуковых и спускаемых аппаратов, гражданских ракет.** Для людей — страница с картой, для ИИ-агентов — MCP-сервер. Данные на русском и английском.
 
@@ -10,6 +10,7 @@
 
 - О проекте / About: <https://aviateka-org.github.io/aviateka/>
 - Каталог / Catalog: <https://aviateka-org.github.io/aviateka/catalog.html>
+- Лёгкий каталог для телефона / Light catalog for phones: <https://aviateka-org.github.io/aviateka/lite.html>
 - Все инструменты списком / All tools as a list: <https://aviateka-org.github.io/aviateka/tools/>
 - Для ИИ-агентов / For AI agents: [llms.txt](https://aviateka-org.github.io/aviateka/llms.txt), [data.json](https://aviateka-org.github.io/aviateka/data.json), `uvx aviateka-mcp`, запись в [каталоге MCP](https://registry.modelcontextprotocol.io/v0/servers?search=aviateka) / [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=aviateka) entry `io.github.aviateka-org/aviateka`
 - Как помочь / Contribute: [CONTRIBUTING.md](CONTRIBUTING.md)
@@ -19,9 +20,12 @@
 
 | Раздел | Section | Где / Where |
 |---|---|---|
-| Карточки 113 открытых программ: аэродинамика, профили, винты, устойчивость, моделирование полёта, конструкция, аэроупругость, оптимизация, гидродинамика, раскрой ткани | Cards for 113 open tools across aero, airfoils, propulsion, stability, flight simulation, structures, aeroelasticity, MDO, hydrodynamics, fabric patterns | `data/tools/` |
+| Карточки 114 открытых программ: аэродинамика, профили, винты, устойчивость, моделирование полёта, конструкция, аэроупругость, оптимизация, гидродинамика, раскрой ткани | Cards for 114 open tools across aero, airfoils, propulsion, stability, flight simulation, structures, aeroelasticity, MDO, hydrodynamics, fabric patterns | `data/tools/` |
 | 32 рабочие цепочки: с чего начать и чем проверить | 32 workflows: where to start and how to check | `data/workflows.yaml` |
 | Таблица сверки: насколько программы совпали с опытом | Validation matrix: how well codes matched measurements | `data/validation.yaml` |
+| Серверы MCP для самих программ (XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim и др.): что поставить, жив ли, как проверен — [страница](https://aviateka-org.github.io/aviateka/mcp-servers.html) | MCP servers for the programs themselves: what to install, alive or not, how checked — [page](https://aviateka-org.github.io/aviateka/mcp-servers.html) | поле `mcp` в `data/tools/` |
+| Задачи-эталоны: три случая с открытыми опытными данными, ответы идут в таблицу сверки — [страница](https://aviateka-org.github.io/aviateka/tasks.html) | Benchmark tasks: three cases with open test data; answers join the validation matrix — [page](https://aviateka-org.github.io/aviateka/tasks.html) | `data/tasks.yaml` |
+| Частые вопросы с короткими ответами из каталога — [страницы](https://aviateka-org.github.io/aviateka/q/index.html) | Common questions with short answers from the catalog — [pages](https://aviateka-org.github.io/aviateka/q/index.html) | `data/questions.yaml` |
 | 24 пустые ниши с разметкой «окно» и «запрещено» | 24 gaps marked "window" or "forbidden" | `data/gaps.yaml` |
 | Эталонные цифры, термины, кейс «Стриж» | Reference numbers, glossary, the Strizh case | `data/` |
 | Классификатор летательных аппаратов: 9 ветвей, 34 листа, покрытие каталога по каждому, сквозные признаки, деление у ИКАО, FAA, EASA, РФ и ИМО | Craft classifier: 9 branches, 34 leaves, catalog coverage of each, facets, ICAO, FAA, EASA, Russian and IMO splits | `data/classifier.yaml` |
@@ -47,6 +51,9 @@
 |---|---|
 | Подводное крыло: поляра профиля (NeuralFoil) → скорость начала кавитации / Hydrofoil: section polar (NeuralFoil) → cavitation onset speed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/01_hydrofoil_cavitation.ipynb) |
 | Крыло у воды: прирост подъёмной силы и падение индуктивного сопротивления (вихревая решётка с зеркалом) и сверка с опытом / Wing near water: lift gain and induced-drag drop (mirror-image VLM), checked against tests | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/02_wig_ground_effect.ipynb) |
+| Бесхвостка: нейтральная точка, центровка и балансировка при разной крутке / Flying wing: neutral point, CG and trim versus washout | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/03_flying_wing_stability.ipynb) |
+| Квадрокоптер: мощность висения, диаметр винта и время полёта / Quadcopter: hover power, propeller size and flight time | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/04_quadcopter_hover.ipynb) |
+| Парашют: размер купола, снижение и снос, выкройка клина / Parachute: canopy size, descent and drift, gore pattern | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/05_parachute.ipynb) |
 
 ## MCP-сервер / MCP server
 

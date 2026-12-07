@@ -29,3 +29,35 @@ sources:
 - https://www.nasa.gov/reference/openvsp-vspaero-basics
 - https://www.icas.org/icas_archive/ICAS2022/data/papers/ICAS2022_0126_paper.pdf
 - https://blog.freecad.org/2024/07/30/forged-in-freecad-avian-hang-gliders/
+mcp:
+- name: openvsp-mcp (rhyne1012)
+  url: https://github.com/rhyne1012/openvsp-mcp
+  author: rhyne1012
+  license: MIT
+  tools: 18
+  updated: '2026-12-01'
+  transport: [stdio]
+  needs:
+    ru: OpenVSP 3.55.0 и VSPAERO 7.2.2 (пути в OPENVSP_BIN и VSPAERO_BIN); автор проверял на Ubuntu 24.04 и macOS ARM64.
+    en: OpenVSP 3.55.0 and VSPAERO 7.2.2 (paths in OPENVSP_BIN and VSPAERO_BIN); the author tested on Ubuntu 24.04 and macOS ARM64.
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: Поддерживаемая ветка исходного сервера. Создание и правка модели, расчёт VSPAERO, разбор результатов, пакетные расчёты. Ставится из репозитория.
+    en: The maintained fork of the original server. Builds and edits the model, runs VSPAERO, reads results, runs batches. Installs from the repository.
+- name: openvsp-mcp
+  url: https://github.com/Three-Little-Birds/openvsp-mcp
+  author: Three-Little-Birds
+  license: MIT
+  tools: 3
+  updated: '2025-11-12'
+  transport: [stdio]
+  install: uv pip install "git+https://github.com/Three-Little-Birds/openvsp-mcp.git"
+  needs:
+    ru: OpenVSP и VSPAERO (пути в OPENVSP_BIN и VSPAERO_BIN); автор проверял с 3.46.0 на macOS.
+    en: OpenVSP and VSPAERO (paths in OPENVSP_BIN and VSPAERO_BIN); the author tested 3.46.0 on macOS.
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: Исходный сервер — осмотр геометрии, правка параметров, расчёт VSPAERO. Больше года без изменений; живая ветка — rhyne1012.
+    en: The original server — inspect geometry, edit parameters, run VSPAERO. Unchanged for over a year; the live fork is rhyne1012.

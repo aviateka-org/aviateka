@@ -2,7 +2,7 @@
 # Fields are described in schema/tool.schema.json
 id: openprop
 name: OpenProp
-url: https://openprop.engineering.dartmouth.edu/files/Kravitz_MS_Thesis_2011.pdf
+url: https://openprop.engineering.dartmouth.edu/
 org: MIT / Dartmouth
 code: MATLAB
 disciplines: [propulsion]
@@ -16,3 +16,6 @@ summary:
 use:
   ru: Сверка соосной пары другим методом.
   en: Cross-checking a contra-rotating pair with another method.
+sources:
+- https://openprop.engineering.dartmouth.edu/
+- https://dspace.mit.edu/handle/1721.1/65309

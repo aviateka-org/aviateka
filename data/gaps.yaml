@@ -52,7 +52,7 @@ gaps:
     en: Fusion needs tens of expensive runs, not thousands.
   sources:
   - https://arxiv.org/abs/2511.21474
-  - https://hkxb.buaa.edu.cn/CN/abstract/article/1000-6893/21329
+  - https://doi.org/10.7527/S1000-6893.2026.33367
 - id: scaled-model-chain
   mark: window
   title:
@@ -172,7 +172,7 @@ gaps:
     ru: Производителей мало, а нужные программы немногочисленны и дороги; открытой мы не нашли.
     en: Makers are few and the useful tools are few and expensive; we found no open one.
   sources:
-  - https://dspace5old.zcu.cz/bitstream/11025/10628/1/Kubicek.pdf
+  - https://hdl.handle.net/11025/10628
 - id: seaplane-takeoff
   mark: window
   title:
@@ -314,7 +314,7 @@ gaps:
     ru: Нет открытой цепочки, где профиль на очень малых числах Рейнольдса, винт, атмосфера планеты и полёт связаны вместе.
     en: There is no open chain linking very-low-Reynolds airfoils, the rotor, the planet's atmosphere and flight.
   sources:
-  - https://jsbsim.sourceforge.net/JSBSim/classJSBSim_1_1FGMars.html
+  - https://github.com/JSBSim-Team/jsbsim/blob/master/src/models/atmosphere/FGMars.h
   - https://ntrs.nasa.gov/api/citations/20210023957/downloads/Mars-GRAM%20User%20Guide.pdf
 - id: hovercraft-design
   mark: window

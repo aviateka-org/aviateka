@@ -18,3 +18,20 @@ use:
   en: Reference for subsonic airfoil polars; for hydrofoils, minimum pressure for cavitation estimates.
 sources:
 - https://mdolab.engin.umich.edu/wiki/aircraft-design-software
+mcp:
+- name: xfoil-mcp
+  url: https://github.com/Three-Little-Birds/xfoil-mcp
+  author: Three-Little-Birds
+  license: MIT
+  tools: 1
+  updated: '2025-11-12'
+  transport: [stdio]
+  install: uv pip install "git+https://github.com/Three-Little-Birds/xfoil-mcp.git"
+  needs:
+    ru: Исполняемый файл XFOIL (путь в XFOIL_BIN); на Linux и macOS для сборки XFOIL нужны заголовки X11, автор предлагает Docker.
+    en: An XFOIL executable (path in XFOIL_BIN); building XFOIL on Linux and macOS needs X11 headers, the author suggests Docker.
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: Один инструмент — поляра профиля по углам атаки при заданном числе Рейнольдса.
+    en: One tool — an airfoil polar over an angle sweep at a given Reynolds number.

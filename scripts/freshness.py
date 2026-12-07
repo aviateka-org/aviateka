@@ -17,6 +17,15 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 GIT_HOSTS = ("github.com", "gitlab.com", "codeberg.org")
+# Сайты, которые обычно отвечают роботу 401/403/404/429, хотя страница жива: издательства, форумы, сайты-приложения.
+# 07.12.2026 так подтверждены software.nasa.gov (страница sBOOM жива при ответе 404) и bookboon.com (книга в поисковом индексе);
+# остальные внесены по типу сайта, каждую ссылку отдельно не открывали. Их ответы идут списком под катом, а не в таблицу проблем.
+# Hosts that usually answer robots with 401/403/404/429 although the page is alive: publishers, forums, single-page apps.
+# On 7.12.2026 this was confirmed for software.nasa.gov and bookboon.com; the rest are listed by site type, not opened one by one.
+ROBOT_HOSTILE = ("mdpi.com", "sciencedirect.com", "onlinelibrary.wiley.com", "doi.org", "core.ac.uk", "doaj.org",
+                 "escholarship.org", "informahealthcare.com", "content.iospress.com", "research.tudelft.nl",
+                 "eprints.soton.ac.uk", "wiki.flightgear.org", "rocketryforum.com", "rotaryforum.com",
+                 "engineeringmechanics.cn", "software.nasa.gov", "bookboon.com")
 UA = "aviateka-freshness/1.0 (+https://github.com/aviateka-org/aviateka)"
 
 
@@ -75,7 +84,7 @@ def collect_urls():
             urls.setdefault(u, set()).add(where)
     for p in glob.glob(os.path.join(DATA, "tools", "*.yaml")):
         t = yaml.safe_load(open(p, encoding="utf-8"))
-        for u in [t.get("url")] + (t.get("sources") or []):
+        for u in [t.get("url")] + (t.get("sources") or []) + [m.get("url") for m in t.get("mcp") or []]:
             add(u, f"tools/{t['id']}")
     g = yaml.safe_load(open(os.path.join(DATA, "gaps.yaml"), encoding="utf-8"))
     for x in g["gaps"]:
@@ -96,7 +105,7 @@ def main():
     meta = yaml.safe_load(open(meta_path, encoding="utf-8"))
     stale_days = meta["stale_days"]
 
-    jobs = {}
+    jobs, mcp_jobs = {}, []
     for p in sorted(glob.glob(os.path.join(DATA, "tools", "*.yaml"))):
         t = yaml.safe_load(open(p, encoding="utf-8"))
         if only and t["id"] not in only:
@@ -104,6 +113,10 @@ def main():
         r = repo_url(t.get("url"))
         if r:
             jobs[p] = (t, r)
+        for m in t.get("mcp") or []:
+            mr = repo_url(m.get("url"))
+            if mr:
+                mcp_jobs.append((p, t["id"], m, mr))
 
     changed, failed, status_moves = [], [], []
     with cf.ThreadPoolExecutor(8) as ex:
@@ -130,6 +143,22 @@ def main():
                     else:
                         text = re.sub(r"^(org:.*)$", rf"\1\nlast_commit: '{date}'", text, count=1, flags=re.M)
                     open(p, "w", encoding="utf-8").write(text)
+    # серверы MCP: дата в поле updated внутри списка mcp / MCP servers: the date sits in `updated` inside the mcp list
+    with cf.ThreadPoolExecutor(8) as ex:
+        res = list(ex.map(lambda j: last_commit(j[3]), mcp_jobs))
+    for (p, tid, m, mr), (date, e) in zip(mcp_jobs, res):
+        old = str(m.get("updated") or "") or None
+        if not date:
+            failed.append((f"{tid} · MCP {m['name']}", mr, (e or ["?"])[0]))
+            continue
+        if date != old:
+            changed.append((f"{tid} · MCP {m['name']}", old, date))
+            if write:
+                text = open(p, encoding="utf-8").read()
+                pat = r"(url: " + re.escape(m["url"]) + r"\n(?:[ \t]+[^\n]*\n)*?[ \t]+updated: )'?[0-9-]+'?"
+                text = re.sub(pat, lambda x: x.group(1) + f"'{date}'", text, count=1)
+                open(p, "w", encoding="utf-8").write(text)
+
     if write and not only:
         text = open(meta_path, encoding="utf-8").read()
         text = re.sub(r"^as_of:.*$", f"as_of: '{today.isoformat()}'", text, count=1, flags=re.M)
@@ -140,9 +169,14 @@ def main():
         urls = collect_urls()
         if only:
             urls = {u: w for u, w in urls.items() if any(x.split("/")[-1] in only for x in w)}
+        hostile = []
         with cf.ThreadPoolExecutor(8) as ex:
             for url, code, e in ex.map(check_link, urls):
                 if code is not None and code < 400:
+                    continue
+                host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
+                if code in (401, 403, 404, 429) and any(host == h or host.endswith("." + h) for h in ROBOT_HOSTILE):
+                    hostile.append(url)
                     continue
                 kind = ("битая / broken" if code in (404, 410) else
                         "закрыта для робота, проверить вручную / blocks robots, check by hand" if code in (401, 403, 429) else
@@ -150,7 +184,7 @@ def main():
                 bad_links.append((url, kind, ", ".join(sorted(urls[url]))))
 
     lines = [f"# Свежесть данных / Data freshness — {today.isoformat()}", "",
-             f"Проверено репозиториев / repositories checked: {len(jobs)}; новые даты / new dates: {len(changed)}; "
+             f"Проверено репозиториев / repositories checked: {len(jobs) + len(mcp_jobs)}; новые даты / new dates: {len(changed)}; "
              f"не удалось / failed: {len(failed)}; проблемные ссылки / link problems: {len(bad_links)}.", ""]
     if changed:
         lines += ["## Новые даты коммитов / New commit dates", "", "| Инструмент / Tool | Было / Was | Стало / Now |", "|---|---|---|"]
@@ -164,6 +198,10 @@ def main():
     if bad_links:
         lines += ["## Ссылки / Links", "", "| Ссылка / Link | Что / What | Где / Where |", "|---|---|---|"]
         lines += [f"| {u} | {k} | {w} |" for u, k, w in sorted(bad_links)] + [""]
+    if "--no-links" not in sys.argv and hostile:
+        lines += [f"Сайты, которые не пускают робота, но живы (список ROBOT_HOSTILE в scripts/freshness.py): {len(hostile)} ссылок. "
+                  f"Hosts that block robots but are alive: {len(hostile)} links.", "",
+                  "<details><summary>Список / List</summary>", ""] + [f"- {u}" for u in sorted(hostile)] + ["", "</details>", ""]
     lines += ["Ссылки, закрытые для робота, не обязательно битые: их стоит открыть руками.",
               "Links that block robots are not necessarily broken: open them by hand."]
     report = "\n".join(lines) + "\n"

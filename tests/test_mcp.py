@@ -35,6 +35,12 @@ async def main():
             r1 = payload(await p("search_tools", {"query": "флаттер"}))
             print("search 'флаттер':", [t["id"] for t in r1["tools"]])
             assert "loadskernel" in [t["id"] for t in r1["tools"]]
+            rm = payload(await p("search_tools", {"has_mcp": True, "lang": "en"}))
+            got = {t["id"] for t in rm["tools"]}
+            assert {"xfoil", "openvsp", "avl", "su2", "tigl", "aviary", "flow5", "jsbsim"} <= got, got
+            assert all(t["mcp"] for t in rm["tools"]), rm
+            ov = payload(await p("get_tool", {"tool_id": "openvsp", "lang": "en"}))
+            assert ov["mcp"][0]["needs"] and ov["mcp"][0]["checked"] in ("listed", "code", "run"), ov["mcp"]
             r2 = payload(await p("search_tools", {"discipline": "propulsion", "lang": "en"}))
             print("propulsion:", [t["id"] for t in r2["tools"]])
             r3 = payload(await p("get_tool", {"tool_id": "optvl", "lang": "en"}))
@@ -140,6 +146,9 @@ async def main():
             assert [l["id"] for l in heli["branches"][0]["leaves"]][1] == "helicopter"
             bad = await c("parachute_descent", {"mass_kg": 1.0})
             assert getattr(bad, "isError", False) or getattr(bad, "is_error", False), bad
+            tk = payload(await p("get_validation", {"task": "wig-ombor-h0113", "lang": "en"}))
+            assert tk["task"]["report"] and tk["count"] == 2 and "task=wig-ombor-h0113" in tk["how_to_add"], tk
+            assert len(payload(await p("get_validation", {}))["tasks"]) == 3
             va = payload(await p("get_validation", {"tool_id": "autowing", "quantity": "CL", "lang": "en"}))
             print("validation autowing CL:", [(x["at"], x["diff_pct"]) for x in va["rows"][0]["points"]])
             assert va["count"] == 1 and len(va["rows"][0]["points"]) == 4 and va["rows"][0]["points"][1]["direction"] == "over"

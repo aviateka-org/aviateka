@@ -1,0 +1,40 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: aerospace-mcp
+name: aerospace-mcp
+url: https://github.com/cheesejaguar/aerospace-mcp
+org: cheesejaguar
+last_commit: '2026-11-02'
+license: MIT
+code: Python, Rust
+disciplines: [aero, airfoil, propulsion, stability, flightsim]
+map: [aero, L1]
+fidelity: [L0, L1]
+stages: [concept]
+aircraft: [ga, transport, uav, rc, rocket]
+summary:
+  ru: Сервер MCP с 47 простыми расчётами — от вихревой решётки и винта до ракеты и орбит.
+  en: An MCP server with 47 simple calculations — from a vortex lattice and a propeller to rockets and orbits.
+use:
+  ru: Быстрые прикидки силами самого агента без отдельных программ — крыло, профиль, винт, энергия БПЛА, взлёт и посадка, траектория ракеты.
+  en: Quick estimates done by the agent itself with no separate programs — wing, airfoil, propeller, UAV energy, take-off and landing, rocket trajectory.
+caveat:
+  ru: Автор прямо пишет — для учёбы и исследований, не для навигации и не сертифицировано. Первый запуск качает около 300 МБ зависимостей.
+  en: The author states it is for education and research, not for navigation and not certified. The first launch downloads about 300 MB of dependencies.
+mcp:
+- name: aerospace-mcp
+  url: https://github.com/cheesejaguar/aerospace-mcp
+  author: cheesejaguar
+  license: MIT
+  tools: 47
+  updated: '2026-11-02'
+  transport: [stdio, http]
+  install: uvx aerospace-mcp
+  needs:
+    ru: Только пакеты Python, ставятся сами при запуске через uvx. Python 3.11+.
+    en: Python packages only, pulled in by uvx on first run. Python 3.11+.
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: Есть поиск по своим инструментам, чтобы агент не грузил все 47 описаний сразу.
+    en: Has a search over its own tools, so the agent need not load all 47 descriptions at once.

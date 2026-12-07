@@ -1,6 +1,6 @@
 # Раз в неделю: скачивания с PyPI (по дням и системам), запись в каталоге MCP, звёзды на GitHub.
 # Пишет только в ветку stats; main не трогает. Запускается до еженедельной сводки (08:45 по Бангкоку).
-# Weekly: PyPI downloads (daily, by OS), MCP Registry entry, GitHub stars. Writes only to the stats branch.
+# Weekly: PyPI downloads (daily, by OS), MCP Registry entry, GitHub stars, site visits (GoatCounter). Writes only to the stats branch.
 name: Статистика / Stats
 
 on:
@@ -30,6 +30,7 @@ jobs:
       - name: Сбор / Collect
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}   # пусто — посетители сайта пропускаются / empty = site visits skipped
         run: python scripts/collect_stats.py --out stats-branch/stats
       - name: Запись в ветку stats / Commit to the stats branch
         working-directory: stats-branch

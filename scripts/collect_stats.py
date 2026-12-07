@@ -9,6 +9,7 @@ Writes into --out (on GitHub this is the stats branch):
   pypi_daily.csv  date,without_mirrors,with_mirrors,linux,darwin,windows,unknown_os
   registry.csv    date,latest_version,status,versions
   repo.csv        date,stars,forks,watchers,open_issues
+  site.csv        date,pageviews_7d,top_pages — посетители сайта из GoatCounter, если задан GOATCOUNTER_TOKEN / site visits from GoatCounter
   latest.json     итог последних 7 дней для еженедельной сводки / last-7-days summary for the weekly digest
 
 PyPI хранит дневную статистику 180 дней, поэтому дни, которые уже есть, обновляются, новые дописываются.
@@ -21,6 +22,7 @@ SERVER = "io.github.aviateka-org/aviateka"
 REPO = os.environ.get("GITHUB_REPOSITORY", "aviateka-org/aviateka")
 UA = "aviateka-stats/1.0 (+https://github.com/aviateka-org/aviateka)"
 PYPI_COLS = ["date", "without_mirrors", "with_mirrors", "linux", "darwin", "windows", "unknown_os"]
+GOAT = os.environ.get("GOATCOUNTER_SITE", "aviateka")      # https://aviateka.goatcounter.com
 
 
 def arg(name, default=None):
@@ -103,6 +105,26 @@ def upsert(path, cols, new_rows):
     return sorted(by_date.values(), key=lambda r: r["date"])
 
 
+def site_row(total, hits, today):
+    """GoatCounter: просмотры за 7 дней и самые посещаемые страницы. Ответ разбирается мягко — формат API может меняться.
+    GoatCounter: pageviews over 7 days and the top pages. Parsed leniently — the API format may change."""
+    if total is None and hits is None:
+        return None
+    n = None
+    if isinstance(total, dict):
+        n = total.get("total", total.get("count"))
+    pages = []
+    for h in (hits or {}).get("hits", []) if isinstance(hits, dict) else []:
+        c = h.get("count")
+        if c is None:
+            c = sum(int(d.get("daily") or 0) for d in h.get("stats") or [])
+        pages.append({"path": h.get("path"), "count": c})
+    pages.sort(key=lambda x: -(x["count"] or 0))
+    if n is None and pages:
+        n = sum(x["count"] or 0 for x in pages)
+    return {"date": today, "pageviews_7d": n, "top_pages": json.dumps(pages[:10], ensure_ascii=False)}
+
+
 def week_summary(pypi, today):
     end = datetime.date.fromisoformat(today)
     start = (end - datetime.timedelta(days=7)).isoformat()
@@ -122,12 +144,22 @@ def main():
         s = arg("--samples", "tests/stats_samples")
         load = lambda n: json.load(open(os.path.join(s, n), encoding="utf-8")) if os.path.exists(os.path.join(s, n)) else None
         overall, system, listing, repo = load("overall.json"), load("system.json"), load("registry.json"), load("repo.json")
+        g_total, g_hits = load("goat_total.json"), load("goat_hits.json")
+        goat_token = "offline" if g_total or g_hits else None
     else:
         base = f"https://pypistats.org/api/packages/{PACKAGE}"
         overall = get_json(f"{base}/overall")
         system = get_json(f"{base}/system")
         listing = get_json("https://registry.modelcontextprotocol.io/v0/servers?search=aviateka&limit=100")
         repo = get_json(f"https://api.github.com/repos/{REPO}", token=os.environ.get("GITHUB_TOKEN"))
+        goat_token = os.environ.get("GOATCOUNTER_TOKEN")
+        g_total = g_hits = None
+        if goat_token:
+            end = datetime.date.fromisoformat(today)
+            q = f"start={(end - datetime.timedelta(days=7)).isoformat()}&end={end.isoformat()}"
+            g = f"https://{GOAT}.goatcounter.com/api/v0"
+            g_total = get_json(f"{g}/stats/total?{q}", token=goat_token)
+            g_hits = get_json(f"{g}/stats/hits?{q}&limit=20", token=goat_token)
 
     problems = []
     pypi = read_csv(os.path.join(out, "pypi_daily.csv"))
@@ -147,7 +179,16 @@ def main():
     else:
         problems.append("github")
 
+    site = None
+    if goat_token:
+        site = site_row(g_total, g_hits, today)
+        if site:
+            upsert(os.path.join(out, "site.csv"), ["date", "pageviews_7d", "top_pages"], [site])
+        else:
+            problems.append("goatcounter")
     latest = {"generated": today, "pypi_last_7_days": week_summary(pypi, today), "registry": reg, "repo": rr,
+              "site": (dict(site, top_pages=json.loads(site["top_pages"])) if site else
+                       None if goat_token else "нет токена GOATCOUNTER_TOKEN / no GOATCOUNTER_TOKEN secret"),
               "failed": problems,
               "note_ru": "unknown_os — сканеры и зеркала; людей ищи в linux/darwin/windows, и то не все они люди.",
               "note_en": "unknown_os = scanners and mirrors; people are in linux/darwin/windows, and not all of those."}
@@ -155,7 +196,7 @@ def main():
         json.dump(latest, f, ensure_ascii=False, indent=1)
     print(json.dumps(latest, ensure_ascii=False, indent=1))
     # Сеть подвела во всём — это ошибка; частичный сбор — нет. / Total failure is an error; partial is not.
-    sys.exit(1 if len(problems) == 3 else 0)
+    sys.exit(1 if {"pypistats", "registry", "github"} <= set(problems) else 0)
 
 
 if __name__ == "__main__":
