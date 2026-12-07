@@ -104,7 +104,7 @@ def page(cat, path, title, description, body, depth):
 {extra}<style>{CSS}</style>
 </head>
 <body>
-<header><a class="brand" href="{up}index.html">Авиатека</a><a href="{up}catalog.html">Каталог / Catalog</a><a href="{up}tools/index.html">Все инструменты / All tools</a><a href="{up}mcp-servers.html">Серверы MCP / MCP servers</a></header>
+<header><a class="brand" href="{up}index.html">Авиатека</a><a href="{up}catalog.html">Каталог / Catalog</a><a href="{up}tools/index.html">Все инструменты / All tools</a><a href="{up}mcp-servers.html">Серверы MCP / MCP servers</a><a href="{up}tasks.html">Задачи-эталоны / Benchmarks</a></header>
 <main>
 {body}
 </main>
@@ -148,6 +148,7 @@ def write_api(cat, dist, by_tool_wf, by_tool_val):
     dump("gaps.json", cat["gaps"])
     dump("validation.json", cat.get("validation", []))
     dump("mcp.json", cat.get("mcp_servers", []))
+    dump("tasks.json", cat.get("tasks", []))
 
 
 def mcp_block(m, lang, L, st):
@@ -159,6 +160,38 @@ def mcp_block(m, lang, L, st):
     note = f"<p>{E(m['note'][lang])}</p>" if m.get("note") else ""
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
     return f'<p><a href="{E(m["url"])}"><b>{E(m["name"])}</b></a></p>{note}<dl>{dl}</dl>'
+
+
+def write_tasks_page(cat, dist):
+    """Задачи-эталоны с ответами из таблицы сверки / benchmark tasks with their answers from the validation matrix."""
+    tools = {t["id"]: t for t in cat["tools"]}
+    val = {v["id"]: v for v in cat.get("validation", [])}
+    form = f"https://github.com/{cat['repo']}/issues/new?template=calculation.yml&task="
+    secs = []
+    for lang, L in (("ru", {"h": "Задачи-эталоны", "lead": "Один и тот же случай с открытыми опытными данными. Посчитайте его своей программой и пришлите цифры — результат встанет в таблицу сверки с вашим именем. Опытные данные мы не копируем: по ссылке — первоисточник со своими условиями использования.",
+                            "why": "Зачем", "case": "Случай", "rep": "Что прислать", "data": "Опыт", "tools": "Чем можно считать", "ans": "Ответы", "none": "Ответов пока нет — будьте первым.", "send": "Прислать расчёт"}),
+                    ("en", {"h": "Benchmark tasks", "lead": "One case with open test data. Compute it with your code and send the numbers — the result joins the validation matrix under your name. We do not copy the test data: the link goes to the primary source, which has its own terms.",
+                            "why": "Why", "case": "Case", "rep": "What to send", "data": "Test data", "tools": "Codes that can do it", "ans": "Answers", "none": "No answers yet — be the first.", "send": "Send a calculation"})):
+        h = "h1" if lang == "ru" else "h2"
+        out = [f'<section lang="{lang}"><{h}>{L["h"]}</{h}><p class="lead">{L["lead"]}</p>']
+        for t in cat.get("tasks", []):
+            srcs = " · ".join(f'<a href="{E(u)}">{E(u)}</a>' for u in t["sources"])
+            tl = ", ".join(f'<a href="tools/{E(x)}.html">{E(tools[x]["name"])}</a>' for x in t["tools"])
+            ans = "".join(f'<li>{E(tools[val[i]["tool"]]["name"] if val[i]["tool"] else val[i]["tool_name"])}: {E(val[i]["summary"][lang])} '
+                          f'<a href="{E(val[i]["source"])}">↗</a></li>' for i in t["entries"])
+            out.append(f'<h3 id="{E(t["id"])}">{E(t["title"][lang])}</h3><dl><dt>{L["why"]}</dt><dd>{E(t["why"][lang])}</dd>'
+                       f'<dt>{L["case"]}</dt><dd>{E(t["case"][lang])}</dd><dt>{L["rep"]}</dt><dd>{E(t["report"][lang])}</dd>'
+                       f'<dt>{L["data"]}</dt><dd>{E(t["data"][lang])} {srcs}</dd><dt>{L["tools"]}</dt><dd>{tl}</dd></dl>'
+                       f'<p><b>{L["ans"]}.</b></p>' + (f"<ul>{ans}</ul>" if ans else f'<p class="muted">{L["none"]}</p>')
+                       + f'<p><a href="{E(form + t["id"])}">{L["send"]}</a></p>')
+        out.append("</section>")
+        secs.append("".join(out))
+    path = "tasks.html"
+    open(os.path.join(dist, path), "w", encoding="utf-8").write(page(
+        cat, path, "Задачи-эталоны / Benchmark tasks | Авиатека",
+        "Три случая с открытыми опытными данными: профиль при малом Рейнольдсе, экраноплан у воды, малый винт. "
+        "Three cases with open test data: a low-Reynolds airfoil, a WIG model near water, a small propeller.", "".join(secs), 0))
+    return path
 
 
 def write_mcp_page(cat, dist):
@@ -318,6 +351,7 @@ def build(cat, dist):
 
     # карта сайта / sitemap
     pages.append(write_mcp_page(cat, dist))
+    pages.append(write_tasks_page(cat, dist))
     urls = ["", "catalog.html"] + pages
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{E(base + u)}</loc><lastmod>{cat['as_of']}</lastmod></url>" for u in urls]
@@ -342,6 +376,7 @@ def build(cat, dist):
           f"- [Full text of every card]({base}llms-full.txt): the same content as Markdown",
           f"- [All tools]({base}tools/index.html): one static page per tool", "",
           "## MCP servers for the programs themselves", "",
+          f"- [Benchmark tasks]({base}tasks.html): three cases with open test data (low-Reynolds airfoil, WIG model near water, small propeller) — compute one with any code and send the numbers",
           f"- [List of MCP servers]({base}mcp-servers.html) ([JSON]({base}api/mcp.json)): servers by other authors that let an agent run XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim and more; what each needs installed, its state, and how we checked it",
           "",
           "## Runnable examples", "",

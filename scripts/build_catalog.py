@@ -76,10 +76,11 @@ def build():
     glossary = load("glossary.yaml")
     changelog = load("changelog.yaml")
     validation = load("validation.yaml") or []
+    tasks = load("tasks.yaml") or []
     classifier = load("classifier.yaml")
     process = load("process.yaml")
     cases = [load(os.path.relpath(p, DATA)) for p in sorted(glob.glob(os.path.join(DATA, "cases", "*.yaml")))]
-    if errors or any(x is BROKEN for x in [meta, tax, workflows, gaps, benchmarks, glossary, changelog, validation, classifier, process] + cases):
+    if errors or any(x is BROKEN for x in [meta, tax, workflows, gaps, benchmarks, glossary, changelog, validation, tasks, classifier, process] + cases):
         return None, None, None, False
 
     D = [d["id"] for d in tax["disciplines"]]
@@ -167,6 +168,7 @@ def build():
             err(where, "нужно tool или tool_name", "tool or tool_name is required")
         if v.get("tool") is not None and v["tool"] not in ids:
             err(where, f"нет инструмента {v['tool']}", f"no tool {v['tool']}")
+    tasks = build_tasks(tasks, validation, ids)
 
     vs = []
     for e in changelog:
@@ -193,9 +195,34 @@ def build():
         "gaps": gaps["gaps"], "gap_marks": meta["gap_marks"], "out_of_scope": gaps["out_of_scope"],
         "benchmarks": benchmarks, "glossary": glossary, "cases": cases,
         "validation": validation, "classifier": classifier, "process": process,
-        "mcp_servers": mcp_servers,
+        "mcp_servers": mcp_servers, "tasks": tasks,
     }
     return cat, meta, changelog, validated
+
+
+def build_tasks(tasks, validation, ids):
+    """Задачи-эталоны: оба языка, известные программы, и какие строки сверки отвечают на каждую.
+    Benchmark tasks: both languages, known tools, and which validation rows answer each one."""
+    rel = "data/tasks.yaml"
+    got = [t.get("id") for t in tasks]
+    dup = sorted({i for i in got if got.count(i) > 1})
+    if dup:
+        err(rel, f"повторяются id: {dup}", f"duplicate ids: {dup}")
+    for t in tasks:
+        for f in ("title", "why", "case", "report", "data"):
+            x = t.get(f)
+            if not (isinstance(x, dict) and x.get("ru") and x.get("en")):
+                err(rel, f"[{t.get('id')}] {f}: нужны тексты ru и en", f"[{t.get('id')}] {f}: ru and en texts are required")
+        if not t.get("sources"):
+            err(rel, f"[{t.get('id')}] нет ссылки на опытные данные", f"[{t.get('id')}] no link to the test data")
+        for x in t.get("tools", []):
+            if x not in ids:
+                err(rel, f"[{t.get('id')}] нет инструмента {x}", f"[{t.get('id')}] no tool {x}")
+        t["entries"] = [v["id"] for v in validation if v.get("task") == t.get("id")]
+    for v in validation:
+        if v.get("task") and v["task"] not in got:
+            err(f"data/validation.yaml [{v.get('id')}]", f"нет задачи {v['task']}", f"no task {v['task']}")
+    return tasks
 
 
 def build_mcp(tools, as_of, stale_days):

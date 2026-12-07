@@ -327,17 +327,27 @@ server.tool()(calculate)
 
 
 @server.tool()
-def get_validation(tool_id: str = "", quantity: str = "", lang: str = "ru") -> dict:
+def get_validation(tool_id: str = "", quantity: str = "", task: str = "", lang: str = "ru") -> dict:
     """Validation matrix: who computed what with which tool and how far it was from measurements (diff_pct, direction over/under).
     Filter by tool_id (catalog id) or quantity (CL, CD, Cm…). Each row names its source, the comparison case and caveats.
-    Use it before trusting a tool's absolute numbers."""
+    Use it before trusting a tool's absolute numbers. Benchmark tasks (one case with open test data that anyone can compute
+    and send in): the reply lists them; task=<id> gives the task in full and only the rows that answer it."""
     lang = _lang(lang)
-    rows = [v for v in CAT.get("validation", []) if (not tool_id or v.get("tool") == tool_id)]
+    tasks = CAT.get("tasks", [])
+    if task and task not in {t["id"] for t in tasks}:
+        raise ToolError("unknown task; use one of " + ", ".join(t["id"] for t in tasks))
+    rows = [v for v in CAT.get("validation", []) if (not tool_id or v.get("tool") == tool_id) and (not task or v.get("task") == task)]
     if quantity:
         q = quantity.lower()
         rows = [dict(v, points=[p for p in v["points"] if p["quantity"].lower() == q]) for v in rows]
         rows = [v for v in rows if v["points"]]
-    return L({"count": len(rows), "rows": rows, "how_to_add": _contribute_links()["calculation"]}, lang)
+    out = {"count": len(rows), "rows": rows, "how_to_add": _contribute_links()["calculation"]}
+    if task:
+        out["task"] = next(t for t in tasks if t["id"] == task)
+        out["how_to_add"] += "&task=" + task
+    else:
+        out["tasks"] = [{"id": t["id"], "title": t["title"], "entries": len(t["entries"])} for t in tasks]
+    return L(out, lang)
 
 
 def _contribute_links() -> dict:

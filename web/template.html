@@ -194,6 +194,9 @@ footer{font-size:14px;color:var(--muted)}
   <p class="lead" data-t="checkLead">Здесь собираются сравнения программ с опытом: из статей и от участников. Это главная ценность каталога — по ней видно, каким числам программы можно верить.</p>
   <div class="scroll"><table class="stack" id="valtable"></table></div>
   <p><a class="btn" id="sendcalc" href="#" data-t="sendCalc">Прислать свой расчёт</a></p>
+  <h3 style="margin:28px 0 8px" data-t="hTasks">Задачи-эталоны</h3>
+  <p class="small" data-t="tasksLead">Один и тот же случай с открытыми опытными данными. Посчитайте его своей программой и пришлите цифры — результат встанет в таблицу выше с вашим именем.</p>
+  <div class="helpgrid" id="tasks"></div>
 </div></section>
 
 <section class="band" id="calc"><div class="wrap">
@@ -367,7 +370,7 @@ const CAT = JSON.parse(document.getElementById('cat').textContent);
 const UI = {
  ru:{title:'Авиатека',h1:'Карта открытых инструментов для летательных аппаратов всех видов',fAircraft:'Аппарат',fStage:'Этап',fRoute:'Цепочка на карте',fMcp:'Запуск агентом',mcpOnly:'есть сервер MCP',mcpIn:'Сервер MCP',mcpTools:n=>`${n} инстр.`,mcpAll:'все серверы MCP →',fSearch:'Поиск',all:'все',none:'нет',ph:'флаттер, винт, low Reynolds…',
   nav:{map:'Карта',tools:'Инструменты',flows:'Цепочки',gaps:'Ниши',classes:'Классы',process:'Порядок',check:'Сверка',calc:'Калькуляторы',terms:'Термины',case:'«Стриж»',help:'Помочь',versions:'Версии',ai:'Для ИИ'},
-  hCheck:'Таблица сверки: кто чем считал и насколько совпало с опытом',checkLead:'Здесь собираются сравнения программ с опытом: из статей и от участников. По ним видно, каким числам программы можно верить.',sendCalc:'Прислать свой расчёт',vth:['Программа','Случай','Расхождение с опытом','Вывод','Источник'],vref:'с чем сравнивали',over:'завышает',under:'занижает',published:'статья',community:'участник',valIn:'Сверка',
+  hCheck:'Таблица сверки: кто чем считал и насколько совпало с опытом',checkLead:'Здесь собираются сравнения программ с опытом: из статей и от участников. По ним видно, каким числам программы можно верить.',sendCalc:'Прислать свой расчёт',hTasks:'Задачи-эталоны',tasksLead:'Один и тот же случай с открытыми опытными данными. Посчитайте его своей программой и пришлите цифры — результат встанет в таблицу выше с вашим именем.',tReport:'Что прислать',tData:'Опыт',tEntries:n=>n ? `Уже ответов: ${n}` : 'Ответов пока нет — будьте первым',fixTagV:'сверка',vth:['Программа','Случай','Расхождение с опытом','Вывод','Источник'],vref:'с чем сравнивали',over:'завышает',under:'занижает',published:'статья',community:'участник',valIn:'Сверка',
   fix:'Предложить правку этой карточки',fixTag:'правка',addTool:'Нет нужного инструмента? Предложите.',
   hHelp:'Как помочь',helpLead:'Авиатека открыта и бесплатна. Её улучшают те, кто ей пользуется: присылайте инструменты, исправления, свои расчёты и новые темы. Git знать не нужно — формы принимают обычный текст.',
   help:[['new_tool','Новый инструмент','Знаете открытую программу для проектирования, которой здесь нет? Дайте ссылку и пару слов.','Добавить инструмент'],['correction','Исправление','Нашли ошибку, устаревшую дату или битую ссылку? Напишите, что не так и где правильно.','Исправить'],['calculation','Свой расчёт','Считали эталонный случай и сравнивали с опытом? Пришлите цифры — они попадут в таблицу сверки.','Прислать расчёт'],['new_topic','Новая тема','Нужен раздел: дирижабли, ракеты, парусные крылья? Опишите, что искать.','Предложить тему']],
@@ -389,7 +392,7 @@ hProc:'Порядок разработки: этапы, проверки, дор
   mcp:[['get_taxonomy','Справочники: дисциплины, уровни точности, этапы, типы аппаратов'],['search_tools','Поиск по тексту на русском или английском и по фильтрам'],['get_tool','Полная карточка инструмента и цепочки, где он используется'],['find_workflows','Цепочки под задачу или тип аппарата, с критерием проверки'],['list_gaps','Пустые ниши и что не входит в каталог'],['list_benchmarks','Эталонные цифры с источниками'],['glossary','Термины RU/EN'],['get_case','Кейс «Стриж» и план проверок'],['get_classifier','Классификатор аппаратов: ветви, листья, покрытие каталога, признаки, деление у регуляторов'],['get_process','Порядок разработки малой командой: этапы с воротами, способы проверки, порядок доработки, карточка испытания, стандарты-источники'],['calculate','Калькуляторы по имени: атмосфера до 86 км, Рейнольдс и Мах, сваливание, нагрузка на крыло, подобная модель, кавитация, парашют, аэростат, висение винта, ракета, нагрев при входе; name="help" — все параметры'],['get_changelog','Версия, правила нумерации и журнал изменений'],['get_validation','Таблица сверки: насколько программы совпали с опытом'],['how_to_contribute','Куда прислать инструмент, правку или расчёт']]},
  en:{title:'Aviateka',h1:'A chart of open design tools for flying craft of every kind',fAircraft:'Aircraft',fStage:'Stage',fRoute:'Route on the chart',fMcp:'Run by an agent',mcpOnly:'has an MCP server',mcpIn:'MCP server',mcpTools:n=>`${n} tool${n === 1 ? '' : 's'}`,mcpAll:'all MCP servers →',fSearch:'Search',all:'all',none:'none',ph:'flutter, propeller, low Reynolds…',
   nav:{map:'Chart',tools:'Tools',flows:'Workflows',gaps:'Gaps',classes:'Classes',process:'Process',check:'Validation',calc:'Calculators',terms:'Glossary',case:'Strizh',help:'Contribute',versions:'Versions',ai:'For AI'},
-  hCheck:'Validation matrix: who computed what and how well it matched measurements',checkLead:'Comparisons of codes against measurements, from papers and from users. They show which numbers a code can be trusted with.',sendCalc:'Send your calculation',vth:['Code','Case','Mismatch with test','Takeaway','Source'],vref:'compared with',over:'over-predicts',under:'under-predicts',published:'paper',community:'user',valIn:'Validation',
+  hCheck:'Validation matrix: who computed what and how well it matched measurements',checkLead:'Comparisons of codes against measurements, from papers and from users. They show which numbers a code can be trusted with.',sendCalc:'Send your calculation',hTasks:'Benchmark tasks',tasksLead:'One case with open test data. Compute it with your code and send the numbers — the result joins the table above under your name.',tReport:'What to send',tData:'Test data',tEntries:n=>n ? `Answers so far: ${n}` : 'No answers yet — be the first',fixTagV:'validation',vth:['Code','Case','Mismatch with test','Takeaway','Source'],vref:'compared with',over:'over-predicts',under:'under-predicts',published:'paper',community:'user',valIn:'Validation',
   fix:'Suggest a correction to this card',fixTag:'fix',addTool:'Missing a tool? Suggest it.',
   hHelp:'Contribute',helpLead:'Aviateka is open and free. The people who use it make it better: send tools, corrections, your calculations and new topics. No Git needed — the forms take plain text.',
   help:[['new_tool','New tool','Know an open design code that is missing here? Give a link and a few words.','Add a tool'],['correction','Correction','Found a mistake, an outdated date or a dead link? Say what is wrong and where the right answer is.','Correct'],['calculation','Your calculation','Ran a reference case and compared with a test? Send the numbers for the validation matrix.','Send a calculation'],['new_topic','New topic','Need a section on airships, rockets or sail wings? Describe what to look for.','Suggest a topic']],
@@ -594,11 +597,16 @@ function renderValidation() {
       const ps = v.points.filter(p => p.quantity === q);
       const dirs = [...new Set(ps.map(p => p.direction))];
       const d = dirs.length === 1 && dirs[0] ? `<span class="dir ${dirs[0]}">${esc(U(dirs[0]))}</span> ` : '';
-      return `${esc(q)}: ${d}${ps.map(p => `<span class="nw">${esc(String(p.at))}${v.parameter.endsWith('_deg') ? '°' : ''}: ${nf(p.diff_pct, 0)}\u00a0%</span>`).join(', ')}`;
+      return `${esc(q)}: ${d}${ps.map(p => `<span class="nw">${esc(String(p.at))}${v.parameter.endsWith('_deg') ? '°' : ''}: ${nf(p.diff_pct, p.diff_pct < 10 ? 1 : 0)}\u00a0%</span>`).join(', ')}`;
     }).join('<br>');
     return `<tr><td>${name}</td><td>${esc(tr(v.case))}<br><span class="small muted">${esc(U('vref'))}: ${esc(tr(v.reference))}</span></td><td>${diff}</td><td>${esc(tr(v.summary))}${v.caveats ? `<br><span class="small muted">${esc(tr(v.caveats))}</span>` : ''}</td><td class="nw"><a href="${esc(v.source)}">${esc(U(v.kind))}</a>${v.source_date ? ' · ' + esc(v.source_date) : ''}</td></tr>`;
   }).join('') + '</tbody>';
   $('sendcalc').href = form('calculation');
+  $('tasks').innerHTML = (CAT.tasks || []).map(t => `<div class="card"><h3>${esc(tr(t.title))}</h3><p>${esc(tr(t.case))}</p>
+    <p class="small"><b>${esc(U('tReport'))}:</b> ${esc(tr(t.report))}</p>
+    <p class="small"><b>${esc(U('tData'))}:</b> ${esc(tr(t.data))} ${t.sources.map((s, i) => `<a href="${esc(s)}">${i + 1}</a>`).join(' · ')}</p>
+    <p class="small muted">${esc(U('tEntries')(t.entries.length))}</p>
+    <a class="btn" href="${esc(form('calculation', { task: t.id, title: '[' + U('fixTagV') + '] ' + t.id }))}">${esc(U('sendCalc'))}</a></div>`).join('');
 }
 
 function renderHelp() {

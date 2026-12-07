@@ -3,6 +3,7 @@
 # Поля описаны в schema/validation.schema.json. Fields: schema/validation.schema.json
 # diff_pct — расхождение с опытом в процентах, как его дал источник; direction — over (завышает), under (занижает) или null (не сказано).
 - id: ombor2023-autowing-wig-h0113
+  task: wig-ombor-h0113
   tool: autowing
   tool_version: null
   case:
@@ -33,6 +34,7 @@
   added: 2026-11-26
   added_by: editorial
 - id: ombor2023-own-model-wig-h0113
+  task: wig-ombor-h0113
   tool: null
   tool_name: Ombor 2.5D aero-hydrodynamic model (not distributed)
   tool_version: null
