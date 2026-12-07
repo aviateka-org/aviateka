@@ -19,6 +19,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.payload }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -28,6 +30,10 @@ jobs:
       - run: |
           python scripts/build_catalog.py
           python web/build_page.py
+      # До выкладки: какие страницы изменились против живого сайта / before deploy: which pages changed against the live site
+      - id: indexnow
+        continue-on-error: true
+        run: echo "payload=$(python scripts/indexnow.py plan web/dist)" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -41,3 +47,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  # После выкладки: сообщить Bing, Яндексу и другим через IndexNow / after deploy: tell Bing, Yandex and others through IndexNow
+  indexnow:
+    needs: [build, deploy]
+    if: needs.build.outputs.indexnow != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          PAYLOAD: ${{ needs.build.outputs.indexnow }}
+        run: python3 scripts/indexnow.py submit
