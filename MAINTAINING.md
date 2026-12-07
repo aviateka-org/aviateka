@@ -19,6 +19,13 @@
 3. Слить в `main`. Метку ставить не нужно: `release.yml` сам видит, что такой версии ещё нет на PyPI, и выпускает её — PyPI, каталог MCP, релиз GitHub с меткой `vX.Y.Z` (Zenodo выдаст DOI, если включён). Если версия не менялась, выпуск пропускается.
 4. После первого выпуска на PyPI поставить `pypi_published: true` в `data/meta.yaml`, чтобы страница показывала установку одной командой.
 
+## Роботы / Bots
+
+- **Свежесть** (`freshness.yml`, понедельник). Обновляет даты коммитов программ и их серверов MCP, проверяет ссылки, при изменениях поднимает версию и открывает запрос `bot/freshness`. Перед этим робот сам прогоняет все проверки из `check.yml`; если они упали, запроса не будет. Поэтому на его запросе кнопку «Approve and run» нажимать не обязательно: GitHub с 2026 года запускает проверки на запросах от `github-actions[bot]` только после ручного одобрения, но они уже пройдены. Сайты, которые не пускают робота (издательства, форумы), перечислены в `ROBOT_HOSTILE` в `scripts/freshness.py` и идут в отчёте списком под катом.
+- **Статистика** (`stats.yml`, понедельник). Скачивания с PyPI, запись в каталоге MCP, звёзды; посетители сайта — из GoatCounter, если в секретах репозитория есть `GOATCOUNTER_TOKEN` (ключ API GoatCounter с правом чтения статистики). Пишет только в ветку `stats`.
+
+**Bots, in short.** The freshness bot runs every `check.yml` check itself before opening its pull request, so "Approve and run" on that pull request is optional. The stats bot reads site visits from GoatCounter when the `GOATCOUNTER_TOKEN` secret is set.
+
 ## Разовая настройка / One-time setup
 
 ```bash
