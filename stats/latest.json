@@ -1,0 +1,36 @@
+{
+ "generated": "2026-12-07",
+ "pypi_last_7_days": {
+  "without_mirrors": 237,
+  "with_mirrors": 981,
+  "linux": 23,
+  "darwin": 0,
+  "windows": 0,
+  "unknown_os": 214,
+  "days": 7,
+  "from": "2026-11-30",
+  "to": "2026-12-06",
+  "people_os": 23
+ },
+ "registry": {
+  "date": "2026-12-07",
+  "latest_version": "0.18.0",
+  "status": "active",
+  "versions": 18
+ },
+ "repo": {
+  "date": "2026-12-07",
+  "stars": 0,
+  "forks": 0,
+  "watchers": 1,
+  "open_issues": 0
+ },
+ "site": {
+  "date": "2026-12-07",
+  "pageviews_7d": 0,
+  "top_pages": []
+ },
+ "failed": [],
+ "note_ru": "unknown_os — сканеры и зеркала; людей ищи в linux/darwin/windows, и то не все они люди.",
+ "note_en": "unknown_os = scanners and mirrors; people are in linux/darwin/windows, and not all of those."
+}
