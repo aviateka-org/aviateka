@@ -38,6 +38,8 @@ def head_extra(cat, page, title, description, path, jsonld=None):
         out.insert(0, f'<meta name="description" content="{E(description)}">')
     if site.get("google_site_verification"):
         out.append(f'<meta name="google-site-verification" content="{E(site["google_site_verification"])}">')
+    if site.get("bing_site_verification"):
+        out.append(f'<meta name="msvalidate.01" content="{E(site["bing_site_verification"])}">')
     if site.get("goatcounter"):
         out.append(f'<script data-goatcounter="https://{E(site["goatcounter"])}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>')
     if jsonld:

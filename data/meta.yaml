@@ -53,7 +53,8 @@ gap_marks:
 pypi_published: true
 license_code: MIT
 license_data: CC-BY-4.0
-# Счётчик и проверка в Google; пусто — выключено / visit counter and Google verification; empty means off
+# Счётчик и проверка в Google и Bing; пусто — выключено / visit counter and Google and Bing verification; empty means off
 site:
   google_site_verification: c-ziaKJ_9QCFnpaMXCuo98KPkf4hkYrytNjjEM-fAJs   # код из Search Console (метод «HTML-тег») / code from Search Console (HTML tag method)
+  bing_site_verification: 9542E6E9873BF5BD33BE8E850BA5A8FA   # код из Bing Webmaster Tools (метод «HTML Meta Tag») / code from Bing Webmaster Tools (meta tag method)
   goatcounter: aviateka                # имя счётчика на goatcounter.com, например aviateka / counter code on goatcounter.com
