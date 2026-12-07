@@ -149,6 +149,15 @@ def write_api(cat, dist, by_tool_wf, by_tool_val):
     dump("validation.json", cat.get("validation", []))
     dump("mcp.json", cat.get("mcp_servers", []))
     dump("tasks.json", cat.get("tasks", []))
+    # лёгкий каталог для телефона / the light phone catalog (lite.html)
+    pick = lambda arr: [{"id": x["id"], "ru": x["name"]["ru"], "en": x["name"]["en"]} for x in arr]
+    dump("lite.json", {"version": cat["version"], "as_of": cat["as_of"],
+                       "aircraft": pick(cat["aircraft"]), "stages": pick(cat["stages"]),
+                       "statuses": [{"id": k, "ru": v["ru"], "en": v["en"]} for k, v in cat["statuses"].items()],
+                       "tools": [{"id": t["id"], "name": t["name"], "st": t["status"], "lc": t.get("last_commit"),
+                                  "d": t["disciplines"], "a": t["aircraft"], "s": t["stages"], "f": t["fidelity"],
+                                  "m": 1 if t.get("mcp") else 0, "sr": t["summary"]["ru"], "se": t["summary"]["en"]}
+                                 for t in sorted(cat["tools"], key=lambda t: t["name"].lower())]})
 
 
 def mcp_block(m, lang, L, st):
@@ -413,7 +422,7 @@ def build(cat, dist):
     pages.append(write_mcp_page(cat, dist))
     pages.append(write_tasks_page(cat, dist))
     pages += write_question_pages(cat, dist)
-    urls = ["", "catalog.html"] + pages
+    urls = ["", "catalog.html", "lite.html"] + pages
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{E(base + u)}</loc><lastmod>{cat['as_of']}</lastmod></url>" for u in urls]
     sm.append("</urlset>")

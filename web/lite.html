@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Авиатека — лёгкий каталог / Aviateka lite catalog</title>
+<style>
+/* Лёгкий каталог для телефона: список и фильтры грузятся из api/lite.json (~40 КБ),
+   полная карточка — из api/tools/<id>.json по нажатию.
+   A light catalog for phones: the list and filters load from api/lite.json, a full card on tap. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eee8);--line:light-dark(#c9d3cf,#2a4351);--muted:light-dark(#4a5d66,#a9bcc2);--route:light-dark(#d6127e,#ff5fb0);--card:light-dark(#fff,#132a35)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+header,main{max-width:760px;margin:0 auto;padding:12px 16px}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+header b{font-size:19px;margin-right:auto}
+.lang button{font:inherit;padding:4px 10px;border:1px solid var(--line);background:none;color:inherit;border-radius:8px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.f input,.f select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit}
+.f .q{grid-column:1/-1}.f label.c{display:flex;gap:8px;align-items:center;grid-column:1/-1}.f label.c input{width:auto}
+#n{color:var(--muted);font-size:14px;margin:4px 0 8px}
+ul{list-style:none;padding:0;margin:0}
+li.t{border-top:1px solid var(--line);padding:10px 0}
+li.t>button{all:unset;cursor:pointer;display:block;width:100%}
+li.t .nm{font-weight:700}.mcp{color:var(--route);font-size:11px;font-weight:800;margin-left:6px}
+.st{color:var(--muted);font-size:13px}.sm{font-size:14px}
+.full{margin-top:8px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:15px}
+.full p{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:16px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><b>Авиатека</b><a href="catalog.html" id="lfull">Полный каталог</a>
+<span class="lang" role="group" aria-label="Language"><button id="lru" aria-pressed="true">RU</button> <button id="len" aria-pressed="false">EN</button></span></header>
+<main>
+<div class="f">
+  <input class="q" id="q" type="search" autocomplete="off">
+  <select id="fa"></select><select id="fs"></select>
+  <label class="c"><input type="checkbox" id="fm"> <span id="lm"></span></label>
+</div>
+<p id="n"></p>
+<ul id="list"></ul>
+</main>
+<footer id="foot"></footer>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const UI = {
+  ru: { ph: 'поиск: флаттер, винт, экран…', all: 'все аппараты', allS: 'все этапы', mcp: 'только с сервером MCP — агент может запустить расчёт', n: (a, b) => `Показано ${a} из ${b}`,
+        full: 'Полный каталог', use: 'Когда брать', cav: 'Осторожно', src: 'Источники', page: 'страница инструмента', mcpS: 'Сервер MCP', load: 'загрузка…', err: 'не загрузилось', foot: v => `Авиатека ${v}. Данные CC BY 4.0, код MIT.` },
+  en: { ph: 'search: flutter, propeller, ground effect…', all: 'all aircraft', allS: 'all stages', mcp: 'only with an MCP server — an agent can run it', n: (a, b) => `Showing ${a} of ${b}`,
+        full: 'Full catalog', use: 'When to use', cav: 'Watch out', src: 'Sources', page: 'tool page', mcpS: 'MCP server', load: 'loading…', err: 'failed to load', foot: v => `Aviateka ${v}. Data CC BY 4.0, code MIT.` } };
+let lang = 'ru'; try { lang = localStorage.getItem('aviateka-lang') || (navigator.language.startsWith('ru') ? 'ru' : 'en'); } catch (e) {}
+let D = null; const open = new Set(); const cards = {};
+const U = k => UI[lang][k];
+const nm = (arr, id) => (arr.find(x => x.id === id) || {})[lang] || id;
+function matches(t) {
+  const a = $('fa').value, s = $('fs').value, q = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  if (a && !t.a.includes(a)) return false;
+  if (s && !t.s.includes(s)) return false;
+  if ($('fm').checked && !t.m) return false;
+  const hay = (t.name + ' ' + t.sr + ' ' + t.se + ' ' + t.d.join(' ')).toLowerCase();
+  return q.every(w => hay.includes(w));
+}
+function full(id) {
+  const c = cards[id];
+  if (!c) return `<div class="full">${esc(U('load'))}</div>`;
+  if (c === 'err') return `<div class="full">${esc(U('err'))}</div>`;
+  const L = x => x ? (x[lang] || x.ru) : '';
+  return `<div class="full"><p><b>${esc(U('use'))}.</b> ${esc(L(c.use))}</p>${c.caveat ? `<p><b>${esc(U('cav'))}.</b> ${esc(L(c.caveat))}</p>` : ''}
+   ${(c.mcp || []).map(m => `<p><b>${esc(U('mcpS'))}:</b> <a href="${esc(m.url)}">${esc(m.name)}</a> — ${esc(L(m.needs))}</p>`).join('')}
+   <p class="sm"><a href="${esc(c.url)}">${esc(c.url)}</a> · <a href="tools/${esc(id)}.html">${esc(U('page'))}</a></p>
+   <p class="sm">${esc(U('src'))}: ${(c.sources || []).map((s, i) => `<a href="${esc(s)}">${i + 1}</a>`).join(' · ')}</p></div>`;
+}
+function render() {
+  if (!D) return;
+  document.documentElement.lang = lang;
+  $('lru').setAttribute('aria-pressed', lang === 'ru'); $('len').setAttribute('aria-pressed', lang === 'en');
+  $('q').placeholder = U('ph'); $('lm').textContent = U('mcp'); $('lfull').textContent = U('full');
+  const a = $('fa').value, s = $('fs').value;
+  $('fa').innerHTML = `<option value="">${esc(U('all'))}</option>` + D.aircraft.map(x => `<option value="${x.id}">${esc(x[lang])}</option>`).join(''); $('fa').value = a;
+  $('fs').innerHTML = `<option value="">${esc(U('allS'))}</option>` + D.stages.map(x => `<option value="${x.id}">${esc(x[lang])}</option>`).join(''); $('fs').value = s;
+  const rows = D.tools.filter(matches);
+  $('n').textContent = U('n')(rows.length, D.tools.length);
+  $('list').innerHTML = rows.map(t => `<li class="t"><button data-id="${t.id}" aria-expanded="${open.has(t.id)}"><span class="nm">${esc(t.name)}</span>${t.m ? '<span class="mcp">MCP</span>' : ''}
+    <div class="sm">${esc(lang === 'ru' ? t.sr : t.se)}</div><div class="st">${esc(nm(D.statuses, t.st))}${t.lc ? ' · ' + esc(t.lc) : ''} · ${esc(t.f.join(', '))}</div></button>${open.has(t.id) ? full(t.id) : ''}</li>`).join('');
+  $('foot').textContent = U('foot')(D.version);
+}
+$('list').onclick = async e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  const id = b.dataset.id;
+  if (open.has(id)) { open.delete(id); render(); return; }
+  open.add(id); render();
+  if (!cards[id]) {
+    try { const r = await fetch(`api/tools/${id}.json`); if (!r.ok) throw 0; cards[id] = await r.json(); } catch (x) { cards[id] = 'err'; }
+    render();
+  }
+};
+['q', 'fa', 'fs', 'fm'].forEach(id => $(id).addEventListener('input', render));
+$('lru').onclick = () => { lang = 'ru'; try { localStorage.setItem('aviateka-lang', 'ru'); } catch (e) {} render(); };
+$('len').onclick = () => { lang = 'en'; try { localStorage.setItem('aviateka-lang', 'en'); } catch (e) {} render(); };
+fetch('api/lite.json').then(r => r.json()).then(d => { D = d; render(); }).catch(() => { $('n').textContent = U('err'); });
+</script>
+</body>
+</html>
