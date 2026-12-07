@@ -68,7 +68,7 @@ Claude Desktop, Cursor и другие клиенты MCP / and other MCP client
 { "mcpServers": { "aviateka": { "command": "uvx", "args": ["aviateka-mcp"] } } }
 ```
 
-14 инструментов MCP / 14 MCP tools: `search_tools`, `get_tool`, `find_workflows`, `list_gaps`, `list_benchmarks`, `get_validation`, `glossary`, `get_case`, `get_classifier`, `get_process`, `get_taxonomy`, `get_changelog`, `how_to_contribute` и / and `calculate` — 11 калькуляторов по имени / 11 calculators by name (`calculate(name="help")`). Список инструментов занимает около 2,6 тыс. токенов в контексте агента. / The tool list costs about 2.6k tokens of agent context. Работает с официальным MCP SDK 1.x и 2.x. / Works with the official MCP SDK 1.x and 2.x.
+14 инструментов MCP / 14 MCP tools: `search_tools`, `get_tool`, `find_workflows`, `list_gaps`, `list_benchmarks`, `get_validation`, `glossary`, `get_case`, `get_classifier`, `get_process`, `get_taxonomy`, `get_changelog`, `how_to_contribute` и / and `calculate` — 11 калькуляторов по имени / 11 calculators by name (`calculate(name="help")`). Все инструменты только читают каталог; длинные разделы сначала отдают оглавление; язык ответа — язык запроса. Список инструментов с инструкциями занимает около 3,3 тыс. токенов в контексте агента. / All tools only read the catalog; long sections answer with an outline first; answers follow the query language. The tool list with instructions costs about 3.3k tokens of agent context. Работает с официальным MCP SDK 1.x и 2.x. / Works with the official MCP SDK 1.x and 2.x.
 
 ## Из исходников / From source
 

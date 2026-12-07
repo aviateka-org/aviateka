@@ -51,7 +51,22 @@ async def main():
             print("racer workflows:", [w["id"] for w in r5["workflows"]])
             r6 = payload(await p("find_workflows", {"query": "flutter", "lang": "en"}))
             assert r6["workflows"][0]["id"] == "flutter"
-            assert len(payload(await p("list_gaps"))["gaps"]) == len(CAT["gaps"])
+            gp = payload(await p("list_gaps"))
+            assert len(gp["gaps"]) == len(CAT["gaps"]) and "why" not in gp["gaps"][0] and gp["more"]
+            assert all("why" in g for g in payload(await p("list_gaps", {"mark": "forbidden", "detail": True}))["gaps"])
+            assert payload(await p("list_gaps", {"query": "гоночн"}))["gaps"][0]["id"] == "racer-lap"
+            # 0.19.0: язык ответа по запросу; всё только читает; оглавление по умолчанию; сверка в цепочках
+            # 0.19.0: answer language follows the query; read-only tools; outlines by default; validation in workflows
+            assert r1["tools"][0]["summary"] and any(ch in r1["tools"][0]["summary"] for ch in "аеиоу"), "Cyrillic query -> ru"
+            en_auto = payload(await p("search_tools", {"query": "flutter"}))
+            assert not any(ch in en_auto["tools"][0]["summary"] for ch in "аеиоу"), "Latin query -> en"
+            ro = lambda a: getattr(a, "readOnlyHint", None) or getattr(a, "read_only_hint", None)
+            assert all(ro(t.annotations) for t in tools), "every tool is marked read-only"
+            gl = payload(await p("glossary"))
+            assert gl["count"] == len(CAT["glossary"]) and "definition" not in gl["terms"][0]
+            assert "definition" in payload(await p("glossary", {"query": "all"}))["terms"][0]
+            wv = [s for w in payload(await p("find_workflows", {"aircraft": "wig"}))["workflows"] for s in w["steps"] if s.get("validation")]
+            assert {"openvsp", "avl"} <= {s["tool"] for s in wv}, "validation rows attached to workflow steps"
             assert len(payload(await p("list_benchmarks", {"lang": "en"}))["benchmarks"]) == len(CAT["benchmarks"])
             assert payload(await p("glossary", {"query": "флаттер"}))["count"] >= 1
             case = payload(await p("get_case", {"lang": "en"}))
@@ -135,7 +150,9 @@ async def main():
             print("classifier:", cl["summary"])
             assert cl["summary"]["leaves"] == sum(len(b["leaves"]) for b in cl["branches"]) and len(cl["regulators"]) >= 5
             heli = payload(await p("get_classifier", {"branch": "rotary"}))
-            pr = payload(await p("get_process", {"lang": "en"}))
+            po = payload(await p("get_process", {"lang": "en"}))
+            assert set(po["parts"]) == {"standards", "stages", "methods", "change", "test_card", "conflicts"} and "stages" not in po
+            pr = payload(await p("get_process", {"part": "all", "lang": "en"}))
             print("process:", pr["summary"], [s["id"] for s in pr["stages"]])
             assert pr["summary"]["standards"] == len(pr["standards"]) >= 10 and pr["stages"][0]["id"] == "concept"
             assert all(s["access"] in ("free", "paid") for s in pr["standards"]) and len(pr["change"]["steps"]) == 7

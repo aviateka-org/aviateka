@@ -4,7 +4,9 @@ Run (stdio, for Claude Desktop and other MCP clients):   aviateka-mcp          (
 Run (HTTP, streamable):                                   aviateka-mcp --http [--port 8000]
 Works with the official MCP Python SDK 1.x (FastMCP) and 2.x (MCPServer)."""
 import json, os, re, sys
-from typing import Any
+from typing import Annotated, Any
+
+from pydantic import Field
 
 try:                                    # MCP SDK 2.x
     from mcp.server.mcpserver import MCPServer
@@ -47,8 +49,21 @@ def L(obj: Any, lang: str) -> Any:
     return obj
 
 
-def _lang(lang: str) -> str:
-    return lang if lang in ("ru", "en") else "ru"
+CYRILLIC = re.compile("[а-яё]", re.I)
+
+
+def _lang(lang: str = "", *texts: str) -> str:
+    """Язык ответа: явный ru/en; иначе русский, если в запросе есть кириллица, иначе английский.
+    Answer language: explicit ru/en; otherwise Russian when the query has Cyrillic, else English."""
+    if lang in ("ru", "en"):
+        return lang
+    return "ru" if any(t and CYRILLIC.search(t) for t in texts) else "en"
+
+
+# Короткие описания параметров: попадают в схему инструмента, которую агент читает в каждом запросе.
+# Short parameter notes: they go into the tool schema the agent reads with every request.
+Lang = Annotated[str, Field(description="ru or en; default: query language")]
+Query = Annotated[str, Field(description="free text, Russian or English")]
 
 
 def _text(t: dict) -> str:
@@ -68,15 +83,17 @@ def _brief(t: dict, lang: str) -> dict:
 
 INSTRUCTIONS = (
     "Aviateka / Авиатека — a curated catalog of open aircraft-design tools (aerodynamics, propellers, stability, flight test, "
-    "structures, aeroelasticity, MDO) with bilingual RU/EN data as of " + CAT["as_of"] + ". "
+    "structures, aeroelasticity, MDO) for flying craft of every kind, from aircraft and rotorcraft to balloons, WIG, hydrofoils "
+    "and civil rockets, with bilingual RU/EN data as of " + CAT["as_of"] + ". "
     "Start with find_workflows for a task or aircraft type, then search_tools / get_tool for details. "
-    "Check list_gaps before promising that a tool exists, and list_benchmarks for expected accuracy. "
+    "Check list_gaps before promising that a tool exists; get_validation and list_benchmarks show expected accuracy. "
     "Statuses: active = code changed within 365 days; stale = older; unknown = date not checked. "
-    "Licences marked null were not verified: check the repository. Calculators go through calculate(name, params): atmosphere, reynolds_mach, stall_speed, wing_loading, froude_model, cavitation, parachute_descent, buoyancy, rotor_hover, rocket_delta_v, entry_heating; calculate(name='help') lists their parameters. "
-    "Covers flying craft of every kind: aircraft and rotorcraft, fabric craft and balloons, airships, seaplanes, WIG and hydrofoil craft, high-speed and entry vehicles, civil rockets; get_classifier shows the craft classes and how well each is covered. get_process gives a development and verification procedure for small teams (stages with gates, verification methods, the change procedure, a test card) built from NASA, SAE ARP4754B/4761A, EIA-649C, 14 CFR 21.93, FAA AC 90-89C and IMO sources. get_validation shows how well tools matched measurements. "
-    "Many tools have an MCP server of their own (XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim…): search_tools(has_mcp=True) lists them, get_tool shows how to install each, what it needs and how it was checked. "
-    "get_changelog lists versions and what changed; how_to_contribute says how to send corrections and calculations. "
-    "Pass lang='en' for English, default is Russian."
+    "Licences marked null were not verified: check the repository. "
+    "Many tools have an MCP server of their own (XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim…): "
+    "search_tools(has_mcp=True) lists them, get_tool shows how to install each. "
+    "Every tool only reads the catalog: no side effects, no network calls. Long sections (get_process, get_classifier, "
+    "list_gaps, glossary) answer with an outline first; ask for a part to get details. "
+    "Answers follow the query's language (Russian if it has Cyrillic, else English); pass lang='ru' or 'en' to choose."
 )
 
 try:
@@ -84,29 +101,53 @@ try:
 except TypeError:                       # SDK 1.x has no version argument
     server = MCPServer(name="aviateka", instructions=INSTRUCTIONS)
 
+try:
+    from mcp.types import ToolAnnotations
+    READ_ONLY = ToolAnnotations(readOnlyHint=True)
+except Exception:                       # very old SDK without annotations
+    READ_ONLY = None
 
-@server.tool()
-def get_taxonomy(lang: str = "ru") -> dict:
-    """Disciplines, fidelity levels (L0 handbook, L1 potential flow, L2 mid, L3 CFD/FEM, EXP measured), design stages, aircraft types and status labels. Use the ids as filters in other tools."""
+
+def tool():
+    """Регистрация инструмента с пометкой «только чтение»: клиент может не спрашивать человека перед вызовом.
+    Register a tool marked read-only and closed-world, so clients can skip asking the user before each call."""
+    if READ_ONLY is not None:
+        try:
+            return server.tool(annotations=READ_ONLY)
+        except TypeError:
+            pass
+    return server.tool()
+
+
+@tool()
+def get_taxonomy(lang: Lang = "") -> dict:
+    """Returns the filter ids for search_tools and find_workflows: disciplines, fidelity levels (L0 handbook … L3
+    CFD/FEM, EXP measured), stages, aircraft types, statuses. For kinds of craft and their coverage use get_classifier."""
     lang = _lang(lang)
     return L({k: CAT[k] for k in ("disciplines", "fidelity", "stages", "aircraft", "statuses")} | {"version": CAT["version"], "as_of": CAT["as_of"], "method": CAT["method"]}, lang)
 
 
-@server.tool()
-def get_changelog(lang: str = "ru") -> dict:
-    """Catalog version, numbering rules and the change history, newest first."""
+@tool()
+def get_changelog(lang: Lang = "") -> dict:
+    """Returns the catalog version, numbering rules and the change history, newest first. Use it to see what is new."""
     lang = _lang(lang)
     return L({"version": CAT["version"], "versioning": CAT["versioning"], "changelog": CAT["changelog"]}, lang)
 
 
-@server.tool()
-def search_tools(query: str = "", discipline: str = "", aircraft: str = "", stage: str = "", fidelity: str = "",
-                 include_stale: bool = True, has_mcp: bool = False, lang: str = "ru", limit: int = 20) -> dict:
-    """Search open aircraft-design tools. query: free text in Russian or English (e.g. 'флаттер', 'propeller', 'low Reynolds').
-    Filters take taxonomy ids: discipline (aero, airfoil, cfd, propulsion, stability, flightsim, sysid, structures, aeroelastic, mdo, geometry, hydro),
-    aircraft (transport, ga, racer, glider, rc, uav, hale, evtol, rotorcraft, autogyro, compound, cyclocopter, hpa, flapping, wig, hydrofoil, seaplane, paraglider, hangglider, parachute, kite, balloon, airship, highspeed, reentry, rocket, planetary, hovercraft), stage (concept, preliminary, detail, test),
-    fidelity (L0, L1, L2, L3, EXP). has_mcp=True keeps only tools with an MCP server an agent can connect to run them. Active tools come first."""
-    lang = _lang(lang)
+@tool()
+def search_tools(query: Query = "",
+                 discipline: Annotated[str, Field(description="aero, airfoil, cfd, propulsion, stability, flightsim, sysid, structures, aeroelastic, mdo, geometry, hydro")] = "",
+                 aircraft: Annotated[str, Field(description="transport, ga, racer, glider, rc, uav, hale, evtol, rotorcraft, autogyro, compound, cyclocopter, hpa, flapping, wig, hydrofoil, seaplane, paraglider, hangglider, parachute, kite, balloon, airship, highspeed, reentry, rocket, planetary, hovercraft")] = "",
+                 stage: Annotated[str, Field(description="concept, preliminary, detail, test")] = "",
+                 fidelity: Annotated[str, Field(description="L0, L1, L2, L3, EXP")] = "",
+                 include_stale: Annotated[bool, Field(description="False drops stale and legacy")] = True,
+                 has_mcp: Annotated[bool, Field(description="only tools with their own MCP server")] = False,
+                 lang: Lang = "",
+                 limit: Annotated[int, Field(description="max cards, 1–60")] = 20) -> dict:
+    """Finds individual open aircraft-design programs by free text (e.g. 'флаттер', 'propeller', 'low Reynolds') and
+    filters. Returns count and brief cards (id, name, url, status, licence, summary, when to use), active tools first.
+    For a whole design task use find_workflows; for one card in full use get_tool."""
+    lang = _lang(lang, query)
     words = [w for w in re.split(r"\W+", query.lower()) if w]
     res = []
     for t in CAT["tools"]:
@@ -131,24 +172,32 @@ def search_tools(query: str = "", discipline: str = "", aircraft: str = "", stag
     return {"count": len(res), "tools": [_brief(t, lang) for _, t in res[:max(1, min(limit, 60))]]}
 
 
-@server.tool()
-def get_tool(tool_id: str, lang: str = "ru") -> dict:
-    """Full card of one tool: links, licence, last commit, status, disciplines, fidelity, stages, aircraft, summary, when to use, known issues, sources, and the workflows that use it."""
+def _validation_brief(tool_id: str) -> list:
+    return [{"id": v["id"], "summary": v["summary"]} for v in CAT.get("validation", []) if v.get("tool") == tool_id]
+
+
+@tool()
+def get_tool(tool_id: Annotated[str, Field(description="catalog id from search_tools, e.g. xfoil, openvsp")],
+             lang: Lang = "") -> dict:
+    """Returns one tool's full card: links, licence, last commit, status, scope, summary, when to use, known issues,
+    sources, MCP servers, and the workflows and validation rows that use it. Unknown id: did_you_mean."""
     lang = _lang(lang)
     t = TOOLS.get(tool_id)
     if not t:
         close = [i for i in TOOLS if tool_id.lower() in i or i in tool_id.lower()]
         return {"error": f"unknown tool_id '{tool_id}'", "did_you_mean": close[:5]}
     wf = [{"id": w["id"], "title": w["title"]} for w in CAT["workflows"] if any(s["tool"] == tool_id for s in w["steps"])]
-    val = [{"id": v["id"], "summary": v["summary"]} for v in CAT.get("validation", []) if v.get("tool") == tool_id]
-    return L(dict(t, status_label=CAT["statuses"][t["status"]], workflows=wf, validation=val), lang)
+    return L(dict(t, status_label=CAT["statuses"][t["status"]], workflows=wf, validation=_validation_brief(tool_id)), lang)
 
 
-@server.tool()
-def find_workflows(aircraft: str = "", stage: str = "", query: str = "", lang: str = "ru") -> dict:
-    """Recommended tool chains for a design task: ordered steps (tool + what to do) and a check that tells when the result can be trusted.
-    Filter by aircraft type id, stage id, or free text (e.g. 'флаттер', 'propeller')."""
-    lang = _lang(lang)
+@tool()
+def find_workflows(aircraft: Annotated[str, Field(description="aircraft type id, see get_taxonomy")] = "",
+                   stage: Annotated[str, Field(description="concept, preliminary, detail or test")] = "",
+                   query: Query = "", lang: Lang = "") -> dict:
+    """Start here for a design task. Returns recommended tool chains: ordered steps (tool, what to do), a check that
+    tells when the result can be trusted, and for steps whose tool was compared with measurements, how far it was
+    (validation). For single programs use search_tools."""
+    lang = _lang(lang, query)
     words = [w for w in re.split(r"\W+", query.lower()) if w]
     out = []
     for w in CAT["workflows"]:
@@ -160,72 +209,128 @@ def find_workflows(aircraft: str = "", stage: str = "", query: str = "", lang: s
             text = " ".join([w["title"]["ru"], w["title"]["en"], w["goal"]["ru"], w["goal"]["en"]] + [s["what"]["ru"] + " " + s["what"]["en"] + " " + s["tool"] for s in w["steps"]]).lower()
             if not any(x in text for x in words):
                 continue
-        steps = [dict(s, name=TOOLS[s["tool"]]["name"], url=TOOLS[s["tool"]]["url"], status=TOOLS[s["tool"]]["status"]) for s in w["steps"]]
+        steps = []
+        for s in w["steps"]:
+            st = dict(s, name=TOOLS[s["tool"]]["name"], url=TOOLS[s["tool"]]["url"], status=TOOLS[s["tool"]]["status"])
+            val = _validation_brief(s["tool"])
+            if val:
+                st["validation"] = val
+            steps.append(st)
         out.append(dict(w, steps=steps))
     return {"count": len(out), "workflows": L(out, lang)}
 
 
-@server.tool()
-def list_gaps(lang: str = "ru") -> dict:
-    """Niches where no ready open tool was found. mark 'window' = partial solutions nearby, can be filled; 'forbidden' = blocked by physics for cheap methods. Also lists what the catalog does not cover."""
-    lang = _lang(lang)
-    return L({"gaps": CAT["gaps"], "marks": CAT["gap_marks"], "out_of_scope": CAT["out_of_scope"]}, lang)
+@tool()
+def list_gaps(query: Query = "",
+              mark: Annotated[str, Field(description="window or forbidden")] = "",
+              detail: Annotated[bool, Field(description="True: reasons and sources for every gap")] = False,
+              lang: Lang = "") -> dict:
+    """Check before promising a tool exists. Returns niches with no ready open tool ('window': partial solutions
+    nearby; 'forbidden': blocked by physics for cheap methods) and what the catalog leaves out. Default: outline
+    (id, mark, title); a query or detail=True adds what is near, why and sources."""
+    lang = _lang(lang, query)
+    if mark and mark not in CAT["gap_marks"]:
+        raise ToolError("unknown mark; use one of " + ", ".join(CAT["gap_marks"]))
+    words = [w for w in re.split(r"\W+", query.lower()) if w]
+    gaps = []
+    for g in CAT["gaps"]:
+        if mark and g["mark"] != mark:
+            continue
+        if words:
+            text = " ".join([g["id"], g["title"]["ru"], g["title"]["en"], g["near"]["ru"], g["near"]["en"], g["why"]["ru"], g["why"]["en"]]).lower()
+            if not any(x in text for x in words):
+                continue
+        gaps.append(g if (detail or words) else {k: g[k] for k in ("id", "mark", "title")})
+    out = {"count": len(gaps), "gaps": gaps, "marks": CAT["gap_marks"], "out_of_scope": CAT["out_of_scope"]}
+    if not (detail or words):
+        out["more"] = {"ru": "Подробности: query=… или detail=True.", "en": "Details: query=… or detail=True."}
+    return L(out, lang)
 
 
-@server.tool()
-def get_classifier(lang: str = "ru", branch: str = "") -> dict:
-    """Classifier of flying craft: 9 branches by what holds the craft in the air (lighter than air, fixed, soft, rotary
-    and flapping wing, powered lift, ground effect and water, rockets and space, other worlds and unusual), 34 leaves,
-    and for each leaf the catalog types and coverage (tools, workflows, status covered / partial / none).
-    Also cross-cutting facets (take-off, speed, crew, propulsion, mass and rules, layout, purpose, environment) and how
-    ICAO, the UK, FAA, EASA, the Russian Air Code and IMO split craft, with sources. branch: optional branch id."""
+@tool()
+def get_classifier(branch: Annotated[str, Field(description="branch id for one branch in full; 'all' for everything")] = "",
+                   lang: Lang = "") -> dict:
+    """Returns the classifier of flying craft: 9 branches by what holds the craft up, 34 leaves, each with catalog
+    types and coverage (covered/partial/none). No branch: outline; branch=<id>: one branch; 'all': plus facets and
+    how ICAO, FAA, EASA, UK, the Russian Air Code and IMO split craft. For filter ids use get_taxonomy."""
     lang = _lang(lang)
     cl = CAT["classifier"]
-    branches = cl["branches"]
+    head = {"principle": cl["principle"], "coverage_rule": cl["coverage_rule"], "summary": cl["summary"]}
+    if branch == "all":
+        return L(head | {"branches": cl["branches"], "facets": cl["facets"], "regulators": cl["regulators"]}, lang)
     if branch:
-        branches = [b for b in branches if b["id"] == branch]
-        if not branches:
-            raise ToolError("unknown branch; use one of " + ", ".join(b["id"] for b in cl["branches"]))
-    return L({"principle": cl["principle"], "coverage_rule": cl["coverage_rule"], "summary": cl["summary"],
-              "branches": branches, "facets": cl["facets"], "regulators": cl["regulators"]}, lang)
+        found = [b for b in cl["branches"] if b["id"] == branch]
+        if not found:
+            raise ToolError("unknown branch; use one of " + ", ".join(b["id"] for b in cl["branches"]) + " or all")
+        return L(head | {"branches": found}, lang)
+    outline = [{"id": b["id"], "name": b["name"],
+                "leaves": [{"id": l["id"], "name": l["name"], "coverage": l["coverage"]["status"]} for l in b["leaves"]]}
+               for b in cl["branches"]]
+    return L(head | {"branches": outline,
+                     "facets": [{"id": f["id"], "name": f["name"]} for f in cl["facets"]],
+                     "regulators": [{"id": r["id"], "name": r["name"]} for r in cl["regulators"]],
+                     "more": {"ru": "Ветвь целиком: branch=<id>; всё с разбивками регуляторов: branch='all'.",
+                              "en": "One branch in full: branch=<id>; everything with the regulators' splits: branch='all'."}}, lang)
 
 
-@server.tool()
-def get_process(lang: str = "ru", part: str = "") -> dict:
-    """How to run the development of a small experimental craft: stages with gates and readiness levels, the four
-    verification methods (analysis, inspection, demonstration, test), the change procedure with an impact checklist
-    and the minor/major test of 14 CFR 21.93, a test-card template, where aviation and marine practice disagree,
-    and the standards it is built from (NASA SP-2016-6105, SAE ARP4754B, ARP4761A, EIA-649C, FAA AC 90-89C, IMO
-    MSC.1/Circ.1592, TRL) with date, free or paid access and what to take from each.
-    part: optional — standards, stages, methods, change, test_card or conflicts."""
+PROCESS_PARTS = {
+    "standards": {"ru": "стандарты-источники с датой, доступом (бесплатно/платно) и тем, что взять из каждого",
+                  "en": "source standards with date, free or paid access and what to take from each"},
+    "stages": {"ru": "этапы с воротами и уровнями готовности", "en": "stages with gates and readiness levels"},
+    "methods": {"ru": "четыре способа проверки: анализ, осмотр, демонстрация, испытание",
+                "en": "the four verification methods: analysis, inspection, demonstration, test"},
+    "change": {"ru": "порядок доработки: список влияния и критерий малого и большого изменения (14 CFR 21.93)",
+               "en": "the change procedure: impact checklist and the minor/major test of 14 CFR 21.93"},
+    "test_card": {"ru": "шаблон карточки испытания", "en": "a test-card template"},
+    "conflicts": {"ru": "где авиация и море расходятся", "en": "where aviation and marine practice disagree"},
+}
+
+
+@tool()
+def get_process(part: Annotated[str, Field(description="standards, stages, methods, change, test_card, conflicts, or all")] = "",
+                lang: Lang = "") -> dict:
+    """Returns how to run the development of a small experimental craft, built from NASA SP-2016-6105, SAE ARP4754B,
+    ARP4761A, EIA-649C, 14 CFR 21.93, FAA AC 90-89C, IMO MSC.1/Circ.1592 and TRL. Without part: an outline of the
+    parts; part=<name> gives that part in full; part='all' everything."""
     lang = _lang(lang)
     pr = CAT["process"]
-    parts = ("standards", "stages", "methods", "change", "test_card", "conflicts")
+    head = {"intro": pr["intro"], "scope": pr["scope"]}
+    if part == "all":
+        return L(head | {k: pr[k] for k in ("summary",) + tuple(PROCESS_PARTS)}, lang)
     if part:
-        if part not in parts:
-            raise ToolError("unknown part; use one of " + ", ".join(parts))
-        return L({"intro": pr["intro"], "scope": pr["scope"], part: pr[part]}, lang)
-    return L({k: pr[k] for k in ("intro", "scope", "summary") + parts}, lang)
+        if part not in PROCESS_PARTS:
+            raise ToolError("unknown part; use one of " + ", ".join(PROCESS_PARTS) + " or all")
+        return L(head | {part: pr[part]}, lang)
+    return L(head | {"summary": pr["summary"], "parts": PROCESS_PARTS,
+                     "more": {"ru": "Раздел целиком: part=<имя>; всё сразу: part='all'.",
+                              "en": "One part in full: part=<name>; everything: part='all'."}}, lang)
 
 
-@server.tool()
-def list_benchmarks(lang: str = "ru") -> dict:
-    """Published reference numbers for sanity checks (wind-tunnel L/D of a 200 g model, open vs commercial flutter speed, OpenVSP propeller error, etc.) with sources."""
+@tool()
+def list_benchmarks(lang: Lang = "") -> dict:
+    """Returns published reference numbers for sanity checks (e.g. wind-tunnel L/D of a 200 g model, open vs
+    commercial flutter speed) with sources. For how far one catalog tool was from measurements use get_validation."""
     return {"benchmarks": L(CAT["benchmarks"], _lang(lang))}
 
 
-@server.tool()
-def glossary(query: str = "", lang: str = "ru") -> dict:
-    """Short RU/EN definitions of aircraft-design terms, with Chinese/Japanese search keywords where useful. Empty query returns all terms."""
-    lang = _lang(lang)
+@tool()
+def glossary(query: Annotated[str, Field(description="term or word, Russian or English; 'all' for every definition")] = "",
+             lang: Lang = "") -> dict:
+    """Returns short RU/EN definitions of aircraft-design terms, with Chinese/Japanese search keywords where useful.
+    A query matches the term or its definition. Without a query: only the list of terms (id and name)."""
+    lang = _lang(lang, "" if query == "all" else query)
     q = query.lower().strip()
-    items = [g for g in CAT["glossary"] if not q or q in (g["id"] + g["term"]["ru"] + g["term"]["en"] + g["definition"]["ru"] + g["definition"]["en"]).lower()]
+    if not q:
+        return {"count": len(CAT["glossary"]), "terms": L([{"id": g["id"], "term": g["term"]} for g in CAT["glossary"]], lang)}
+    items = [g for g in CAT["glossary"] if q == "all" or q in (g["id"] + g["term"]["ru"] + g["term"]["en"] + g["definition"]["ru"] + g["definition"]["en"]).lower()]
     return {"count": len(items), "terms": L(items, lang)}
 
 
-@server.tool()
-def get_case(case_id: str = "strizh", lang: str = "ru") -> dict:
-    """A worked design case and its backlog of checks mapped to catalog tools. Available: 'strizh' (joined-diamond-wing pylon racer)."""
+@tool()
+def get_case(case_id: Annotated[str, Field(description="case id")] = "strizh",
+             lang: Lang = "") -> dict:
+    """Returns a worked design case and its backlog of checks, each mapped to a catalog tool. Available: 'strizh'
+    (joined-diamond-wing pylon racer). An unknown id returns the list of available cases."""
     lang = _lang(lang)
     for c in CAT["cases"]:
         if c["id"] == case_id:
@@ -297,7 +402,9 @@ def _calc_help() -> dict:
             "usage": "calculate(name='stall_speed', params={'mass_kg': 150, 'wing_area_m2': 10, 'cl_max': 1.2})"}
 
 
-def calculate(name: str, params: dict | None = None, lang: str = "ru") -> dict:
+def calculate(name: Annotated[str, Field(description="calculator name or help")],
+              params: Annotated[dict | None, Field(description="its arguments by name, SI units")] = None,
+              lang: Lang = "") -> dict:
     import inspect
     fn = CALCS.get(name)
     if not fn:
@@ -320,18 +427,22 @@ def calculate(name: str, params: dict | None = None, lang: str = "ru") -> dict:
 
 
 calculate.__doc__ = (
-    "Engineering calculators. name = one of the calls below, params = its arguments by name (SI units). "
+    "Runs one engineering calculator and returns its numbers; plain arithmetic, nothing is stored. "
+    "name = one of the calls below, params = its arguments by name (SI units). "
     "name='help' returns every calculator with its full notes.\n" +
     "\n".join(_signature(CALCS[n]) + " — " + CALC_SHORT[n] for n in CALC_DOCS))
-server.tool()(calculate)
+tool()(calculate)
 
 
-@server.tool()
-def get_validation(tool_id: str = "", quantity: str = "", task: str = "", lang: str = "ru") -> dict:
-    """Validation matrix: who computed what with which tool and how far it was from measurements (diff_pct, direction over/under).
-    Filter by tool_id (catalog id) or quantity (CL, CD, Cm…). Each row names its source, the comparison case and caveats.
-    Use it before trusting a tool's absolute numbers. Benchmark tasks (one case with open test data that anyone can compute
-    and send in): the reply lists them; task=<id> gives the task in full and only the rows that answer it."""
+@tool()
+def get_validation(tool_id: Annotated[str, Field(description="catalog id, e.g. xfoil")] = "",
+                   quantity: Annotated[str, Field(description="CL, CD, Cm, cl_max…")] = "",
+                   task: Annotated[str, Field(description="benchmark task id")] = "",
+                   lang: Lang = "") -> dict:
+    """Returns the validation matrix: who computed what with which tool and how far it was from measurements (diff_pct,
+    over/under), with source, case and caveats. Use it before trusting a tool's absolute numbers. Also lists benchmark
+    tasks (open test data anyone can compute and send in); task=<id> gives one with its rows. For reference numbers
+    not tied to a tool use list_benchmarks."""
     lang = _lang(lang)
     tasks = CAT.get("tasks", [])
     if task and task not in {t["id"] for t in tasks}:
@@ -360,9 +471,10 @@ def _contribute_links() -> dict:
             "guide": f"{base}/blob/main/CONTRIBUTING.md"}
 
 
-@server.tool()
-def how_to_contribute(lang: str = "ru") -> dict:
-    """Where to send a new tool, a correction, your own calculation for the validation matrix or a new topic.
+@tool()
+def how_to_contribute(lang: Lang = "") -> dict:
+    """Returns GitHub issue-form links (no Git needed) for a new tool, a correction, a calculation for the validation
+    matrix or a new topic, and the licences.
     Agents: offer these links to the user; do not file issues on the user's behalf without asking."""
     lang = _lang(lang)
     return L({"links": _contribute_links(),
@@ -377,9 +489,9 @@ def catalog_resource() -> str:
 
 
 @server.prompt()
-def plan_design(aircraft_type: str, goal: str, lang: str = "ru") -> str:
+def plan_design(aircraft_type: str, goal: str, lang: str = "") -> str:
     """Prompt template: plan the analysis chain for an aircraft concept using Aviateka."""
-    if _lang(lang) == "en":
+    if _lang(lang, aircraft_type, goal) == "en":
         return (f"Plan the design analysis for a {aircraft_type} with the goal: {goal}. Use find_workflows (aircraft='{aircraft_type}'), "
                 "then get_tool for each step. Prefer active tools, say which tools are stale or unverified, check list_gaps for missing capabilities "
                 "and list_benchmarks for expected accuracy. End with an ordered plan: step, tool, input, output, acceptance check.")

@@ -65,8 +65,10 @@ grep -rl "aviateka-org.github.io/aviateka" --exclude-dir=.git . | xargs sed -i "
 2. **awesome-mcp-servers** (punkpeye) — только после того, как карточка на Glama закреплена. Их правила (CONTRIBUTING, 12.2026): в README проекта должна быть обратная ссылка на карточку Glama — она уже есть, значок под заголовком README; запись — в раздел **«🚀 Aerospace & Astrodynamics»**, по алфавиту (мы встаём первыми); в описании запроса на слияние упомянуть эту обратную ссылку. Форк, одна строка, запрос на слияние. Строка:
 
 ```markdown
-- [aviateka-org/aviateka](https://github.com/aviateka-org/aviateka) [![aviateka-org/aviateka MCP server](https://glama.ai/mcp/servers/aviateka-org/aviateka/badges/score.svg)](https://glama.ai/mcp/servers/aviateka-org/aviateka) 🐍 🏠 🍎 🪟 🐧 - Open catalog of aircraft design tools (114 codes: aero, stability, structures, WIG, rotorcraft, rockets) with workflows, a validation matrix against tests, a map of MCP servers for XFOIL/OpenVSP/AVL/SU2, and engineering calculators.
+- [aviateka-org/aviateka](https://github.com/aviateka-org/aviateka) [![aviateka-org/aviateka MCP server](https://glama.ai/mcp/servers/aviateka-org/aviateka/badges/score.svg)](https://glama.ai/mcp/servers/aviateka-org/aviateka) 🐍 🏠 🍎 🪟 🐧 - Open catalog of aircraft design tools (114 codes: aero, stability, structures, WIG, rotorcraft, rockets) with workflows, a validation matrix against tests, a map of MCP servers for XFOIL/OpenVSP/AVL/SU2, and engineering calculators. `uvx aviateka-mcp`
 ```
+
+   Подано 07.12.2026 от имени хранителя: https://github.com/punkpeye/awesome-mcp-servers/pull/22037 (бот поставил метки has-emoji, has-glama, valid-name; ждёт хранителя списка). / Filed 2026-12-07 as #22037.
 
    Текст запроса на слияние:
 
