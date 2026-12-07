@@ -101,3 +101,9 @@ The official MCP Registry updates itself on every release. Other directories are
 Файлы Space лежат в `deploy/hf-space/` (Dockerfile и карточка). Создать Space типа Docker на аккаунте хранителя, загрузить оба файла — Space соберёт образ из PyPI и поднимет сервер на `/mcp`. После нового выпуска на PyPI нажать в настройках Space «Factory rebuild», чтобы подтянуть версию. Проверка: `npx @modelcontextprotocol/inspector` с адресом `https://<space-host>/mcp`.
 
 Space files are in `deploy/hf-space/`. Create a Docker Space on the maintainer's account and upload both files; it builds from PyPI and serves `/mcp`. After a PyPI release, use Factory rebuild in the Space settings.
+
+## Сетевой адрес на Render / Remote address on Render
+
+Файл `render.yaml` в корне — готовый Blueprint. В Render: New → Blueprint → репозиторий aviateka-org/aviateka. Сервис соберёт каталог из `data/` и поднимет сервер на `https://<имя>.onrender.com/mcp`; после каждого слияния в main пересобирается сам. Бесплатный тариф засыпает через 15 минут без вызовов и просыпается около минуты ([Render, free](https://render.com/docs/free)); перед подачей в каталог коннекторов Claude перевести на тариф без сна или на свою машину. Проверка на месте до выкладки: `python -m aviateka_mcp.server --http --host 0.0.0.0 --port 8765` и вызов с чужим заголовком Host — 07.12.2026 прошло (initialize, 14 инструментов, calculate).
+
+`render.yaml` is a ready Blueprint: Render → New → Blueprint → this repository. It builds the catalog from `data/`, serves `/mcp`, and redeploys on every merge to main. The free plan sleeps after 15 idle minutes; switch to an always-on plan before submitting to the Claude connectors directory.

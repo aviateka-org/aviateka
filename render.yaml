@@ -1,0 +1,18 @@
+# Render Blueprint: Авиатека как удалённый сервер MCP по HTTPS (адрес …onrender.com/mcp).
+# Render Blueprint: Aviateka as a remote MCP server over HTTPS (address …onrender.com/mcp).
+# Бесплатный тариф засыпает через 15 минут без вызовов и просыпается около минуты.
+# The free plan sleeps after 15 idle minutes and takes about a minute to wake up.
+# Каталог собирается из data/ при каждом выкладывании, поэтому совпадает с main.
+# The catalog is built from data/ on every deploy, so it always matches main.
+services:
+  - type: web
+    name: aviateka-mcp
+    runtime: python
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install "mcp>=1.2" pyyaml jsonschema && python scripts/build_catalog.py
+    startCommand: python -m aviateka_mcp.server --http --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
