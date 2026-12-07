@@ -4,7 +4,7 @@ id: pterasoftware
 name: Ptera Software
 url: https://github.com/camUrban/PteraSoftware
 org: C. Urban
-last_commit: '2026-11-23'
+last_commit: '2026-12-06'
 code: Python
 disciplines: [aero]
 map: [aero, L2]

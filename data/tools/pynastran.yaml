@@ -4,7 +4,7 @@ id: pynastran
 name: pyNastran
 url: https://github.com/SteveDoyle2/pyNastran
 org: S. Doyle
-last_commit: '2026-11-25'
+last_commit: '2026-12-06'
 code: Python
 disciplines: [structures]
 map: [structures, L3]

@@ -4,7 +4,7 @@ id: openaerostruct
 name: OpenAeroStruct
 url: https://github.com/mdolab/OpenAeroStruct
 org: MDO Lab
-last_commit: '2026-11-10'
+last_commit: '2026-12-01'
 code: Python
 disciplines: [structures, aero, mdo]
 map: [structures, L1]
