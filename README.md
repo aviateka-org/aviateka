@@ -39,6 +39,15 @@
 - «Насколько VLM совпадает с продувками для крыла с низким удлинением?» / "How well does VLM match wind-tunnel data for low-aspect-ratio wings?"
 - «Каких открытых инструментов не хватает для винтокрылых?» / "Which open tools are missing for rotorcraft?"
 
+## Примеры в Colab / Colab examples
+
+Запускаются в браузере, без установки / Run in the browser, nothing to install:
+
+| Пример / Example | |
+|---|---|
+| Подводное крыло: поляра профиля (NeuralFoil) → скорость начала кавитации / Hydrofoil: section polar (NeuralFoil) → cavitation onset speed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/01_hydrofoil_cavitation.ipynb) |
+| Крыло у воды: прирост подъёмной силы и падение индуктивного сопротивления (вихревая решётка с зеркалом) и сверка с опытом / Wing near water: lift gain and induced-drag drop (mirror-image VLM), checked against tests | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/02_wig_ground_effect.ipynb) |
+
 ## MCP-сервер / MCP server
 
 ```bash
