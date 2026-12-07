@@ -402,6 +402,18 @@ def _calc_help() -> dict:
             "usage": "calculate(name='stall_speed', params={'mass_kg': 150, 'wing_area_m2': 10, 'cl_max': 1.2})"}
 
 
+def _round(x: Any, digits: int = 5) -> Any:
+    """Пять значащих цифр: точнее исходные данные калькуляторов не знают, а лишние знаки стоят агенту токенов.
+    Five significant digits: the inputs are not known better, and extra digits cost the agent tokens."""
+    if isinstance(x, float):
+        return float(f"{x:.{digits}g}")
+    if isinstance(x, dict):
+        return {k: _round(v, digits) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_round(v, digits) for v in x]
+    return x
+
+
 def calculate(name: Annotated[str, Field(description="calculator name or help")],
               params: Annotated[dict | None, Field(description="its arguments by name, SI units")] = None,
               lang: Lang = "") -> dict:
@@ -419,7 +431,7 @@ def calculate(name: Annotated[str, Field(description="calculator name or help")]
     if unknown:
         raise ToolError(f"{name}: unknown parameter(s) {unknown}; expected {_signature(fn)}")
     try:
-        return fn(**args)
+        return _round(fn(**args))
     except TypeError as e:
         raise ToolError(f"{name}: {e}; expected {_signature(fn)}") from None
     except ValueError as e:
@@ -427,7 +439,7 @@ def calculate(name: Annotated[str, Field(description="calculator name or help")]
 
 
 calculate.__doc__ = (
-    "Runs one engineering calculator and returns its numbers; plain arithmetic, nothing is stored. "
+    "Runs one engineering calculator and returns its numbers (5 significant digits); plain arithmetic, nothing is stored. "
     "name = one of the calls below, params = its arguments by name (SI units). "
     "name='help' returns every calculator with its full notes.\n" +
     "\n".join(_signature(CALCS[n]) + " — " + CALC_SHORT[n] for n in CALC_DOCS))

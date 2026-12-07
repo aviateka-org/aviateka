@@ -35,3 +35,18 @@ mcp:
   note:
     ru: Один инструмент — поляра профиля по углам атаки при заданном числе Рейнольдса.
     en: One tool — an airfoil polar over an angle sweep at a given Reynolds number.
+- name: xfoil-mcp (Saxeman)
+  url: https://github.com/Saxeman/xfoil-mcp
+  author: Andrew Saxe (Saxeman)
+  license: not stated
+  tools: 7
+  updated: '2026-10-04'
+  transport: [stdio]
+  needs:
+    ru: Docker и собранные образы рабочих контейнеров; для печати — 3D-принтер Bambu по MQTT.
+    en: Docker and the built worker images; for printing, a Bambu 3D printer over MQTT.
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: 'Поляры и оценка вариантов профиля с закрылком, пакетные «кампании» расчётов в песочнице после одобрения человеком, печать сечения на 3D-принтере с подтверждением. Файла лицензии в репозитории нет — без разрешения автора код брать нельзя.'
+    en: 'Polars and evaluation of flapped airfoil variants, batch calculation "campaigns" in a sandbox after a human approves them, printing a section on a 3D printer with confirmation. The repository has no licence file, so the code cannot be reused without the author''s permission.'
