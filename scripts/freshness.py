@@ -75,7 +75,7 @@ def collect_urls():
             urls.setdefault(u, set()).add(where)
     for p in glob.glob(os.path.join(DATA, "tools", "*.yaml")):
         t = yaml.safe_load(open(p, encoding="utf-8"))
-        for u in [t.get("url")] + (t.get("sources") or []):
+        for u in [t.get("url")] + (t.get("sources") or []) + [m.get("url") for m in t.get("mcp") or []]:
             add(u, f"tools/{t['id']}")
     g = yaml.safe_load(open(os.path.join(DATA, "gaps.yaml"), encoding="utf-8"))
     for x in g["gaps"]:
@@ -96,7 +96,7 @@ def main():
     meta = yaml.safe_load(open(meta_path, encoding="utf-8"))
     stale_days = meta["stale_days"]
 
-    jobs = {}
+    jobs, mcp_jobs = {}, []
     for p in sorted(glob.glob(os.path.join(DATA, "tools", "*.yaml"))):
         t = yaml.safe_load(open(p, encoding="utf-8"))
         if only and t["id"] not in only:
@@ -104,6 +104,10 @@ def main():
         r = repo_url(t.get("url"))
         if r:
             jobs[p] = (t, r)
+        for m in t.get("mcp") or []:
+            mr = repo_url(m.get("url"))
+            if mr:
+                mcp_jobs.append((p, t["id"], m, mr))
 
     changed, failed, status_moves = [], [], []
     with cf.ThreadPoolExecutor(8) as ex:
@@ -130,6 +134,22 @@ def main():
                     else:
                         text = re.sub(r"^(org:.*)$", rf"\1\nlast_commit: '{date}'", text, count=1, flags=re.M)
                     open(p, "w", encoding="utf-8").write(text)
+    # серверы MCP: дата в поле updated внутри списка mcp / MCP servers: the date sits in `updated` inside the mcp list
+    with cf.ThreadPoolExecutor(8) as ex:
+        res = list(ex.map(lambda j: last_commit(j[3]), mcp_jobs))
+    for (p, tid, m, mr), (date, e) in zip(mcp_jobs, res):
+        old = str(m.get("updated") or "") or None
+        if not date:
+            failed.append((f"{tid} · MCP {m['name']}", mr, (e or ["?"])[0]))
+            continue
+        if date != old:
+            changed.append((f"{tid} · MCP {m['name']}", old, date))
+            if write:
+                text = open(p, encoding="utf-8").read()
+                pat = r"(url: " + re.escape(m["url"]) + r"\n(?:[ \t]+[^\n]*\n)*?[ \t]+updated: )'?[0-9-]+'?"
+                text = re.sub(pat, lambda x: x.group(1) + f"'{date}'", text, count=1)
+                open(p, "w", encoding="utf-8").write(text)
+
     if write and not only:
         text = open(meta_path, encoding="utf-8").read()
         text = re.sub(r"^as_of:.*$", f"as_of: '{today.isoformat()}'", text, count=1, flags=re.M)
@@ -150,7 +170,7 @@ def main():
                 bad_links.append((url, kind, ", ".join(sorted(urls[url]))))
 
     lines = [f"# Свежесть данных / Data freshness — {today.isoformat()}", "",
-             f"Проверено репозиториев / repositories checked: {len(jobs)}; новые даты / new dates: {len(changed)}; "
+             f"Проверено репозиториев / repositories checked: {len(jobs) + len(mcp_jobs)}; новые даты / new dates: {len(changed)}; "
              f"не удалось / failed: {len(failed)}; проблемные ссылки / link problems: {len(bad_links)}.", ""]
     if changed:
         lines += ["## Новые даты коммитов / New commit dates", "", "| Инструмент / Tool | Было / Was | Стало / Now |", "|---|---|---|"]

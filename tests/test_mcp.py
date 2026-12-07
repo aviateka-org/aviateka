@@ -35,6 +35,12 @@ async def main():
             r1 = payload(await p("search_tools", {"query": "флаттер"}))
             print("search 'флаттер':", [t["id"] for t in r1["tools"]])
             assert "loadskernel" in [t["id"] for t in r1["tools"]]
+            rm = payload(await p("search_tools", {"has_mcp": True, "lang": "en"}))
+            got = {t["id"] for t in rm["tools"]}
+            assert {"xfoil", "openvsp", "avl", "su2", "tigl", "aviary", "flow5", "jsbsim"} <= got, got
+            assert all(t["mcp"] for t in rm["tools"]), rm
+            ov = payload(await p("get_tool", {"tool_id": "openvsp", "lang": "en"}))
+            assert ov["mcp"][0]["needs"] and ov["mcp"][0]["checked"] in ("listed", "code", "run"), ov["mcp"]
             r2 = payload(await p("search_tools", {"discipline": "propulsion", "lang": "en"}))
             print("propulsion:", [t["id"] for t in r2["tools"]])
             r3 = payload(await p("get_tool", {"tool_id": "optvl", "lang": "en"}))

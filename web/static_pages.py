@@ -104,7 +104,7 @@ def page(cat, path, title, description, body, depth):
 {extra}<style>{CSS}</style>
 </head>
 <body>
-<header><a class="brand" href="{up}index.html">Авиатека</a><a href="{up}catalog.html">Каталог / Catalog</a><a href="{up}tools/index.html">Все инструменты / All tools</a></header>
+<header><a class="brand" href="{up}index.html">Авиатека</a><a href="{up}catalog.html">Каталог / Catalog</a><a href="{up}tools/index.html">Все инструменты / All tools</a><a href="{up}mcp-servers.html">Серверы MCP / MCP servers</a></header>
 <main>
 {body}
 </main>
@@ -135,7 +135,8 @@ def write_api(cat, dist, by_tool_wf, by_tool_val):
              "license": {"data": "CC-BY-4.0", "code": "MIT"},
              "card_url": base + "api/tools/{id}.json", "page_url": base + "tools/{id}.html",
              "statuses": {k: v["en"] for k, v in cat["statuses"].items()},
-             "tools": [{k: t.get(k) for k in keys} | {"summary": t["summary"]["en"]} for t in sorted(cat["tools"], key=lambda t: t["id"])]}
+             "mcp_url": base + "api/mcp.json",
+             "tools": [{k: t.get(k) for k in keys} | {"summary": t["summary"]["en"], "has_mcp": bool(t.get("mcp"))} for t in sorted(cat["tools"], key=lambda t: t["id"])]}
     dump("index.json", index)
     open(os.path.join(dist, "badge.svg"), "w", encoding="utf-8").write(BADGE)
     for t in cat["tools"]:
@@ -146,6 +147,60 @@ def write_api(cat, dist, by_tool_wf, by_tool_val):
     dump("workflows.json", cat["workflows"])
     dump("gaps.json", cat["gaps"])
     dump("validation.json", cat.get("validation", []))
+    dump("mcp.json", cat.get("mcp_servers", []))
+
+
+def mcp_block(m, lang, L, st):
+    state = st.get(m["status"], {}).get(lang, m["status"])
+    rows = [(L["mneeds"], E(m["needs"][lang]))]
+    if m.get("install"):
+        rows.append((L["minst"], f"<code>{E(m['install'])}</code>"))
+    rows.append(("", E(f"{m['tools']} {L['mtools']} · {state}, {L['mupd']} {m['updated']} · {m['license']} · {m['author']} · {L['mchk'][m['checked']]} ({m['checked_on']})")))
+    note = f"<p>{E(m['note'][lang])}</p>" if m.get("note") else ""
+    dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
+    return f'<p><a href="{E(m["url"])}"><b>{E(m["name"])}</b></a></p>{note}<dl>{dl}</dl>'
+
+
+def write_mcp_page(cat, dist):
+    """Страница-карта серверов MCP для самих программ / the map of MCP servers for the programs themselves."""
+    tools = {t["id"]: t for t in cat["tools"]}
+    st = cat["statuses"]
+    servers = cat.get("mcp_servers", [])
+    def rows(lang):
+        out = []
+        for m in servers:
+            progs = ", ".join(f'<a href="tools/{E(p)}.html">{E(tools[p]["name"])}</a>' for p in m["programs"])
+            state = st.get(m["status"], {}).get(lang, m["status"])
+            out.append(f'<tr><td><a href="{E(m["url"])}">{E(m["name"])}</a></td><td>{progs}</td><td>{m["tools"]}</td>'
+                       f'<td>{E(state)}, {E(m["updated"])}</td><td>{E(m["needs"][lang])}</td></tr>')
+        return "".join(out)
+    n = len(servers)
+    progs = sorted({p for m in servers for p in m["programs"]})
+    body = (f'<section lang="ru"><h1>Серверы MCP для авиационных программ</h1>'
+            f'<p class="lead">{n} серверов других авторов для {len(progs)} программ из каталога. Через них ИИ-агент сам запускает расчёт: '
+            f'строит поляру в XFOIL, правит геометрию в OpenVSP, считает AVL или SU2.</p>'
+            '<p>Авиатека подсказывает, чем считать и насколько верить результату. Эти серверы дают сам расчёт. Почти всем нужна '
+            'установленная программа — она указана в последнем столбце. Мы читали их код и пересчитали инструменты, но расчёты через '
+            'них не запускали. Если вы запускали — <a href="https://github.com/' + E(cat["repo"]) + '/issues/new/choose">напишите</a>, '
+            'отметим в карточке. Состояние: «живой» — код менялся за последний год.</p>'
+            '<table><tr><th>Сервер</th><th>Программа</th><th>Инструментов</th><th>Состояние</th><th>Что поставить</th></tr>' + rows("ru") + '</table>'
+            '<p>Подключить: команда установки и подробности — на странице программы. Сама Авиатека тоже сервер MCP: <code>uvx aviateka-mcp</code>, '
+            'а <code>search_tools(has_mcp=True)</code> отдаёт этот список агенту.</p></section>'
+            f'<section lang="en"><h2>MCP servers for aircraft-design programs</h2>'
+            f'<p class="lead">{n} servers by other authors for {len(progs)} programs in the catalog. Through them an AI agent runs the calculation '
+            'itself: an XFOIL polar, an OpenVSP geometry edit, an AVL or SU2 run.</p>'
+            '<p>Aviateka tells you what to compute with and how far to trust it; these servers do the computing. Almost all need the program '
+            'installed — see the last column. We read their code and counted their tools, but did not run calculations through them. If you have, '
+            '<a href="https://github.com/' + E(cat["repo"]) + '/issues/new/choose">tell us</a> and the card will say so. State: "active" means the code changed within a year.</p>'
+            '<table><tr><th>Server</th><th>Program</th><th>Tools</th><th>State</th><th>What to install</th></tr>' + rows("en") + '</table>'
+            '<p>Install commands and details are on each program page. Aviateka itself is an MCP server too: <code>uvx aviateka-mcp</code>; '
+            '<code>search_tools(has_mcp=True)</code> gives this list to an agent. JSON: <a href="api/mcp.json">api/mcp.json</a>.</p></section>')
+    path = "mcp-servers.html"
+    open(os.path.join(dist, path), "w", encoding="utf-8").write(page(
+        cat, path, "Серверы MCP для авиационных программ / MCP servers for aircraft-design programs | Авиатека",
+        f"{n} серверов MCP: XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim — что нужно поставить и живы ли. "
+        f"{n} MCP servers for aircraft-design programs: what each needs and whether it is alive.", body, 0))
+    return path
 
 
 def build(cat, dist):
@@ -179,13 +234,19 @@ def build(cat, dist):
                                 "lic": "Лицензия", "code": "Язык", "org": "Разработчик", "links": "Ссылки",
                                 "site": "Сайт или репозиторий", "src": "Источники", "val": "Сверка с опытом",
                                 "wf": "Входит в рабочие цепочки", "none": "не указана", "fix": "Предложить правку карточки",
-                                "edit": "править файл карточки на GitHub"}),
+                                "edit": "править файл карточки на GitHub", "mcp": "Сервер MCP — запуск агентом",
+                                "mtools": "инструментов", "mneeds": "Что поставить", "minst": "Установка", "mupd": "обновлён",
+                                "mchk": {"listed": "видели в каталоге", "code": "код прочитан, инструменты пересчитаны; расчёт через него не запускали", "run": "расчёт через него запускали"},
+                                "mall": "все серверы MCP"}),
                         ("en", {"use": "Use", "cav": "Caveats", "disc": "Discipline", "fid": "Fidelity level",
                                 "stg": "Design stages", "air": "Aircraft", "status": "Status", "commit": "last commit",
                                 "lic": "Licence", "code": "Language", "org": "Developer", "links": "Links",
                                 "site": "Website or repository", "src": "Sources", "val": "Validation against tests",
                                 "wf": "Used in workflows", "none": "not stated", "fix": "Suggest a correction to this card",
-                                "edit": "edit the card file on GitHub"})):
+                                "edit": "edit the card file on GitHub", "mcp": "MCP server — run it from an agent",
+                                "mtools": "tools", "mneeds": "What to install", "minst": "Install", "mupd": "updated",
+                                "mchk": {"listed": "seen in a directory", "code": "code read, tools counted; no calculation run through it", "run": "a calculation was run through it"},
+                                "mall": "all MCP servers"})):
             status = st.get(t["status"], {}).get(lang, t["status"])
             if t.get("last_commit"):
                 status += f" ({L['commit']} {t['last_commit']})"
@@ -205,6 +266,8 @@ def build(cat, dist):
             h = "h1" if lang == "ru" else "h2"
             s = [f'<section lang="{lang}">', f"<{h}>{E(t['name'])}</{h}>", f'<p class="lead">{E(t["summary"][lang])}</p>', f"<dl>{dl}</dl>",
                  f"<h3>{L['links']}</h3><ul><li>{L['site']}: <a href=\"{E(t['url'])}\">{E(t['url'])}</a></li></ul>"]
+            if t.get("mcp"):
+                s.append(f"<h3>{L['mcp']}</h3>" + "".join(mcp_block(m, lang, L, st) for m in t["mcp"]) + f'<p><a href="../mcp-servers.html">{L["mall"]}</a></p>')
             if srcs:
                 s.append(f"<h3>{L['src']}</h3><ul>{srcs}</ul>")
             vals = by_tool_val.get(t["id"], [])
@@ -254,6 +317,7 @@ def build(cat, dist):
     write_api(cat, dist, by_tool_wf, by_tool_val)
 
     # карта сайта / sitemap
+    pages.append(write_mcp_page(cat, dist))
     urls = ["", "catalog.html"] + pages
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{E(base + u)}</loc><lastmod>{cat['as_of']}</lastmod></url>" for u in urls]
@@ -277,6 +341,9 @@ def build(cat, dist):
           f"- [Whole catalog as JSON]({base}data.json): tools, workflows, gaps, benchmarks, glossary, validation matrix (large)",
           f"- [Full text of every card]({base}llms-full.txt): the same content as Markdown",
           f"- [All tools]({base}tools/index.html): one static page per tool", "",
+          "## MCP servers for the programs themselves", "",
+          f"- [List of MCP servers]({base}mcp-servers.html) ([JSON]({base}api/mcp.json)): servers by other authors that let an agent run XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim and more; what each needs installed, its state, and how we checked it",
+          "",
           "## Runnable examples", "",
           f"- [Hydrofoil: section polar to cavitation onset (Colab)](https://colab.research.google.com/github/{cat['repo']}/blob/main/notebooks/01_hydrofoil_cavitation.ipynb)",
           f"- [Wing near water: ground-effect lift and induced drag, checked against tests (Colab)](https://colab.research.google.com/github/{cat['repo']}/blob/main/notebooks/02_wig_ground_effect.ipynb)", "",

@@ -17,3 +17,19 @@ summary:
 use:
   ru: Транспортные и лёгкие самолёты.
   en: Transport and GA aircraft.
+mcp:
+- name: Aviary MCP
+  url: https://github.com/Jezemba/Aviary
+  author: Jezemba
+  license: MIT
+  tools: 9
+  updated: '2026-03-20'
+  transport: [http]
+  needs:
+    ru: Только пакеты Python, но строго aviary 0.9.10, openmdao 3.36.0 и dymos 1.13.1 — более новые ломают единицы. Сервер слушает localhost:8600.
+    en: Python packages only, but pinned to aviary 0.9.10, openmdao 3.36.0 and dymos 1.13.1 — newer ones break unit handling. Listens on localhost:8600.
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: Пространство проектирования, параметры самолёта, профиль полёта, оптимизация траектории, проверка ограничений. Им пользуется многоагентная система MAS-Aviary из Carnegie Mellon.
+    en: Design space, aircraft parameters, mission setup, trajectory optimisation, constraint checks. Used by the MAS-Aviary multi-agent framework from Carnegie Mellon.

@@ -22,3 +22,20 @@ sources:
 - https://wiki.flightgear.org/JSBSim_Buoyant_forces
 - https://jsbsim-team.github.io/jsbsim/classJSBSim_1_1FGRotor.html
 - https://wiki.flightgear.org/Howto:Modelling_hydrodynamics_in_JSBSim
+mcp:
+- name: jsbsim-mcp
+  url: https://github.com/flyintothesky/jsbsim-mcp
+  author: flyintothesky
+  license: Apache-2.0
+  tools: 10
+  updated: '2026-07-11'
+  transport: [stdio]
+  install: pip install git+https://github.com/flyintothesky/jsbsim-mcp.git
+  needs:
+    ru: Только пакеты Python, jsbsim 1.3.1 ставится через pip. Python 3.10+.
+    en: Python packages only; jsbsim 1.3.1 installs with pip. Python 3.10+.
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: Модель динамики полёта JSBSim как сервис, который запускаешь у себя. Отдельная программа не нужна.
+    en: The JSBSim flight-dynamics model as a service you run yourself. No separate program to install.

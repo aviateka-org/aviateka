@@ -138,6 +138,7 @@ def build():
             else:
                 t["status"] = "unknown"
     tools.sort(key=lambda t: (D.index(t["map"][0]) if t["map"][0] in D else 99, F.index(t["map"][1]) if t["map"][1] in F else 99, t["name"].lower()))
+    mcp_servers = build_mcp(tools, as_of, meta["stale_days"])
 
     for rel, items in (("data/workflows.yaml", workflows), ("data/gaps.yaml", gaps["gaps"]), ("data/glossary.yaml", glossary)):
         got = [x.get("id") for x in items]
@@ -192,8 +193,22 @@ def build():
         "gaps": gaps["gaps"], "gap_marks": meta["gap_marks"], "out_of_scope": gaps["out_of_scope"],
         "benchmarks": benchmarks, "glossary": glossary, "cases": cases,
         "validation": validation, "classifier": classifier, "process": process,
+        "mcp_servers": mcp_servers,
     }
     return cat, meta, changelog, validated
+
+
+def build_mcp(tools, as_of, stale_days):
+    """Gives every MCP server of a card a status by its date and collects one list of servers, each with the programs it runs.
+    Один сервер может стоять в нескольких карточках (flow5 и flow5ctl) — в общем списке он один."""
+    servers = {}
+    for t in tools:
+        for m in t.get("mcp") or []:
+            age = (as_of - datetime.date.fromisoformat(m["updated"])).days
+            m["status"] = "active" if age <= stale_days else "stale"
+            s = servers.setdefault(m["url"], dict(m, programs=[]))
+            s["programs"].append(t["id"])
+    return sorted(servers.values(), key=lambda s: (s["status"] != "active", -s["tools"], s["name"].lower()))
 
 
 def build_process(pr, stages):

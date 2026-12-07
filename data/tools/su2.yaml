@@ -22,3 +22,20 @@ sources:
 - https://mdpi.com/2226-4310/8/7/193
 - https://github.com/su2code/SU2
 - https://arxiv.org/pdf/2109.12332.pdf
+mcp:
+- name: su2-mcp
+  url: https://github.com/cmudrc/su2-mcp
+  author: cmudrc (Carnegie Mellon)
+  license: MIT
+  tools: 17
+  updated: '2026-11-23'
+  transport: [stdio, http]
+  install: pip install su2-mcp
+  needs:
+    ru: Программы SU2_CFD и SU2_DEF; gmsh — если строить сетку из STEP. Python 3.12+.
+    en: The SU2_CFD and SU2_DEF executables; gmsh to mesh from STEP. Python 3.12+.
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: Сеанс расчёта, правка файла настроек, запуск решателя, чтение истории сходимости и поверхности. Есть режим сгущения сетки до выхода на плато. На PyPI лежит 0.1.0, в репозитории 0.5.0.
+    en: Solver sessions, config editing, solver runs, convergence history and surface sampling. Has a refine-until-plateau mesh mode. PyPI has 0.1.0, the repository 0.5.0.

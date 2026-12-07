@@ -66,6 +66,7 @@ select:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .pill.on{border-color:var(--route);border-width:2.5px;color:var(--ink);opacity:1}
 .pill.sel,.pill.sel.on{background:var(--ink);color:var(--bg);opacity:1}
 .pill.sel.on{border-color:var(--route)}
+.pill[data-mcp]::after{content:'MCP';margin-left:5px;font:800 9px/1 Overpass,sans-serif;letter-spacing:.04em;vertical-align:2px;color:var(--route)}
 .pill[data-n]::before{content:attr(data-n);position:absolute;top:-9px;left:-7px;width:19px;height:19px;border-radius:50%;background:var(--route);color:#fff;font-size:11px;line-height:19px;text-align:center}
 svg.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
 svg.route path{fill:none;stroke:var(--route);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
@@ -127,6 +128,7 @@ footer{font-size:14px;color:var(--muted)}
     <label class="f"><span data-t="fAircraft">Аппарат</span><select id="fa"></select></label>
     <label class="f"><span data-t="fStage">Этап</span><select id="fs"></select></label>
     <label class="f"><span data-t="fRoute">Цепочка на карте</span><select id="fw"></select></label>
+    <label class="f"><span data-t="fMcp">Запуск агентом</span><select id="fm"></select></label>
     <label class="f"><span data-t="fSearch">Поиск</span><input id="fq" type="search" autocomplete="off"></label>
   </div>
   <div class="chartbox">
@@ -349,6 +351,9 @@ footer{font-size:14px;color:var(--muted)}
   }
 }</pre>
   <p><button class="btn ghost" id="copy" data-t="copy">Копировать</button> <a href="data.json" data-t="dl">Каталог в JSON</a></p>
+  <h3 style="margin:28px 0 8px" data-t="hOther">Серверы MCP для самих программ</h3>
+  <p class="small" data-t="otherLead">Авиатека подсказывает, чем считать. А эти серверы других авторов дают агенту запустить сам расчёт. Почти всем нужна установленная программа. Мы читали их код и пересчитали инструменты, но сами расчёты через них не запускали.</p>
+  <div class="scroll"><table class="stack" id="othermcp"></table></div>
 </div></section>
 </main>
 
@@ -360,7 +365,7 @@ footer{font-size:14px;color:var(--muted)}
 {
 const CAT = JSON.parse(document.getElementById('cat').textContent);
 const UI = {
- ru:{title:'Авиатека',h1:'Карта открытых инструментов для летательных аппаратов всех видов',fAircraft:'Аппарат',fStage:'Этап',fRoute:'Цепочка на карте',fSearch:'Поиск',all:'все',none:'нет',ph:'флаттер, винт, low Reynolds…',
+ ru:{title:'Авиатека',h1:'Карта открытых инструментов для летательных аппаратов всех видов',fAircraft:'Аппарат',fStage:'Этап',fRoute:'Цепочка на карте',fMcp:'Запуск агентом',mcpOnly:'есть сервер MCP',mcpIn:'Сервер MCP',mcpTools:n=>`${n} инстр.`,mcpAll:'все серверы MCP →',fSearch:'Поиск',all:'все',none:'нет',ph:'флаттер, винт, low Reynolds…',
   nav:{map:'Карта',tools:'Инструменты',flows:'Цепочки',gaps:'Ниши',classes:'Классы',process:'Порядок',check:'Сверка',calc:'Калькуляторы',terms:'Термины',case:'«Стриж»',help:'Помочь',versions:'Версии',ai:'Для ИИ'},
   hCheck:'Таблица сверки: кто чем считал и насколько совпало с опытом',checkLead:'Здесь собираются сравнения программ с опытом: из статей и от участников. По ним видно, каким числам программы можно верить.',sendCalc:'Прислать свой расчёт',vth:['Программа','Случай','Расхождение с опытом','Вывод','Источник'],vref:'с чем сравнивали',over:'завышает',under:'занижает',published:'статья',community:'участник',valIn:'Сверка',
   fix:'Предложить правку этой карточки',fixTag:'правка',addTool:'Нет нужного инструмента? Предложите.',
@@ -380,9 +385,9 @@ hProc:'Порядок разработки: этапы, проверки, дор
   rMm:'Масса модели',rMv:'Скорость модели',rMi:'Iyy модели',rT2:'Время',rRe2:'Рейнольдс',tNote:k=>`×${nf(k,3)}; замедлите видео в ${nf(1/k,1)} раза`,bad:'Проверьте ввод',
   wcl0:'очень лёгкая: комнатные',wcl1:'парители и парк-флаеры',wcl2:'спортивные и тренеры',wcl3:'копии и пилонные',wcl4:'реактивные с импеллером',wcl5:'выше обычного для моделей',
   hTerms:'Термины',hCase:'Кейс',cth:['Очередь','Задача','Инструмент','Цена'],prio:['','сначала','затем','потом'],
-  hAi:'Для ИИ-агентов: MCP-сервер',aiCfg:'Подключение к Claude Desktop',copy:'Копировать',copied:'Скопировано',dl:'Каталог в JSON',mth:['Инструмент MCP','Что делает'],
+  hAi:'Для ИИ-агентов: MCP-сервер',aiCfg:'Подключение к Claude Desktop',hOther:'Серверы MCP для самих программ',otherLead:'Авиатека подсказывает, чем считать. А эти серверы других авторов дают агенту запустить сам расчёт. Почти всем нужна установленная программа. Мы читали их код и пересчитали инструменты, но сами расчёты через них не запускали.',oth:['Сервер','Программа','Инструментов','Состояние','Что поставить'],copy:'Копировать',copied:'Скопировано',dl:'Каталог в JSON',mth:['Инструмент MCP','Что делает'],
   mcp:[['get_taxonomy','Справочники: дисциплины, уровни точности, этапы, типы аппаратов'],['search_tools','Поиск по тексту на русском или английском и по фильтрам'],['get_tool','Полная карточка инструмента и цепочки, где он используется'],['find_workflows','Цепочки под задачу или тип аппарата, с критерием проверки'],['list_gaps','Пустые ниши и что не входит в каталог'],['list_benchmarks','Эталонные цифры с источниками'],['glossary','Термины RU/EN'],['get_case','Кейс «Стриж» и план проверок'],['get_classifier','Классификатор аппаратов: ветви, листья, покрытие каталога, признаки, деление у регуляторов'],['get_process','Порядок разработки малой командой: этапы с воротами, способы проверки, порядок доработки, карточка испытания, стандарты-источники'],['calculate','Калькуляторы по имени: атмосфера до 86 км, Рейнольдс и Мах, сваливание, нагрузка на крыло, подобная модель, кавитация, парашют, аэростат, висение винта, ракета, нагрев при входе; name="help" — все параметры'],['get_changelog','Версия, правила нумерации и журнал изменений'],['get_validation','Таблица сверки: насколько программы совпали с опытом'],['how_to_contribute','Куда прислать инструмент, правку или расчёт']]},
- en:{title:'Aviateka',h1:'A chart of open design tools for flying craft of every kind',fAircraft:'Aircraft',fStage:'Stage',fRoute:'Route on the chart',fSearch:'Search',all:'all',none:'none',ph:'flutter, propeller, low Reynolds…',
+ en:{title:'Aviateka',h1:'A chart of open design tools for flying craft of every kind',fAircraft:'Aircraft',fStage:'Stage',fRoute:'Route on the chart',fMcp:'Run by an agent',mcpOnly:'has an MCP server',mcpIn:'MCP server',mcpTools:n=>`${n} tool${n === 1 ? '' : 's'}`,mcpAll:'all MCP servers →',fSearch:'Search',all:'all',none:'none',ph:'flutter, propeller, low Reynolds…',
   nav:{map:'Chart',tools:'Tools',flows:'Workflows',gaps:'Gaps',classes:'Classes',process:'Process',check:'Validation',calc:'Calculators',terms:'Glossary',case:'Strizh',help:'Contribute',versions:'Versions',ai:'For AI'},
   hCheck:'Validation matrix: who computed what and how well it matched measurements',checkLead:'Comparisons of codes against measurements, from papers and from users. They show which numbers a code can be trusted with.',sendCalc:'Send your calculation',vth:['Code','Case','Mismatch with test','Takeaway','Source'],vref:'compared with',over:'over-predicts',under:'under-predicts',published:'paper',community:'user',valIn:'Validation',
   fix:'Suggest a correction to this card',fixTag:'fix',addTool:'Missing a tool? Suggest it.',
@@ -402,7 +407,7 @@ hProc:'Development process: stages, checks, changes',hProcChange:'How to run a c
   rMm:'Model mass',rMv:'Model speed',rMi:'Model Iyy',rT2:'Time',rRe2:'Reynolds',tNote:k=>`×${nf(k,3)}; slow video down ${nf(1/k,1)}×`,bad:'Check the input',
   wcl0:'very light: indoor',wcl1:'gliders and park flyers',wcl2:'sport and trainers',wcl3:'scale and pylon',wcl4:'EDF jets',wcl5:'above the usual model range',
   hTerms:'Glossary',hCase:'Case',cth:['Order','Task','Tool','Cost'],prio:['','first','next','later'],
-  hAi:'For AI agents: MCP server',aiCfg:'Connect to Claude Desktop',copy:'Copy',copied:'Copied',dl:'Catalog as JSON',mth:['MCP tool','What it does'],
+  hAi:'For AI agents: MCP server',aiCfg:'Connect to Claude Desktop',hOther:'MCP servers for the programs themselves',otherLead:'Aviateka tells you what to compute with. These servers by other authors let an agent run the computation itself. Almost all need the program installed. We read their code and counted their tools, but did not run calculations through them.',oth:['Server','Program','Tools','State','What to install'],copy:'Copy',copied:'Copied',dl:'Catalog as JSON',mth:['MCP tool','What it does'],
   mcp:[['get_taxonomy','Lookups: disciplines, fidelity levels, stages, aircraft types'],['search_tools','Text search in Russian or English plus filters'],['get_tool','Full tool card and the workflows that use it'],['find_workflows','Tool chains for a task or aircraft type, with an acceptance check'],['list_gaps','Gaps and what the catalog does not cover'],['list_benchmarks','Reference numbers with sources'],['glossary','RU/EN terms'],['get_case','The Strizh case and its check plan'],['get_classifier','Craft classifier: branches, leaves, catalog coverage, facets, how regulators split craft'],['get_process','Development process for small teams: stages with gates, verification methods, the change procedure, a test card, source standards'],['calculate','Calculators by name: atmosphere to 86 km, Reynolds and Mach, stall, wing loading, scaled model, cavitation, parachute, balloon lift, rotor hover, rocket, entry heating; name="help" lists all parameters'],['get_changelog','Version, numbering rules and change history'],['get_validation','Validation matrix: how well codes matched measurements'],['how_to_contribute','Where to send a tool, a correction or a calculation']]}
 };
 UI.en.aiLead='The same data is available to agents through a Python MCP server. It works with the official SDK 1.x and 2.x over stdio or HTTP. The data also sits next to this page as data.json.';
@@ -410,7 +415,7 @@ UI.ru.aiLead=document.querySelector('[data-t=aiLead]').textContent;
 
 let lang = 'ru';
 try { const s = localStorage.getItem('aviateka-lang'); if (s === 'en' || s === 'ru') lang = s; } catch (e) {}
-const st = { ac: '', stage: '', q: '', sel: null, wf: '' };
+const st = { ac: '', stage: '', q: '', sel: null, wf: '', mcp: '' };
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tr = o => o == null ? '' : (typeof o === 'string' ? o : (o[lang] || o.ru));
@@ -427,6 +432,7 @@ const fmtDate = d => d ? new Date(d + 'T00:00:00Z').toLocaleDateString(lang === 
 function matches(t) {
   if (st.ac && !t.aircraft.includes(st.ac)) return false;
   if (st.stage && !t.stages.includes(st.stage)) return false;
+  if (st.mcp && !(t.mcp && t.mcp.length)) return false;
   if (st.q) {
     const hay = [t.name, t.org, t.summary.ru, t.summary.en, t.use.ru, t.use.en, t.caveat?.ru, t.caveat?.en, ...t.disciplines].join(' ').toLowerCase();
     if (!st.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w))) return false;
@@ -447,9 +453,11 @@ function renderStatic() {
   $('fa').innerHTML = `<option value="">${esc(U('all'))}</option>` + CAT.aircraft.map(a => `<option value="${a.id}">${esc(tr(a.name))}</option>`).join('');
   $('fs').innerHTML = `<option value="">${esc(U('all'))}</option>` + CAT.stages.map(a => `<option value="${a.id}">${esc(tr(a.name))}</option>`).join('');
   $('fw').innerHTML = `<option value="">${esc(U('none'))}</option>` + CAT.workflows.map(w => `<option value="${w.id}">${esc(tr(w.title))}</option>`).join('');
-  $('fa').value = st.ac; $('fs').value = st.stage; $('fw').value = st.wf;
+  $('fm').innerHTML = `<option value="">${esc(U('all'))}</option><option value="1">${esc(U('mcpOnly'))}</option>`;
+  $('fa').value = st.ac; $('fs').value = st.stage; $('fw').value = st.wf; $('fm').value = st.mcp;
   $('legend').innerHTML = ['active', 'stale', 'unknown', 'announced', 'on_request', 'proprietary'].map(s => `<span><span class="pill ${s}">${esc(tr(CAT.statuses[s]))}</span></span>`).join('') +
-    `<span><svg width="34" height="10" aria-hidden="true"><path d="M2 5H32" stroke="var(--route)" stroke-width="3.5" stroke-linecap="round"/></svg> ${esc(U('fRoute').toLowerCase())}</span>`;
+    `<span><svg width="34" height="10" aria-hidden="true"><path d="M2 5H32" stroke="var(--route)" stroke-width="3.5" stroke-linecap="round"/></svg> ${esc(U('fRoute').toLowerCase())}</span>` +
+    `<span><span class="pill active" data-mcp>${esc(U('mcpOnly'))}</span></span>`;
   renderFlows(); renderGaps(); renderClassifier(); renderProcess(); renderValidation(); renderHelp(); renderTerms(); renderCase(); renderMcp(); renderVersions(); calcAll(); calcCav(); calcChute(); calcLift(); calcHover(); calcRocket(); calcEntry();
   $('method').textContent = `${tr(CAT.name)} ${CAT.version}. ${tr(CAT.method)}`;
 }
@@ -465,7 +473,7 @@ function renderMap() {
       h += `<div class="cell${vis.length ? '' : ' empty'}">` + ts.map(t => {
         const n = steps.indexOf(t.id);
         const cls = ['pill', t.status, matches(t) || n >= 0 ? '' : 'dim', st.sel === t.id ? 'sel' : '', n >= 0 ? 'on' : '', steps.length && n < 0 && st.sel !== t.id ? 'far' : ''].join(' ');
-        return `<button class="${cls}" data-id="${t.id}"${n >= 0 ? ` data-n="${n + 1}"` : ''} title="${esc(tr(t.summary))}">${esc(t.name)}</button>`;
+        return `<button class="${cls}" data-id="${t.id}"${(t.mcp || []).length ? ' data-mcp' : ''}${n >= 0 ? ` data-n="${n + 1}"` : ''} title="${esc(tr(t.summary))}">${esc(t.name)}</button>`;
       }).join('') + `</div>`;
     }
   }
@@ -501,6 +509,7 @@ function renderDetail() {
    <dt>${esc(U('disc'))}</dt><dd>${names(CAT.disciplines, t.disciplines)}</dd><dt>${esc(U('ac'))}</dt><dd>${names(CAT.aircraft, t.aircraft)}</dd></dl>
    <p><b>${esc(U('use'))}.</b> ${esc(tr(t.use))}</p>${t.caveat ? `<p class="warn"><b>${esc(U('caveat'))}.</b> ${esc(tr(t.caveat))}</p>` : ''}
    ${wf.length ? `<p class="small"><b>${esc(U('inflows'))}:</b> ${wf.map(w => `<a href="#map" data-wf="${w.id}">${esc(tr(w.title))}</a>`).join(', ')}</p>` : ''}
+   ${(t.mcp || []).length ? `<p class="small"><b>${esc(U('mcpIn'))}:</b> ${t.mcp.map(m => `<a href="${esc(m.url)}">${esc(m.name)}</a> (${esc(U('mcpTools')(m.tools))}, ${esc(tr(CAT.statuses[m.status]))}) — ${esc(tr(m.needs))}`).join('<br>')} <a href="mcp-servers.html">${esc(U('mcpAll'))}</a></p>` : ''}
    ${VAL.filter(v => v.tool === t.id).length ? `<p class="small"><b>${esc(U('valIn'))}:</b> <a href="#check">${VAL.filter(v => v.tool === t.id).map(v => esc(tr(v.summary))).join(' ')}</a></p>` : ''}
    <p class="small"><b>${esc(U('src'))}:</b> ${t.sources.map((s, i) => `<a href="${esc(s)}">${i + 1}</a>`).join(' · ')}</p>
    <p class="small"><a href="${esc(form('correction', { tool: t.id, title: '[' + U('fixTag') + '] ' + t.name }))}">${esc(U('fix'))}</a></p>`;
@@ -603,6 +612,9 @@ function renderMcp() {
   $('cfg').textContent = JSON.stringify({ mcpServers: { aviateka: CAT.pypi_published ? { command: 'uvx', args: ['aviateka-mcp'] } : { command: 'python', args: ['-m', 'aviateka_mcp'], cwd: '/path/to/aviateka' } } }, null, 2);
   $('aiinst').textContent = CAT.pypi_published ? U('instPypi') : U('instRepo');
   $('mcptable').innerHTML = `<thead><tr><th>${a}</th><th>${b}</th></tr></thead><tbody>` + U('mcp').map(([n, d]) => `<tr><td class="nw"><code>${n}</code></td><td>${esc(d)}</td></tr>`).join('') + '</tbody>';
+  const oh = U('oth');
+  $('othermcp').innerHTML = `<thead><tr>${oh.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>` + (CAT.mcp_servers || []).map(m =>
+    `<tr><td class="nw"><a href="${esc(m.url)}">${esc(m.name)}</a></td><td>${m.programs.map(id => `<a href="#map" data-sel="${id}">${esc(TOOLS[id].name)}</a>`).join(', ')}</td><td>${m.tools}</td><td>${esc(tr(CAT.statuses[m.status]))}, ${esc(fmtDate(m.updated))}</td><td>${esc(tr(m.needs))}</td></tr>`).join('') + '</tbody>';
 }
 
 const num = id => parseFloat($(id).value);
@@ -721,6 +733,7 @@ $('lru').onclick = () => setLang('ru'); $('len').onclick = () => setLang('en');
 $('fa').onchange = e => { st.ac = e.target.value; renderAll(); };
 $('fs').onchange = e => { st.stage = e.target.value; renderAll(); };
 $('fw').onchange = e => { st.wf = e.target.value; renderAll(); };
+$('fm').onchange = e => { st.mcp = e.target.value; renderAll(); };
 $('fq').oninput = e => { st.q = e.target.value; renderAll(); };
 $('gq').oninput = renderTerms;
 document.querySelectorAll('.calc input').forEach(i => i.addEventListener('input', () => { calcAll(); calcCav(); calcChute(); calcLift(); calcHover(); calcRocket(); calcEntry(); }));
