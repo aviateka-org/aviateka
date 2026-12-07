@@ -1,0 +1,27 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: passwing
+name: PassWing
+url: https://github.com/YanYaoyuan/passwing
+org: YanYaoyuan
+last_commit: '2026-09-09'
+license: GPL-3.0
+code: C++
+status: active
+disciplines: [airfoil, aero, stability, propulsion]
+map: [aero, L1]
+fidelity: [L1]
+stages: [concept, preliminary]
+aircraft: [rc, uav, glider]
+summary:
+  ru: 'Настольная программа на Qt/C++, открыта 9 сентября 2026: профиль (импорт, правка, оптимизация, расчёт XFOIL), крыло по вихревой решётке (VLM), компоновка и устойчивость самолёта, винт по BEMT и VLM, трёхмерный просмотр сетки и потока на VTK. Windows и Linux.'
+  en: 'A Qt/C++ desktop program opened on 9 September 2026: airfoil import, editing, optimisation and XFOIL analysis, wing analysis by vortex lattice (VLM), aircraft layout and stability, propeller by BEMT and VLM, 3D mesh and flow viewing on VTK. Windows and Linux.'
+use:
+  ru: 'Профиль, крыло, самолёт и винт в одном окне, как в XFLR5, но с расчётом винта. Готовая сборка под Windows лежит в артефактах GitHub Actions, собирать не обязательно.'
+  en: 'Airfoil, wing, aircraft and propeller in one window, like XFLR5 but with propeller analysis. A ready Windows build is in the GitHub Actions artefacts, no need to compile.'
+caveat:
+  ru: 'Открыта недавно, описание на китайском; сверки с продувками не нашёл. В репозитории лежит база профилей Profili.mdb из программы Profili — её лицензию не проверял.'
+  en: 'Recently opened, README in Chinese; no comparison with wind-tunnel data found. The repository ships Profili.mdb, the airfoil database of the Profili program; its licence was not checked.'
+sources:
+- https://github.com/YanYaoyuan/passwing
+- https://github.com/YanYaoyuan/passwing/blob/main/BUILDING.md

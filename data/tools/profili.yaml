@@ -1,0 +1,41 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: profili
+name: Profili 2
+url: https://www.profili2.com/eng/
+org: Stefano Duranti
+status: commercial
+disciplines: [airfoil]
+map: [airfoil, L1]
+fidelity: [L1]
+stages: [concept, detail]
+aircraft: [rc, glider]
+summary:
+  ru: 'Старая программа для моделистов под Windows: библиотека из 2 200+ профилей с полярами, подбор и построение профилей, расчёт через встроенный XFOIL, печать нервюр. По словам автора сервера MCP, развитие остановлено около 2015 года.'
+  en: 'An old Windows program for modellers: a library of 2,200+ airfoils with polars, airfoil selection and drawing, analysis through the bundled XFOIL, rib printing. According to the MCP server''s author, development ended around 2015.'
+use:
+  ru: 'Если программа уже стоит: через сервер profili-mcp агент ищет профили в её базе по геометрии и по поляре и считает новые поляры.'
+  en: 'If it is already installed: through the profili-mcp server an agent searches its library by geometry and by polar and computes new polars.'
+caveat:
+  ru: 'Закрытая, только Windows; базовая часть бесплатна, полная версия платная. Для новых расчётов профиля открытая замена — XFOIL или XFLR5.'
+  en: 'Closed source, Windows only; the basic part is free, the full version is paid. For new airfoil work the open replacement is XFOIL or XFLR5.'
+sources:
+- https://www.profili2.com/eng/
+- https://github.com/GaillumXc/profili-mcp/blob/main/README.en.md
+mcp:
+- name: profili-mcp
+  url: https://github.com/GaillumXc/profili-mcp
+  author: GaillumXc
+  license: MIT
+  tools: 14
+  updated: '2026-11-15'
+  transport: [stdio]
+  install: uvx profili-mcp
+  needs:
+    ru: 'Windows, установленная Profili 2.x (Profili.exe, Profili.mdb и Xfoil.exe в одной папке, путь в PROFILI_DIR) и 32-битный драйвер ODBC для Access.'
+    en: 'Windows, an installed Profili 2.x (Profili.exe, Profili.mdb and Xfoil.exe in one folder, path in PROFILI_DIR) and the 32-bit Access ODBC driver.'
+  checked: code
+  checked_on: '2026-12-07'
+  note:
+    ru: 'Первый сервер MCP для Profili: поиск профилей по геометрии и по поляре, новые поляры через встроенный XFOIL, переделка толщины и кривизны, запись в базу с резервной копией.'
+    en: 'The first MCP server for Profili: airfoil search by geometry and by polar, new polars through the bundled XFOIL, thickness and camber redesign, writes to the library with a backup.'

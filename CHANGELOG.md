@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.20.0 — 2026-12-07
+
+- Две новые карточки, 116 программ. PassWing — открытая (GPL-3.0) настольная программа из Китая, открыта 9 сентября 2026: профиль с XFOIL, крыло по VLM, устойчивость самолёта, винт по BEMT и VLM. Profili 2 — старая закрытая программа для моделистов с библиотекой 2 200+ профилей; в карточке её сервер MCP profili-mcp (MIT, 14 инструментов). На карте серверов MCP 12 записей: добавлен второй сервер для XFOIL (Saxeman, 7 инструментов, с пакетными расчётами и печатью сечения; лицензии в репозитории нет). Калькуляторы отдают 5 значащих цифр вместо 15–16: точнее исходные данные не известны, а лишние знаки стоили агенту токенов.
+
+- Two new cards, 116 tools. PassWing is an open (GPL-3.0) desktop program from China opened on 9 September 2026: airfoil with XFOIL, wing by VLM, aircraft stability, propeller by BEMT and VLM. Profili 2 is an old closed program for modellers with a 2,200+ airfoil library; its card carries the profili-mcp server (MIT, 14 tools). The MCP server map has 12 entries: a second XFOIL server was added (Saxeman, 7 tools, with batch runs and section printing; no licence file). Calculators return 5 significant digits instead of 15–16: the inputs are not known better, and the extra digits cost agents tokens.
+
 ## 0.19.0 — 2026-12-07
 
 - Сервер MCP дешевле и понятнее для агентов. Язык ответа по умолчанию — язык запроса: кириллица — русский, иначе английский (раньше всегда русский); lang=ru или en выбирает явно. Все 14 инструментов помечены «только чтение» — клиент может не спрашивать человека перед вызовом. У параметров короткие описания в схеме. Длинные разделы сначала отдают оглавление: get_process — около 270 токенов вместо 3 200 (part=… или part=all — подробности), get_classifier — 1 100 вместо 2 700 (branch=… или all), list_gaps — 800 вместо 3 100 (query, mark, detail=True), glossary без запроса — список терминов, 700 вместо 2 600 (query=all — все определения). find_workflows сразу показывает у шагов данные сверки с замерами. В описаниях трёх пар, которые легко спутать (get_taxonomy и get_classifier, get_validation и list_benchmarks, search_tools и find_workflows), сказано, когда брать соседний. Инструкции сервера короче; список инструментов вместе с ними — около 3,3 тыс. токенов (было 2,8 тыс.).
