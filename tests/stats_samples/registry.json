@@ -1,0 +1,46 @@
+{
+ "servers": [
+  {
+   "server": {
+    "name": "io.github.aviateka-org/aviateka",
+    "version": "0.15.1"
+   },
+   "_meta": {
+    "io.modelcontextprotocol.registry/official": {
+     "status": "active",
+     "isLatest": false,
+     "publishedAt": "2026-11-28T10:02:41Z"
+    }
+   }
+  },
+  {
+   "server": {
+    "name": "io.github.aviateka-org/aviateka",
+    "version": "0.16.0"
+   },
+   "_meta": {
+    "io.modelcontextprotocol.registry/official": {
+     "status": "active",
+     "isLatest": true,
+     "publishedAt": "2026-11-28T10:02:41Z"
+    }
+   }
+  },
+  {
+   "server": {
+    "name": "io.github.other/x",
+    "version": "1.0.0"
+   },
+   "_meta": {
+    "io.modelcontextprotocol.registry/official": {
+     "status": "active",
+     "isLatest": true,
+     "publishedAt": "2026-11-28T10:02:41Z"
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "count": 3
+ }
+}

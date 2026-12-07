@@ -1,0 +1,76 @@
+{
+ "data": [
+  {
+   "category": "Linux",
+   "date": "2026-11-30",
+   "downloads": 1
+  },
+  {
+   "category": "Linux",
+   "date": "2026-12-01",
+   "downloads": 1
+  },
+  {
+   "category": "Linux",
+   "date": "2026-12-02",
+   "downloads": 3
+  },
+  {
+   "category": "Linux",
+   "date": "2026-12-03",
+   "downloads": 2
+  },
+  {
+   "category": "Linux",
+   "date": "2026-12-04",
+   "downloads": 7
+  },
+  {
+   "category": "Linux",
+   "date": "2026-12-05",
+   "downloads": 7
+  },
+  {
+   "category": "Linux",
+   "date": "2026-12-06",
+   "downloads": 2
+  },
+  {
+   "category": "null",
+   "date": "2026-11-30",
+   "downloads": 37
+  },
+  {
+   "category": "null",
+   "date": "2026-12-01",
+   "downloads": 19
+  },
+  {
+   "category": "null",
+   "date": "2026-12-02",
+   "downloads": 80
+  },
+  {
+   "category": "null",
+   "date": "2026-12-03",
+   "downloads": 63
+  },
+  {
+   "category": "null",
+   "date": "2026-12-04",
+   "downloads": 6
+  },
+  {
+   "category": "null",
+   "date": "2026-12-05",
+   "downloads": 7
+  },
+  {
+   "category": "null",
+   "date": "2026-12-06",
+   "downloads": 2
+  }
+ ],
+ "package": "aviateka-mcp",
+ "type": "system_downloads"
+}
