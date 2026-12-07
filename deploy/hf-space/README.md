@@ -18,7 +18,7 @@ An open catalog of design tools for aircraft, WIG craft and hydrofoils: tool car
 
 **Адрес / Endpoint:** `https://SPACE_HOST/mcp` (streamable HTTP; `SPACE_HOST` — адрес этого Space вида `owner-name.hf.space` / this Space's host)
 
-- claude.ai, Claude Desktop: Настройки → Коннекторы → свой коннектор, вставить адрес / Settings → Connectors → custom connector, paste the endpoint.
+- claude.ai, Claude Desktop и другие клиенты с удалённым MCP: добавить свой коннектор (custom connector) с этим адресом / add a custom connector with this endpoint.
 - Клиенты только со stdio / stdio-only clients: `npx mcp-remote https://SPACE_HOST/mcp`.
 - Локально без сети / locally: `uvx aviateka-mcp`.
 
