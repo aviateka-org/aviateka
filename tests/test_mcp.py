@@ -27,8 +27,9 @@ async def main():
             tools = (await s.list_tools()).tools
             names = sorted(t.name for t in tools)
             print("tools:", names)
-            assert len(names) == 24, names
+            assert len(names) == 14, names
             p = lambda n, a=None: s.call_tool(n, a or {})
+            c = lambda n, a: s.call_tool("calculate", {"name": n, "params": a})
             tax = payload(await p("get_taxonomy", {"lang": "en"}))
             assert tax["fidelity"][4]["name"] == "Measured"
             r1 = payload(await p("search_tools", {"query": "флаттер"}))
@@ -49,18 +50,18 @@ async def main():
             assert payload(await p("glossary", {"query": "флаттер"}))["count"] >= 1
             case = payload(await p("get_case", {"lang": "en"}))
             assert case["backlog"][0]["name"] == "Loads Kernel"
-            atm = payload(await p("atmosphere", {"altitude_m": 0}))
+            atm = payload(await c("atmosphere", {"altitude_m": 0}))
             assert abs(atm["density_kg_m3"] - 1.225) < 1e-3 and abs(atm["speed_of_sound_m_s"] - 340.29) < 0.05, atm
-            atm11 = payload(await p("atmosphere", {"altitude_m": 11000}))
+            atm11 = payload(await c("atmosphere", {"altitude_m": 11000}))
             assert abs(atm11["pressure_Pa"] - 22632) < 5 and abs(atm11["density_kg_m3"] - 0.3639) < 1e-3, atm11
-            rm = payload(await p("reynolds_mach", {"speed_m_s": 226.4, "chord_m": 1.92, "altitude_m": 1119, "delta_t": 15}))
+            rm = payload(await c("reynolds_mach", {"speed_m_s": 226.4, "chord_m": 1.92, "altitude_m": 1119, "delta_t": 15}))
             print(f"Strizh race: Re {rm['reynolds']:.3g}, M {rm['mach']:.3f}")
             assert abs(rm["mach"] - 0.657) < 0.005
-            vs = payload(await p("stall_speed", {"mass_kg": 2282, "wing_area_m2": 21.87, "cl_max": 1.05}))
+            vs = payload(await c("stall_speed", {"mass_kg": 2282, "wing_area_m2": 21.87, "cl_max": 1.05}))
             print(f"Strizh landing Vs {vs['stall_km_h']:.1f} km/h")
-            wl = payload(await p("wing_loading", {"mass_kg": 0.218, "wing_area_m2": 0.0854, "lang": "en"}))
+            wl = payload(await c("wing_loading", {"mass_kg": 0.218, "wing_area_m2": 0.0854, "lang": "en"}))
             print("1:16 model loading:", {k: round(v, 2) if isinstance(v, float) else v for k, v in wl.items()})
-            fr = payload(await p("froude_model", {"scale": 16, "mass_kg": 2699.465, "speed_m_s": 55, "iyy": 13508.45, "rho_model": 1.17}))
+            fr = payload(await c("froude_model", {"scale": 16, "mass_kg": 2699.465, "speed_m_s": 55, "iyy": 13508.45, "rho_model": 1.17}))
             print(f"Froude model: {fr['model_mass_kg']*1000:.0f} g, V {fr['model_speed_km_h']:.1f} km/h, Iyy {fr['model_iyy_kg_m2']:.5f}")
             assert abs(fr["model_mass_kg"] - 0.6291) < 0.001 and abs(fr["model_iyy_kg_m2"] - 0.01230) < 0.0001
             ch = payload(await p("get_changelog", {"lang": "en"}))
@@ -76,12 +77,12 @@ async def main():
             sea_t = {t["id"] for t in payload(await p("search_tools", {"aircraft": "seaplane"}))["tools"]}
             print("seaplane tools:", sorted(sea_t))
             assert {"openplaning", "dualsphysics", "jsbsim"} <= sea_t
-            hab = payload(await p("buoyancy", {"volume_m3": 2200, "gas": "hot_air", "gas_temp_c": 100, "ambient_temp_c": 10, "mass_kg": 500}))
+            hab = payload(await c("buoyancy", {"volume_m3": 2200, "gas": "hot_air", "gas_temp_c": 100, "ambient_temp_c": 10, "mass_kg": 500}))
             print(f"hot-air 2200 m3, 100/10 C: {hab['lift_kg_per_m3']:.4f} kg/m3, net {hab['net_lift_kg']:.1f} kg")
             assert abs(hab["lift_kg_per_m3"] - 0.3007) < 5e-4 and abs(hab["net_lift_kg"] - 161.5) < 0.5
-            he = payload(await p("buoyancy", {"mass_kg": 1.0557, "gas": "helium", "lang": "en"}))
+            he = payload(await c("buoyancy", {"mass_kg": 1.0557, "gas": "helium", "lang": "en"}))
             assert abs(he["needed_volume_m3"] - 1.0) < 1e-3 and he["gas"] == "helium"
-            bad = await p("buoyancy", {"volume_m3": 10, "gas": "hot_air", "gas_temp_c": 5})
+            bad = await c("buoyancy", {"volume_m3": 10, "gas": "hot_air", "gas_temp_c": 5})
             assert getattr(bad, "isError", False) or getattr(bad, "is_error", False)
             ash = {t["id"] for t in payload(await p("search_tools", {"aircraft": "airship"}))["tools"]}
             assert {"jsbsim", "airship-simulation", "openvsp"} <= ash, ash
@@ -89,27 +90,27 @@ async def main():
             assert ent == ["reentry"], ent
             rk = {w["id"] for w in payload(await p("find_workflows", {"aircraft": "rocket"}))["workflows"]}
             assert rk == {"model-rocket", "rocket-engine"}, rk
-            hv = payload(await p("rotor_hover", {"mass_kg": 1.5, "diameter_m": 0.254, "rotors": 4, "fm": 0.5,
+            hv = payload(await c("rotor_hover", {"mass_kg": 1.5, "diameter_m": 0.254, "rotors": 4, "fm": 0.5,
                                                  "drive_efficiency": 0.8, "battery_wh": 74, "usable_fraction": 0.8}))
             print(f"quad 1.5 kg, 4 x 0.254 m, FM 0.5: shaft {hv['shaft_power_total_W']:.1f} W, hover {hv['hover_time_min']:.1f} min")
             # closed form: P = sqrt((m g)^3 / (2 rho A_total)) / FM
             ref = ((1.5 * 9.80665) ** 3 / (2 * 1.225 * 4 * 3.141592653589793 * 0.254 ** 2 / 4)) ** 0.5 / 0.5
             assert abs(hv["shaft_power_total_W"] - ref) < 0.05 and abs(hv["hover_time_min"] - 17.75) < 0.05
-            ph = payload(await p("rotor_hover", {"mass_kg": 1.28, "diameter_m": 9.4 * 0.0254, "fm": 0.643, "download": 0.10,
+            ph = payload(await c("rotor_hover", {"mass_kg": 1.28, "diameter_m": 9.4 * 0.0254, "fm": 0.643, "download": 0.10,
                                                  "drive_efficiency": 0.73, "battery_wh": 68}))
             print(f"Phantom 3 Advanced, NASA mid values: {ph['electrical_power_W']:.0f} W, hover {ph['hover_time_min']:.1f} min (DJI claims ~23 min flight)")
             assert 22 < ph["hover_time_min"] < 27 and ph["fm"] == 0.643
-            dflt = payload(await p("rotor_hover", {"mass_kg": 1, "diameter_m": 0.2}))
+            dflt = payload(await c("rotor_hover", {"mass_kg": 1, "diameter_m": 0.2}))
             assert dflt["fm"] == 0.6 and dflt["download"] == 0.0
-            bad = await p("rotor_hover", {"mass_kg": 1, "diameter_m": 0.2, "fm": 1.5})
+            bad = await c("rotor_hover", {"mass_kg": 1, "diameter_m": 0.2, "fm": 1.5})
             assert getattr(bad, "isError", False) or getattr(bad, "is_error", False)
             q = {w["id"] for w in payload(await p("find_workflows", {"aircraft": "evtol"}))["workflows"]}
             assert "quadcopter" in q, q
-            hi = payload(await p("atmosphere", {"altitude_m": 70000, "geometric": True}))
+            hi = payload(await c("atmosphere", {"altitude_m": 70000, "geometric": True}))
             assert abs(hi["density_kg_m3"] - 8.2829e-5) / 8.2829e-5 < 2e-3 and abs(hi["temperature_K"] - 219.585) < 0.01, hi
-            rk = payload(await p("rocket_delta_v", {"isp_s": 325, "initial_mass_kg": 6.57, "final_mass_kg": 1.0}))
+            rk = payload(await c("rocket_delta_v", {"isp_s": 325, "initial_mass_kg": 6.57, "final_mass_kg": 1.0}))
             assert abs(rk["delta_v_m_s"] - 6000) < 10, rk["delta_v_m_s"]   # ERAU worked example: R = 6.57 for 6000 m/s at Isp 325 s
-            en = payload(await p("entry_heating", {"speed_m_s": 7500, "altitude_m": 70000, "nose_radius_m": 1.0}))
+            en = payload(await c("entry_heating", {"speed_m_s": 7500, "altitude_m": 70000, "nose_radius_m": 1.0}))
             print(f"entry 7.5 km/s, 70 km, Rn 1 m: {en['heat_flux_W_cm2']:.1f} W/cm2, M {en['mach']:.1f}")
             assert abs(en["heat_flux_W_cm2"] - 1.7415e-4 * (8.28285e-5) ** 0.5 * 7500 ** 3 / 1e4) < 0.1
             rot = {w["id"] for w in payload(await p("find_workflows", {"aircraft": "autogyro"}))["workflows"]}
@@ -117,10 +118,10 @@ async def main():
             gy = {t["id"] for t in payload(await p("search_tools", {"aircraft": "autogyro"}))["tools"]}
             print("autogyro tools:", sorted(gy))
             assert {"dynbem", "mbdyn", "rotarywingsim"} <= gy
-            cav = payload(await p("cavitation", {"speed_m_s": 20.58, "depth_m": 0.5, "cp_min": -0.6, "water_temp_c": 28}))
+            cav = payload(await c("cavitation", {"speed_m_s": 20.58, "depth_m": 0.5, "cp_min": -0.6, "water_temp_c": 28}))
             print(f"cavitation @40 kn, 0.5 m, Cpmin -0.6: sigma {cav['cavitation_number']:.3f}, cavitates {cav['cavitates']}, inception {cav['inception_speed_kn']:.1f} kn")
             assert 0.45 < cav["cavitation_number"] < 0.5 and cav["cavitates"] is True
-            ch1 = payload(await p("parachute_descent", {"mass_kg": 1.0, "diameter_m": 1.0, "target_speed_m_s": 5.0, "lang": "en"}))
+            ch1 = payload(await c("parachute_descent", {"mass_kg": 1.0, "diameter_m": 1.0, "target_speed_m_s": 5.0, "lang": "en"}))
             print(f"parachute 1 kg, flat circular D0 1 m: {ch1['descent_m_s']:.2f} m/s, D0 for 5 m/s {ch1['needed_diameter_m']:.3f} m")
             assert abs(ch1["descent_m_s"] - 5.129) < 0.01 and abs(ch1["needed_diameter_m"] - 1.026) < 0.002
             assert ch1["descent_range_m_s"][0] < ch1["descent_m_s"] < ch1["descent_range_m_s"][1]
@@ -137,7 +138,7 @@ async def main():
             badp = await p("get_process", {"part": "nope"})
             assert getattr(badp, "isError", False) or getattr(badp, "is_error", False), badp
             assert [l["id"] for l in heli["branches"][0]["leaves"]][1] == "helicopter"
-            bad = await p("parachute_descent", {"mass_kg": 1.0})
+            bad = await c("parachute_descent", {"mass_kg": 1.0})
             assert getattr(bad, "isError", False) or getattr(bad, "is_error", False), bad
             va = payload(await p("get_validation", {"tool_id": "autowing", "quantity": "CL", "lang": "en"}))
             print("validation autowing CL:", [(x["at"], x["diff_pct"]) for x in va["rows"][0]["points"]])
@@ -153,8 +154,15 @@ async def main():
             assert len(json.loads(body.contents[0].text)["tools"]) == len(CAT["tools"])
             pr = await s.get_prompt("plan_design", {"aircraft_type": "racer", "goal": "минимальное время круга"})
             assert "find_workflows" in pr.messages[0].content.text
-            bad = await s.call_tool("atmosphere", {"altitude_m": 90000})
+            bad = await c("atmosphere", {"altitude_m": 90000})
             assert getattr(bad, "isError", False) or getattr(bad, "is_error", False); print("error text:", bad.content[0].text)
+            hl = payload(await p("calculate", {"name": "help"}))
+            assert len(hl["calculators"]) == 11 and hl["calculators"][2]["call"].startswith("stall_speed(")
+            un = payload(await p("calculate", {"name": "nope"}))
+            assert un["error"] and len(un["calculators"]) == 11
+            badk = await c("stall_speed", {"mass_kg": 1, "wing_area": 1, "cl_max": 1})
+            assert getattr(badk, "isError", False) or getattr(badk, "is_error", False)
+            assert "wing_area_m2" in badk.content[0].text, badk.content[0].text
             print("ALL CHECKS PASSED")
 
 

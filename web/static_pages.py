@@ -113,6 +113,30 @@ def page(cat, path, title, description, body, depth):
 """
 
 
+def write_api(cat, dist, by_tool_wf, by_tool_val):
+    """api/index.json (оглавление), api/tools/<id>.json, api/workflows.json, api/gaps.json, api/validation.json.
+    Агент без MCP берёт оглавление и одну-две карточки вместо всего data.json."""
+    base = site_base(cat)
+    api = os.path.join(dist, "api")
+    os.makedirs(os.path.join(api, "tools"), exist_ok=True)
+    dump = lambda name, obj: json.dump(obj, open(os.path.join(api, name), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    keys = ("id", "name", "status", "disciplines", "aircraft")
+    index = {"name": "Aviateka", "version": cat["version"], "as_of": cat["as_of"],
+             "license": {"data": "CC-BY-4.0", "code": "MIT"},
+             "card_url": base + "api/tools/{id}.json", "page_url": base + "tools/{id}.html",
+             "statuses": {k: v["en"] for k, v in cat["statuses"].items()},
+             "tools": [{k: t.get(k) for k in keys} | {"summary": t["summary"]["en"]} for t in sorted(cat["tools"], key=lambda t: t["id"])]}
+    dump("index.json", index)
+    for t in cat["tools"]:
+        card = dict(t, workflows=[w["id"] for w in by_tool_wf.get(t["id"], [])],
+                    validation=by_tool_val.get(t["id"], []), page=base + f"tools/{t['id']}.html",
+                    edit=f"https://github.com/{cat['repo']}/edit/main/data/tools/{t['id']}.yaml")
+        dump(f"tools/{t['id']}.json", card)
+    dump("workflows.json", cat["workflows"])
+    dump("gaps.json", cat["gaps"])
+    dump("validation.json", cat.get("validation", []))
+
+
 def build(cat, dist):
     base = site_base(cat)
     repo = f"https://github.com/{cat['repo']}"
@@ -206,6 +230,9 @@ def build(cat, dist):
              f"{len(cat['tools'])} open tools for designing aircraft, WIG craft and hydrofoils.", body, 1))
     pages.append("tools/index.html")
 
+    # дешёвый JSON для агентов: оглавление + карточка на файл / cheap JSON for agents: an index plus one file per card
+    write_api(cat, dist, by_tool_wf, by_tool_val)
+
     # карта сайта / sitemap
     urls = ["", "catalog.html"] + pages
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -221,8 +248,13 @@ def build(cat, dist):
           "program computes, its fidelity level, design stage, whether it is alive, and how well its numbers matched "
           "experiments. It also ships an MCP server so AI assistants can query it: `uvx aviateka-mcp` "
           "(MCP Registry name io.github." + cat["repo"] + ").", "",
+          "## Cheapest way for agents", "",
+          f"- [Index of all tools]({base}api/index.json): id, name, status, filters and a one-line summary per tool (start here)",
+          f"- One card: {base}api/tools/<id>.json — the full card of one tool, its workflows and validation rows (about 1–3 KB)",
+          f"- [Workflows]({base}api/workflows.json), [gaps]({base}api/gaps.json), [validation matrix]({base}api/validation.json)",
+          "- Calculators: the MCP tool `calculate(name, params)`; `calculate(name='help')` lists them", "",
           "## Data", "",
-          f"- [Whole catalog as JSON]({base}data.json): tools, workflows, gaps, benchmarks, glossary, validation matrix",
+          f"- [Whole catalog as JSON]({base}data.json): tools, workflows, gaps, benchmarks, glossary, validation matrix (large)",
           f"- [Full text of every card]({base}llms-full.txt): the same content as Markdown",
           f"- [All tools]({base}tools/index.html): one static page per tool", "",
           "## Contribute", "",
