@@ -1,0 +1,41 @@
+{
+ "data": [
+  {
+   "category": "without_mirrors",
+   "date": "2026-11-30",
+   "downloads": 38
+  },
+  {
+   "category": "without_mirrors",
+   "date": "2026-12-01",
+   "downloads": 20
+  },
+  {
+   "category": "without_mirrors",
+   "date": "2026-12-02",
+   "downloads": 83
+  },
+  {
+   "category": "without_mirrors",
+   "date": "2026-12-03",
+   "downloads": 65
+  },
+  {
+   "category": "without_mirrors",
+   "date": "2026-12-04",
+   "downloads": 13
+  },
+  {
+   "category": "without_mirrors",
+   "date": "2026-12-05",
+   "downloads": 14
+  },
+  {
+   "category": "without_mirrors",
+   "date": "2026-12-06",
+   "downloads": 4
+  }
+ ],
+ "package": "aviateka-mcp",
+ "type": "overall_downloads"
+}

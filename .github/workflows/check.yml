@@ -28,3 +28,5 @@ jobs:
           python web/build_page.py
       - name: Сквозная проверка MCP-сервера / MCP end-to-end test
         run: python tests/test_mcp.py
+      - name: Сбор статистики на образцах / Stats collector on samples
+        run: python scripts/collect_stats.py --out /tmp/stats --offline --today 2026-12-07

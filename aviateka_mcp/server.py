@@ -70,7 +70,7 @@ INSTRUCTIONS = (
     "Start with find_workflows for a task or aircraft type, then search_tools / get_tool for details. "
     "Check list_gaps before promising that a tool exists, and list_benchmarks for expected accuracy. "
     "Statuses: active = code changed within 365 days; stale = older; unknown = date not checked. "
-    "Licences marked null were not verified: check the repository. Calculators: atmosphere, reynolds_mach, stall_speed, wing_loading, froude_model, cavitation, parachute_descent, buoyancy, rotor_hover, rocket_delta_v, entry_heating. "
+    "Licences marked null were not verified: check the repository. Calculators go through calculate(name, params): atmosphere, reynolds_mach, stall_speed, wing_loading, froude_model, cavitation, parachute_descent, buoyancy, rotor_hover, rocket_delta_v, entry_heating; calculate(name='help') lists their parameters. "
     "Covers flying craft of every kind: aircraft and rotorcraft, fabric craft and balloons, airships, seaplanes, WIG and hydrofoil craft, high-speed and entry vehicles, civil rockets; get_classifier shows the craft classes and how well each is covered. get_process gives a development and verification procedure for small teams (stages with gates, verification methods, the change procedure, a test card) built from NASA, SAE ARP4754B/4761A, EIA-649C, 14 CFR 21.93, FAA AC 90-89C and IMO sources. get_validation shows how well tools matched measurements. "
     "get_changelog lists versions and what changed; how_to_contribute says how to send corrections and calculations. "
     "Pass lang='en' for English, default is Russian."
@@ -229,99 +229,96 @@ def get_case(case_id: str = "strizh", lang: str = "ru") -> dict:
     return {"error": f"unknown case '{case_id}'", "available": [c["id"] for c in CAT["cases"]]}
 
 
-@server.tool()
-def atmosphere(altitude_m: float, delta_t: float = 0.0, geometric: bool = False) -> dict:
-    """U.S. Standard Atmosphere 1976 (equal to ISA below 32 km), −500 m to 86 km: temperature, pressure, density, speed of
-    sound, viscosity. altitude_m is geopotential as in ISA tables; set geometric=True for height above sea level (matters
-    above ~20 km). delta_t shifts temperature (°C) at standard pressure."""
-    return _safe(calc.atmosphere, altitude_m, delta_t, geometric)
+# Калькуляторы собраны в один инструмент calculate: список инструментов у агента вдвое короче.
+# Calculators live behind one tool, calculate: the agent's tool list is about half as long.
+CALC_DOCS = {
+    "atmosphere": "U.S. Standard Atmosphere 1976 (equal to ISA below 32 km), −500 m to 86 km: temperature, pressure, density, "
+                  "speed of sound, viscosity. altitude_m is geopotential as in ISA tables; geometric=True for height above sea "
+                  "level (matters above ~20 km). delta_t shifts temperature (°C) at standard pressure.",
+    "reynolds_mach": "Reynolds number (speed × chord / kinematic viscosity) and Mach number at a given altitude.",
+    "stall_speed": "Stall speed from mass, wing area and maximum lift coefficient; also 1.3·Vs approach speed.",
+    "wing_loading": "Wing loading in kg/m² and g/dm², plus cubic wing loading (oz/ft^1.5) with the usual RC-model class.",
+    "froude_model": "Dynamically similar (Froude-scaled) flying model: model mass, speed and inertias for a length scale "
+                    "(full/model), plus time and Reynolds factors. rho_full/rho_model when the two fly at different densities.",
+    "cavitation": "Hydrofoil cavitation: cavitation number at speed and depth, and the speed where it starts (sigma = -Cp_min). "
+                  "cp_min is the section's minimum pressure coefficient (negative, e.g. from XFOIL). Salt water by default.",
+    "parachute_descent": "Steady descent rate, or canopy size for a target rate: V = sqrt(2·m·g / (rho·CD0·S0)). mass_kg: all under "
+                         "the canopy. Canopy as area_m2 (nominal S0) or diameter_m (D0), and/or target_speed_m_s. canopy: "
+                         "flat_circular, extended_skirt_10, ringsail, ringslot, disk_gap_band, conical_ribbon, flat_ribbon, "
+                         "guide_surface_ribbed (CD0 ranges from Knacke / AFFDL-TR-78-151), or pass cd0. Returns the rate with its "
+                         "range, landing energy and equivalent free-fall height.",
+    "buoyancy": "Lift of a balloon, airship or aerostat: L = V·(rho_air − rho_gas), gas at ambient pressure, dry air. gas: helium, "
+                "hydrogen or hot_air (gas_temp_c = inside air, default 100 °C); for helium/hydrogen gas_temp_c is optional "
+                "superheat and purity the lifting-gas share. volume_m3 gives gross lift; add mass_kg (everything but the gas) for "
+                "net lift and the volume needed. Ambient: ISA at altitude_m, or ambient_temp_c / delta_t.",
+    "rotor_hover": "Hover power by momentum theory: T = m·g/n, v_i = sqrt(T/(2·rho·A)), P = T·v_i/FM per rotor. fm: NASA measured "
+                   "0.58–0.72 for 9–15 in drone rotors. download: share of thrust lost on the body (NASA 5–15 %). "
+                   "drive_efficiency (motor+ESC, NASA 50–77 %) gives electrical power; battery_wh and usable_fraction give hover "
+                   "time. No coaxial or overlap correction.",
+    "rocket_delta_v": "Ideal velocity gain of one stage: dv = Isp·g0·ln(m0/mf), no gravity, drag or steering losses. Give "
+                      "final_mass_kg or propellant_kg; with thrust_N also thrust-to-weight, mass flow and burn time.",
+    "entry_heating": "Atmospheric entry: stagnation-point convective heat flux by Sutton–Graves, q = k·sqrt(rho/Rn)·V³ (Earth air, "
+                     "cold wall, no radiation), plus Mach and dynamic pressure. altitude_m geometric, up to 86 km. W/cm² with a "
+                     "range for k 1.63e-4…1.83e-4.",
+}
+CALC_SHORT = {
+    "atmosphere": "standard atmosphere to 86 km: T, p, rho, a, mu",
+    "reynolds_mach": "Reynolds and Mach numbers",
+    "stall_speed": "stall and approach speed",
+    "wing_loading": "wing loading, cubic loading, RC class",
+    "froude_model": "Froude-scaled flying model: mass, speed, inertias",
+    "cavitation": "hydrofoil cavitation number and onset speed",
+    "parachute_descent": "parachute descent rate or canopy size",
+    "buoyancy": "balloon or airship lift: helium, hydrogen, hot air",
+    "rotor_hover": "multirotor or helicopter hover power and time",
+    "rocket_delta_v": "ideal delta-v of one rocket stage",
+    "entry_heating": "entry stagnation-point heat flux (Sutton–Graves)",
+}
+CALCS = {n: getattr(calc, n) for n in CALC_DOCS}
 
 
-@server.tool()
-def reynolds_mach(speed_m_s: float, chord_m: float, altitude_m: float = 0.0, delta_t: float = 0.0) -> dict:
-    """Reynolds number (speed × chord / kinematic viscosity) and Mach number at a given altitude."""
-    return _safe(calc.reynolds_mach, speed_m_s, chord_m, altitude_m, delta_t)
+def _signature(fn) -> str:
+    import inspect
+    parts = []
+    for p in inspect.signature(fn).parameters.values():
+        if p.name == "lang":
+            continue
+        parts.append(p.name if p.default is inspect.Parameter.empty else f"{p.name}={p.default!r}")
+    return f"{fn.__name__}({', '.join(parts)})"
 
 
-@server.tool()
-def stall_speed(mass_kg: float, wing_area_m2: float, cl_max: float, altitude_m: float = 0.0, delta_t: float = 0.0) -> dict:
-    """Stall speed from mass, wing area and maximum lift coefficient; also 1.3·Vs approach speed."""
-    return _safe(calc.stall_speed, mass_kg, wing_area_m2, cl_max, altitude_m, delta_t)
+def _calc_help() -> dict:
+    return {"calculators": [{"name": n, "call": _signature(CALCS[n]), "about": CALC_DOCS[n]} for n in CALC_DOCS],
+            "usage": "calculate(name='stall_speed', params={'mass_kg': 150, 'wing_area_m2': 10, 'cl_max': 1.2})"}
 
 
-@server.tool()
-def wing_loading(mass_kg: float, wing_area_m2: float, lang: str = "ru") -> dict:
-    """Wing loading in kg/m² and g/dm², plus cubic wing loading (oz/ft^1.5) with the usual RC-model class, to compare aircraft of different size."""
-    return _safe(calc.wing_loading, mass_kg, wing_area_m2, _lang(lang))
+def calculate(name: str, params: dict | None = None, lang: str = "ru") -> dict:
+    import inspect
+    fn = CALCS.get(name)
+    if not fn:
+        return {"error": f"unknown calculator '{name}'" if name not in ("", "help") else None, **_calc_help()}
+    args = dict(params or {})
+    if "lang" in inspect.signature(fn).parameters:
+        args["lang"] = _lang(args.get("lang") or lang)
+    else:
+        args.pop("lang", None)
+    allowed = set(inspect.signature(fn).parameters)
+    unknown = sorted(set(args) - allowed)
+    if unknown:
+        raise ToolError(f"{name}: unknown parameter(s) {unknown}; expected {_signature(fn)}")
+    try:
+        return fn(**args)
+    except TypeError as e:
+        raise ToolError(f"{name}: {e}; expected {_signature(fn)}") from None
+    except ValueError as e:
+        raise ToolError(str(e)) from None
 
 
-@server.tool()
-def froude_model(scale: float, mass_kg: float, speed_m_s: float | None = None, ixx: float | None = None, iyy: float | None = None,
-                 izz: float | None = None, rho_full: float = 1.225, rho_model: float = 1.225) -> dict:
-    """Dynamically similar (Froude-scaled) flying model: model mass, speed and inertias for a length scale (full/model), plus time and Reynolds factors.
-    Use rho_full/rho_model when the full-size aircraft and the model fly at different air densities."""
-    return _safe(calc.froude_model, scale, mass_kg, speed_m_s, ixx, iyy, izz, rho_full, rho_model)
-
-
-@server.tool()
-def cavitation(speed_m_s: float, depth_m: float, cp_min: float, water_temp_c: float = 20.0, salt: bool = True, p_atm: float = 101325.0) -> dict:
-    """Hydrofoil cavitation check: cavitation number at the given speed and depth, and the speed where cavitation starts (sigma = -Cp_min).
-    cp_min is the section's minimum pressure coefficient (negative, e.g. from XFOIL). Salt water by default."""
-    return _safe(calc.cavitation, speed_m_s, depth_m, cp_min, water_temp_c, salt, p_atm)
-
-
-@server.tool()
-def parachute_descent(mass_kg: float, canopy: str = "flat_circular", cd0: float | None = None, area_m2: float | None = None,
-                      diameter_m: float | None = None, target_speed_m_s: float | None = None, altitude_m: float = 0.0,
-                      delta_t: float = 0.0, lang: str = "ru") -> dict:
-    """Parachute steady descent rate, or the canopy size for a target rate: V = sqrt(2·m·g / (rho·CD0·S0)).
-    mass_kg: everything under the canopy, canopy included. Give the canopy as area_m2 (nominal area S0 = whole fabric incl. vent)
-    or diameter_m (nominal D0), and/or target_speed_m_s. canopy: flat_circular, extended_skirt_10, ringsail, ringslot,
-    disk_gap_band, conical_ribbon, flat_ribbon, guide_surface_ribbed (CD0 ranges from Knacke / AFFDL-TR-78-151), or pass cd0.
-    Returns the rate with its range over the CD0 range, landing energy and the equivalent free-fall height."""
-    return _safe(calc.parachute_descent, mass_kg, canopy, cd0, area_m2, diameter_m, target_speed_m_s, altitude_m, delta_t, _lang(lang))
-
-
-@server.tool()
-def buoyancy(volume_m3: float | None = None, gas: str = "helium", gas_temp_c: float | None = None, purity: float = 1.0,
-             mass_kg: float | None = None, altitude_m: float = 0.0, ambient_temp_c: float | None = None,
-             delta_t: float = 0.0, lang: str = "ru") -> dict:
-    """Lift of a balloon, airship or tethered aerostat: L = V·(rho_air − rho_gas), gas pressure equal to ambient, dry air.
-    gas: helium, hydrogen or hot_air (gas_temp_c = air inside the envelope, default 100 °C). For helium and hydrogen,
-    gas_temp_c is optional superheat (default: ambient) and purity is the share of lifting gas (rest is air).
-    Give volume_m3 to get gross lift (kg); add mass_kg (envelope, structure, load — not the gas) to get net lift and the
-    volume needed. Ambient: ISA at altitude_m, or set ambient_temp_c (or delta_t)."""
-    return _safe(calc.buoyancy, volume_m3, gas, gas_temp_c, purity, mass_kg, altitude_m, ambient_temp_c, delta_t, _lang(lang))
-
-
-@server.tool()
-def rotor_hover(mass_kg: float, diameter_m: float, rotors: int = 4, fm: float = 0.6, altitude_m: float = 0.0,
-                delta_t: float = 0.0, drive_efficiency: float | None = None, battery_wh: float | None = None,
-                usable_fraction: float = 1.0, download: float = 0.0, lang: str = "ru") -> dict:
-    """Hover power of a multirotor or helicopter by momentum theory: T = m·g/n, v_i = sqrt(T/(2·rho·A)),
-    P_shaft = T·v_i / FM per rotor. fm = figure of merit (NASA measured 0.58–0.72 for production 9–15 in drone rotors;
-    smaller rotors can be below 0.5). download = share of rotor thrust lost on the body (NASA: 5–15 %).
-    drive_efficiency (motor and speed controller, NASA: 50–77 %) gives electrical power; battery_wh and usable_fraction
-    give hover time. Rotors are treated as separate: no coaxial or overlap correction."""
-    return _safe(calc.rotor_hover, mass_kg, diameter_m, rotors, fm, altitude_m, delta_t, drive_efficiency,
-                 battery_wh, usable_fraction, download, _lang(lang))
-
-
-@server.tool()
-def rocket_delta_v(isp_s: float, initial_mass_kg: float, final_mass_kg: float | None = None,
-                   propellant_kg: float | None = None, thrust_N: float | None = None, lang: str = "ru") -> dict:
-    """Ideal velocity gain of one rocket stage: dv = Isp·g0·ln(m0/mf) (no gravity, drag or steering losses).
-    Give final_mass_kg (after burnout) or propellant_kg. With thrust_N also thrust-to-weight at start and burnout,
-    mass flow and burn time."""
-    return _safe(calc.rocket_delta_v, isp_s, initial_mass_kg, final_mass_kg, propellant_kg, thrust_N, _lang(lang))
-
-
-@server.tool()
-def entry_heating(speed_m_s: float, altitude_m: float, nose_radius_m: float, k: float = 1.7415e-4, lang: str = "ru") -> dict:
-    """Atmospheric entry: convective heat flux at the nose stagnation point by Sutton–Graves, q = k·sqrt(rho/Rn)·V³
-    (Earth air, cold wall, no shock-layer radiation), plus Mach and dynamic pressure. altitude_m is geometric, up to 86 km.
-    Returns W/cm² and a range for k from 1.63e-4 to 1.83e-4 found in the literature."""
-    return _safe(calc.entry_heating, speed_m_s, altitude_m, nose_radius_m, k, _lang(lang))
+calculate.__doc__ = (
+    "Engineering calculators. name = one of the calls below, params = its arguments by name (SI units). "
+    "name='help' returns every calculator with its full notes.\n" +
+    "\n".join(_signature(CALCS[n]) + " — " + CALC_SHORT[n] for n in CALC_DOCS))
+server.tool()(calculate)
 
 
 @server.tool()
@@ -379,10 +376,13 @@ def plan_design(aircraft_type: str, goal: str, lang: str = "ru") -> str:
 def main() -> None:
     if "--http" in sys.argv:
         port = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8000
+        # --host 0.0.0.0 для облака (Hugging Face Space, Docker); по умолчанию только этот компьютер.
+        # --host 0.0.0.0 for a cloud host (Hugging Face Space, Docker); default is this machine only.
+        host = sys.argv[sys.argv.index("--host") + 1] if "--host" in sys.argv else "127.0.0.1"
         try:
-            server.run("streamable-http", port=port)
-        except TypeError:                       # SDK 1.x takes port from settings
-            server.settings.port = port
+            server.run("streamable-http", host=host, port=port)
+        except TypeError:                       # SDK 1.x takes host and port from settings
+            server.settings.host, server.settings.port = host, port
             server.run("streamable-http")
     else:
         server.run("stdio")

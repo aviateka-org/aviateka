@@ -1,0 +1,42 @@
+# Раз в неделю: скачивания с PyPI (по дням и системам), запись в каталоге MCP, звёзды на GitHub.
+# Пишет только в ветку stats; main не трогает. Запускается до еженедельной сводки (08:45 по Бангкоку).
+# Weekly: PyPI downloads (daily, by OS), MCP Registry entry, GitHub stars. Writes only to the stats branch.
+name: Статистика / Stats
+
+on:
+  schedule:
+    - cron: "23 1 * * 1"   # понедельник 01:23 UTC = 08:23 Бангкок / Mondays 01:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: stats
+          path: stats-branch
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Сбор / Collect
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/collect_stats.py --out stats-branch/stats
+      - name: Запись в ветку stats / Commit to the stats branch
+        working-directory: stats-branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats
+          if git diff --cached --quiet; then echo "Нет изменений / no changes"; exit 0; fi
+          git commit -m "Статистика: PyPI, каталог MCP, звёзды $(date -u +%F)"
+          git push origin stats

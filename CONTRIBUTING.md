@@ -101,3 +101,15 @@ By contributing you agree that your contribution is published under the project'
 ### How we talk
 
 Respectfully and to the point. Criticise data, not people. Answer newcomers so they want to come back.
+
+## Авторам инструментов / For tool authors
+
+Ваша программа уже может быть в каталоге: найдите её на <https://aviateka-org.github.io/aviateka/tools/>. На странице инструмента две ссылки: форма правки без Git и прямая правка файла карточки на GitHub. Там же — значок для вашего README, он ведёт на страницу инструмента:
+
+```markdown
+[![Aviateka](https://aviateka-org.github.io/aviateka/badge.svg)](https://aviateka-org.github.io/aviateka/tools/<id>.html)
+```
+
+Сверка с опытом (насколько ваша программа совпала с продувкой или испытанием) — самое ценное, что можно прислать: форма «Расчёт / Calculation».
+
+Your tool may already be listed: find it at <https://aviateka-org.github.io/aviateka/tools/>. Each tool page has a no-Git correction form, a direct edit link for the card file, and a README badge (above) that links to the page. A validation result — how well your code matched a wind-tunnel or flight test — is the most valuable thing to send: use the Calculation form.

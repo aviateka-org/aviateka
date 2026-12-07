@@ -38,3 +38,25 @@ grep -rl "aviateka-org.github.io/aviateka" --exclude-dir=.git . | xargs sed -i "
 ---
 
 **English, in short.** Contributions arrive as free text through forms; maintainers turn them into catalog format (the strict second layer). Reply within a week, check the source, write both `ru` and `en`, credit the author, close with thanks. To release: `python scripts/bump.py --ru ... --en ...` (adds the changelog entry and bumps `pyproject.toml`, `server.json`, `CITATION.cff`; the freshness bot does it itself when cards change), run `python scripts/build_catalog.py`, merge into `main`. No tag needed: `release.yml` sees the version is not on PyPI yet and releases it (PyPI, MCP Registry, GitHub release tagged `vX.Y.Z`); unchanged versions are skipped. One-time setup: `scripts/setup_repo.sh`, a PyPI trusted publisher, optionally Zenodo.
+
+## Каталоги MCP / MCP directories
+
+Официальный каталог MCP обновляется сам при каждом выпуске (`release.yml`). Остальные каталоги наполняются вручную, и именно они приводят людей и агентов. Порядок:
+
+1. **Glama** — войти на <https://glama.ai/mcp/servers> через GitHub (аккаунт хранителя из `glama.json`), «Add Server» → `https://github.com/aviateka-org/aviateka`. Glama сам соберёт сервер и проверит инструменты; файл `glama.json` подтверждает, кто хранитель. Адрес карточки: `https://glama.ai/mcp/servers/aviateka-org/aviateka`.
+2. **awesome-mcp-servers** (punkpeye) — только после того, как карточка на Glama одобрена: их робот требует ссылку на Glama. Форк, строка в разделе по алфавиту, запрос на слияние. Строка:
+
+```markdown
+- [aviateka-org/aviateka](https://github.com/aviateka-org/aviateka) [glama](https://glama.ai/mcp/servers/aviateka-org/aviateka) 🐍 🏠 🍎 🪟 🐧 - Open catalog of aircraft design tools: 113 open-source codes (aero, stability, structures, WIG, rotorcraft, rockets) with workflows, validation data and engineering calculators.
+```
+
+   Раздел выбрать по текущему оглавлению списка (на 12.2026 ближе всего «Data Science Tools»; если появится раздел науки или инженерии — туда).
+3. **mcp.so** — форма «Submit» на сайте или обращение в их репозитории.
+
+The official MCP Registry updates itself on every release. Other directories are manual and they are what brings people and agents: Glama first (sign in with the maintainer's GitHub account listed in `glama.json`, Add Server), then awesome-mcp-servers (its bot requires the Glama link; entry line above), then mcp.so.
+
+## MCP без установки / Remote MCP (Hugging Face Space)
+
+Файлы Space лежат в `deploy/hf-space/` (Dockerfile и карточка). Создать Space типа Docker на аккаунте хранителя, загрузить оба файла — Space соберёт образ из PyPI и поднимет сервер на `/mcp`. После нового выпуска на PyPI нажать в настройках Space «Factory rebuild», чтобы подтянуть версию. Проверка: `npx @modelcontextprotocol/inspector` с адресом `https://<space-host>/mcp`.
+
+Space files are in `deploy/hf-space/`. Create a Docker Space on the maintainer's account and upload both files; it builds from PyPI and serves `/mcp`. After a PyPI release, use Factory rebuild in the Space settings.
