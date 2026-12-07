@@ -7,9 +7,11 @@
 The catalog is drawn by a script in the browser, and AI crawlers do not run scripts.
 So every tool also gets a plain HTML page, plus a list of all tools, a sitemap and
 short guides for AI agents (llms.txt, llms-full.txt)."""
+import hashlib
 import html
 import json
 import os
+import re
 
 E = html.escape
 
@@ -307,6 +309,31 @@ def write_mcp_page(cat, dist):
     return path
 
 
+def write_indexnow(cat, dist, base, urls):
+    """Файл ключа IndexNow и опись страниц с отпечатками для scripts/indexnow.py.
+    IndexNow key file and a page list with fingerprints for scripts/indexnow.py.
+
+    Отпечаток считается без номера версии в подвале и без версии и даты в разметке Dataset:
+    они стоят на каждой странице, и без этого любой выпуск выглядел бы как правка всех страниц.
+    Главная и каталог всё равно меняются с каждым выпуском — на них журнал изменений.
+    The fingerprint ignores the footer version and the Dataset markup version and date: they are on
+    every page, and otherwise every release would look like an edit of every page. The home page
+    and the catalog still change with each release: they carry the changelog."""
+    key = ((cat.get("site") or {}).get("indexnow_key") or "").strip()
+    if not key:
+        return
+    open(os.path.join(dist, key + ".txt"), "w", encoding="utf-8").write(key)
+    pages = {}
+    for u in urls:
+        path = os.path.join(dist, u if u and not u.endswith("/") else u + "index.html")
+        text = open(path, encoding="utf-8").read()
+        text = text.replace(f"Авиатека {cat['version']} ·", "Авиатека ·")
+        text = re.sub(r'"(version|dateModified)": ?"[^"]*"', "", text)
+        pages[base + u] = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+    json.dump({"key": key, "keyLocation": base + key + ".txt", "pages": pages},
+              open(os.path.join(dist, "indexnow.json"), "w", encoding="utf-8"), indent=0, sort_keys=True)
+
+
 def build(cat, dist):
     base = site_base(cat)
     repo = f"https://github.com/{cat['repo']}"
@@ -429,6 +456,7 @@ def build(cat, dist):
     sm += [f"<url><loc>{E(base + u)}</loc><lastmod>{cat['as_of']}</lastmod></url>" for u in urls]
     sm.append("</urlset>")
     open(os.path.join(dist, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
+    write_indexnow(cat, dist, base, urls)
 
     # путеводители для ИИ / guides for AI agents (https://llmstxt.org)
     lt = [f"# Авиатека / Aviateka", "",
