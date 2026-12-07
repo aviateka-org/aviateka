@@ -4,7 +4,7 @@ id: pybamm
 name: PyBaMM
 url: https://github.com/pybamm-team/PyBaMM
 org: PyBaMM team
-last_commit: '2026-12-04'
+last_commit: '2026-12-07'
 license: BSD-3-Clause
 code: Python
 disciplines: [propulsion]

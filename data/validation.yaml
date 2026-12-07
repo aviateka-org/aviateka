@@ -142,7 +142,7 @@
   caveats:
     ru: Версия VSPAERO в статье не названа. В таблице статьи опечатка в номере отчёта (TN-1442 вместо TN-1422), а строка конусности 1,0 повторяет строку удлинения 4. Объяснение про концевые вихри — наше, не из статьи.
     en: The VSPAERO version is not named. The paper's table misprints the report number (TN-1442 for TN-1422), and the taper-1.0 row repeats the aspect-ratio-4 row. The tip-vortex explanation is ours, not the paper's.
-  source: https://scipedia.com/wd/images/d/da/Review_245729681709_1042_TSP_RIMNI_56492.pdf
+  source: https://doi.org/10.23967/j.rimni.2024.10.56492
   source_date: '2024'
   kind: published
   added: '2026-12-07'
@@ -163,9 +163,9 @@
     ru: AVL завышает эффективность рулей — производные по отклонению до 50 % больше опыта по модулю. Расчёт RANS там же повторил ход сопротивления и момента до CL 0,6.
     en: AVL over-predicts control effectiveness — control derivatives up to 50 % larger than the tests in absolute value. RANS in the same study followed the drag and moment trends up to CL 0.6.
   caveats:
-    ru: Дано только «до 50 %», по каждой производной отдельно в тексте цифр нет. Нестандартная компоновка с большой стреловидностью и отрывом на внутренней части крыла.
-    en: Only "up to 50 %" is stated; the text gives no per-derivative numbers. An unusual, highly swept layout with separation on the inner wing.
-  source: https://repository.tudelft.nl/file/File_c00f80ae-5112-44a4-92e4-6e962d74a2c2
+    ru: Дано только «до 50 %», по каждой производной отдельно в тексте цифр нет. Нестандартная компоновка с большой стреловидностью и отрывом на внутренней части крыла. Статья AIAA 2025-0852; в декабре 2026 репозиторий TU Delft переложил файл, ссылка ведёт на запись.
+    en: Only "up to 50 %" is stated; the text gives no per-derivative numbers. An unusual, highly swept layout with separation on the inner wing. Paper AIAA 2025-0852; in December 2026 the TU Delft repository moved the file, so the link points to the record.
+  source: https://repository.tudelft.nl/record/uuid:442a9e8d-3c31-48e4-9c8e-e01ed0f0bab1
   source_date: 2025-01
   kind: published
   added: '2026-12-07'
