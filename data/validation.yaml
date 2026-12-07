@@ -63,3 +63,131 @@
   kind: published
   added: 2026-11-26
   added_by: editorial
+- id: pechlivanoglou2026-xfoil-naca824
+  tool: xfoil
+  tool_version: '6.99'
+  case:
+    ru: 112 профилей NACA из отчёта 824, числа Рейнольдса 3, 6 и 9 млн, гладкие и с шероховатостью на носке
+    en: 112 NACA sections from Report 824, Reynolds numbers 3, 6 and 9 million, smooth and with leading-edge roughness
+  reference:
+    ru: Продувки NACA в малотурбулентных трубах Лэнгли (NACA Report 824)
+    en: NACA tests in the Langley low-turbulence tunnels (NACA Report 824)
+  parameter: re_million
+  points:
+  - {at: all, quantity: lift-curve slope (median), diff_pct: 2.2, direction: over}
+  - {at: smooth, quantity: cl_max (median), diff_pct: 16.6, direction: over}
+  - {at: rough, quantity: cl_max (median), diff_pct: 56.1, direction: over}
+  - {at: 3, quantity: cd (N_crit 11), diff_pct: 15.9, direction: under}
+  - {at: 6, quantity: cd (N_crit 11), diff_pct: 14.7, direction: under}
+  - {at: 9, quantity: cd (N_crit 11), diff_pct: 15.2, direction: under}
+  summary:
+    ru: Наклон кривой подъёмной силы почти точен (+2 %), но максимум подъёмной силы завышен на 17 % у гладких профилей и на 56 % у шероховатых; сопротивление занижено примерно на 15 % при любом Рейнольдсе.
+    en: The lift-curve slope is close (+2 %), but maximum lift is over-predicted by 17 % on smooth sections and 56 % on rough ones; drag is under-predicted by about 15 % at every Reynolds number.
+  caveats:
+    ru: Препринт без рецензии, данные сняты с графиков распознаванием и обработаны автоматически. Числа — медианы по десяткам профилей, отдельный профиль может уйти дальше. Занижение сопротивления пропадает при N_crit около 5 — автор считает это подгонкой, а не уровнем турбулентности.
+    en: An un-reviewed preprint; data were read off the charts by OCR and processed automatically. Numbers are medians over dozens of sections; a single section can be further off. The drag offset vanishes near N_crit 5, which the author treats as calibration, not a turbulence level.
+  source: https://www.preprints.org/manuscript/202610.3028
+  source_date: 2026-10
+  kind: published
+  added: '2026-12-07'
+  added_by: editorial
+- id: pechlivanoglou2026-avl-hoerner
+  tool: avl
+  tool_version: '3.52'
+  case:
+    ru: Прямые и стреловидные крылья удлинением 0,8–20, в том числе крылья малого удлинения
+    en: Straight and swept wings of aspect ratio 0.8–20, including low-aspect-ratio wings
+  reference:
+    ru: Опытные данные из книги Хёрнера «Fluid-Dynamic Lift»
+    en: Test data compiled in Hoerner's Fluid-Dynamic Lift
+  parameter: wing_family
+  points:
+  - {at: 'swept, A 3–6', quantity: lift-curve slope (mean), diff_pct: 4, direction: null}
+  - {at: 'low A, sharp edges', quantity: lift-curve slope (median), diff_pct: 4.4, direction: under}
+  - {at: 'low A, rounded edges', quantity: lift-curve slope (median), diff_pct: 7.9, direction: over}
+  summary:
+    ru: Наклон кривой подъёмной силы у стреловидных крыльев — в пределах 4 %; у крыльев малого удлинения AVL занижает его для острых кромок (на 4 %) и завышает для скруглённых (на 8 %) — форма кромки ему не видна.
+    en: Lift-curve slope of swept wings within 4 %; for low-aspect-ratio wings AVL under-predicts sharp-edged plates (by 4 %) and over-predicts rounded-edge wings (by 8 %) — it cannot see the edge shape.
+  caveats:
+    ru: Препринт без рецензии. Опыт взят из сводки Хёрнера, а не из первичных отчётов; данные сняты с графиков.
+    en: An un-reviewed preprint. The test data come from Hoerner's compilation, not the primary reports, and were read off the charts.
+  source: https://www.preprints.org/manuscript/202610.3028
+  source_date: 2026-10
+  kind: published
+  added: '2026-12-07'
+  added_by: editorial
+- id: rosascordova2024-vspaero-wings
+  tool: openvsp
+  tool_version: null
+  case:
+    ru: Стреловидное крыло NACA R-1208 (удлинение 8, стреловидность 45°), прямые крылья NACA TN-1422 (удлинение 9) и прямоугольные крылья при Re 100 000
+    en: The NACA R-1208 swept wing (aspect ratio 8, 45° sweep), the NACA TN-1422 straight wings (aspect ratio 9) and rectangular wings at Re 100,000
+  reference:
+    ru: Продувки NACA (R-1208, TN-1422) и опыты Kumar и Krishnan при малом Рейнольдсе
+    en: NACA tunnel tests (R-1208, TN-1422) and the low-Reynolds tests of Kumar and Krishnan
+  parameter: aspect_ratio
+  points:
+  - {at: 8, quantity: CL_alpha (45° sweep), computed: 3.700, measured: 3.493, diff_pct: 5.91, direction: over}
+  - {at: 9, quantity: CL_alpha (no washout), computed: 4.915, measured: 4.850, diff_pct: 1.34, direction: over}
+  - {at: 9, quantity: CL_alpha (2° washout), computed: 4.920, measured: 4.938, diff_pct: 0.38, direction: under}
+  - {at: 2, quantity: CL_alpha (Re 1e5), computed: 2.4483, measured: 3.0814, diff_pct: 20.55, direction: under}
+  - {at: 3, quantity: CL_alpha (Re 1e5), computed: 3.1137, measured: 3.6697, diff_pct: 15.15, direction: under}
+  - {at: 4, quantity: CL_alpha (Re 1e5), computed: 3.5926, measured: 3.7876, diff_pct: 5.15, direction: under}
+  - {at: 5, quantity: CL_alpha (Re 1e5), computed: 3.9388, measured: 3.8615, diff_pct: 2.00, direction: over}
+  summary:
+    ru: Решётка VSPAERO даёт наклон кривой подъёмной силы обычных крыльев с точностью 1–6 %; у коротких крыльев при малом Рейнольдсе занижает его на 15–21 % — вероятно, из-за подъёмной силы от концевых вихрей, которой в решётке нет.
+    en: The VSPAERO vortex lattice gets the lift-curve slope of ordinary wings within 1–6 %; on short wings at low Reynolds number it under-predicts by 15–21 %, probably because the lattice lacks the lift added by tip vortices.
+  caveats:
+    ru: Версия VSPAERO в статье не названа. В таблице статьи опечатка в номере отчёта (TN-1442 вместо TN-1422), а строка конусности 1,0 повторяет строку удлинения 4. Объяснение про концевые вихри — наше, не из статьи.
+    en: The VSPAERO version is not named. The paper's table misprints the report number (TN-1442 for TN-1422), and the taper-1.0 row repeats the aspect-ratio-4 row. The tip-vortex explanation is ours, not the paper's.
+  source: https://scipedia.com/wd/images/d/da/Review_245729681709_1042_TSP_RIMNI_56492.pdf
+  source_date: '2024'
+  kind: published
+  added: '2026-12-07'
+  added_by: editorial
+- id: asaro2025-avl-flying-v
+  tool: avl
+  tool_version: null
+  case:
+    ru: Уменьшенная модель «летающего крыла» Flying-V (TU Delft)
+    en: Sub-scale model of the Flying-V flying wing (TU Delft)
+  reference:
+    ru: Продувки модели в трубе и лётные испытания
+    en: Wind-tunnel tests of the model and flight tests
+  parameter: derivative
+  points:
+  - {at: control derivatives, quantity: moment due to control deflection, diff_pct: 50, direction: over}
+  summary:
+    ru: AVL завышает эффективность рулей — производные по отклонению до 50 % больше опыта по модулю. Расчёт RANS там же повторил ход сопротивления и момента до CL 0,6.
+    en: AVL over-predicts control effectiveness — control derivatives up to 50 % larger than the tests in absolute value. RANS in the same study followed the drag and moment trends up to CL 0.6.
+  caveats:
+    ru: Дано только «до 50 %», по каждой производной отдельно в тексте цифр нет. Нестандартная компоновка с большой стреловидностью и отрывом на внутренней части крыла.
+    en: Only "up to 50 %" is stated; the text gives no per-derivative numbers. An unusual, highly swept layout with separation on the inner wing.
+  source: https://repository.tudelft.nl/file/File_c00f80ae-5112-44a4-92e4-6e962d74a2c2
+  source_date: 2025-01
+  kind: published
+  added: '2026-12-07'
+  added_by: editorial
+- id: kallstrom2022-xfoil-ssca09
+  tool: xfoil
+  tool_version: null
+  case:
+    ru: Профиль лопасти SSC-A09, M 0,5, Re 4,57 млн (опыт 63)
+    en: SSC-A09 rotor-blade airfoil, M 0.5, Re 4.57 million (run 63)
+  reference:
+    ru: Продувки в трубе, по которым строятся таблицы профилей для винтокрылых
+    en: Wind-tunnel tests used to build rotorcraft airfoil tables
+  parameter: mach
+  points:
+  - {at: 0.5, quantity: cl_max, computed: 1.313, measured: 1.121, diff_pct: 17.1, direction: over}
+  summary:
+    ru: Максимум подъёмной силы завышен на 17 %. В целом XFOIL точен на линейном участке и до M 0,4, а выше склонен завышать подъёмную силу и занижать сопротивление.
+    en: Maximum lift over-predicted by 17 %. Overall XFOIL is accurate in the linear range and below M 0.4, and above that tends to over-predict lift and under-predict drag.
+  caveats:
+    ru: Процент посчитан нами из двух чисел статьи; остальное сравнение в статье дано словами и графиками.
+    en: The percentage is ours, from the paper's two numbers; the rest of the comparison is given in words and plots.
+  source: https://ntrs.nasa.gov/api/citations/20220000003/downloads/1538_Kallstrom_011822.pdf
+  source_date: 2022-01
+  kind: published
+  added: '2026-12-07'
+  added_by: editorial
