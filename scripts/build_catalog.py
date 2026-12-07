@@ -77,10 +77,11 @@ def build():
     changelog = load("changelog.yaml")
     validation = load("validation.yaml") or []
     tasks = load("tasks.yaml") or []
+    questions = load("questions.yaml") or []
     classifier = load("classifier.yaml")
     process = load("process.yaml")
     cases = [load(os.path.relpath(p, DATA)) for p in sorted(glob.glob(os.path.join(DATA, "cases", "*.yaml")))]
-    if errors or any(x is BROKEN for x in [meta, tax, workflows, gaps, benchmarks, glossary, changelog, validation, tasks, classifier, process] + cases):
+    if errors or any(x is BROKEN for x in [meta, tax, workflows, gaps, benchmarks, glossary, changelog, validation, tasks, questions, classifier, process] + cases):
         return None, None, None, False
 
     D = [d["id"] for d in tax["disciplines"]]
@@ -169,6 +170,7 @@ def build():
         if v.get("tool") is not None and v["tool"] not in ids:
             err(where, f"нет инструмента {v['tool']}", f"no tool {v['tool']}")
     tasks = build_tasks(tasks, validation, ids)
+    check_questions(questions, ids, {w["id"] for w in workflows}, vids, {t["id"] for t in tasks}, {g["id"] for g in gaps["gaps"]})
 
     vs = []
     for e in changelog:
@@ -195,9 +197,34 @@ def build():
         "gaps": gaps["gaps"], "gap_marks": meta["gap_marks"], "out_of_scope": gaps["out_of_scope"],
         "benchmarks": benchmarks, "glossary": glossary, "cases": cases,
         "validation": validation, "classifier": classifier, "process": process,
-        "mcp_servers": mcp_servers, "tasks": tasks,
+        "mcp_servers": mcp_servers, "tasks": tasks, "questions": questions,
     }
     return cat, meta, changelog, validated
+
+
+def check_questions(qs, tools, workflows, vids, tasks, gaps):
+    """Страницы-ответы ссылаются только на то, что есть в каталоге / answer pages refer only to what the catalog has."""
+    rel = "data/questions.yaml"
+    got = [q.get("id") for q in qs]
+    dup = sorted({i for i in got if got.count(i) > 1})
+    if dup:
+        err(rel, f"повторяются id: {dup}", f"duplicate ids: {dup}")
+    for q in qs:
+        w = f"[{q.get('id')}]"
+        for f in ("q", "a"):
+            x = q.get(f)
+            if not (isinstance(x, dict) and x.get("ru") and x.get("en")):
+                err(rel, f"{w} {f}: нужны тексты ru и en", f"{w} {f}: ru and en texts are required")
+        for key, known in (("tools", tools), ("validation", vids), ("gaps", gaps)):
+            for x in q.get(key, []):
+                if x not in known:
+                    err(rel, f"{w} {key}: нет {x}", f"{w} {key}: no {x}")
+        if q.get("workflow") and q["workflow"] not in workflows:
+            err(rel, f"{w} нет цепочки {q['workflow']}", f"{w} no workflow {q['workflow']}")
+        if q.get("task") and q["task"] not in tasks:
+            err(rel, f"{w} нет задачи {q['task']}", f"{w} no task {q['task']}")
+        if not q.get("tools"):
+            err(rel, f"{w} нужен хотя бы один инструмент", f"{w} at least one tool is needed")
 
 
 def build_tasks(tasks, validation, ids):

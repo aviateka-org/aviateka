@@ -1,0 +1,106 @@
+# Страницы-ответы: частый вопрос → короткий ответ из карточек, цепочек и таблицы сверки.
+# Answer pages: a common question → a short answer built from cards, workflows and the validation matrix.
+# Каждое утверждение ответа должно опираться на карточку или строку сверки по ссылкам ниже.
+# Every claim in an answer must rest on a card or validation row listed below it.
+- id: wig-wing
+  q:
+    ru: Чем посчитать крыло экраноплана?
+    en: What can compute a WIG craft wing?
+  a:
+    ru: Для первых цифр годится вихревая решётка с зеркальным экраном — AVL или VSPAERO из OpenVSP. Они дают подъёмную силу и сопротивление у экрана и два фокуса — по высоте и по углу атаки; центр масс должен лежать между ними. Экраноплан вместе с корпусом на воде считает только Autowing, но он закрыт и в независимой сверке завысил подъёмную силу на 21–26 %. Открытого расчёта экраноплана целиком пока нет — это пробел. Разбег на корпусе до выхода на экран прикидывают методом Савицкого в OpenPlaning.
+    en: For first numbers, use a vortex lattice with a mirror ground plane — AVL or VSPAERO from OpenVSP. They give lift and drag near the ground and the two aerodynamic centres — in height and in angle; the centre of mass must lie between them. Only Autowing computes a WIG craft together with its hull on water, but it is closed, and an independent check found it over-predicts lift by 21–26 %. There is no open tool for the whole craft yet — a gap. The take-off run on the hull is estimated with the Savitsky method in OpenPlaning.
+  tools: [avl, openvsp, autowing, openplaning, machuphydro]
+  workflow: wig
+  validation: [ombor2023-autowing-wig-h0113]
+  task: wig-ombor-h0113
+  gaps: [wig-integrated]
+- id: xfoil-alternatives
+  q:
+    ru: Чем заменить XFOIL?
+    en: What can replace XFOIL?
+  a:
+    ru: Для быстрого перебора профилей — NeuralFoil, нейросетевое приближение XFOIL с полярами за миллисекунды; брать только участок до срыва. Для профилей, крыльев и целых аппаратов на малых числах Рейнольдса — flow5, преемник XFLR5. Для оптимизации всей машины — AeroSandbox, в который NeuralFoil встроен. Если нужна вязкость точнее и срыв — полный расчёт течения в SU2 или OpenFOAM, но это часы вместо секунд.
+    en: For a fast airfoil sweep — NeuralFoil, a neural approximation of XFOIL that gives polars in milliseconds; use only the range before stall. For airfoils, wings and whole craft at low Reynolds number — flow5, the successor of XFLR5. For optimising the whole aircraft — AeroSandbox, which has NeuralFoil built in. If you need viscosity and stall more accurately, a full flow solution in SU2 or OpenFOAM, but that takes hours instead of seconds.
+  tools: [neuralfoil, flow5, xflr5, aerosandbox, su2, openfoam]
+  workflow: airfoil-lowre
+- id: xfoil-trust
+  q:
+    ru: Насколько можно верить XFOIL?
+    en: How far can you trust XFOIL?
+  a:
+    ru: На линейном участке — хорошо. Сверка со 112 профилями NACA даёт наклон кривой подъёмной силы с точностью около 2 %. Но максимум подъёмной силы XFOIL завышает — на 17 % у гладких профилей и на 56 % у шероховатых. Сопротивление занижает примерно на 15 % при Рейнольдсе от 3 до 9 млн. На профиле лопасти при M 0,5 максимум подъёмной силы тоже завышен на 17 %. Поэтому для взлётной скорости и запаса до срыва берите опытные поляры или поправку.
+    en: In the linear range, well. A check against 112 NACA sections gives the lift-curve slope within about 2 %. But XFOIL over-predicts maximum lift — by 17 % on smooth sections and 56 % on rough ones. It under-predicts drag by about 15 % at Reynolds numbers of 3 to 9 million. On a rotor-blade section at M 0.5 maximum lift is again 17 % high. So for take-off speed and stall margin use measured polars or a correction.
+  tools: [xfoil]
+  validation: [pechlivanoglou2026-xfoil-naca824, kallstrom2022-xfoil-ssca09]
+  task: e387-re200k
+- id: uav-propeller
+  q:
+    ru: Как посчитать винт для беспилотника?
+    en: How do you compute a propeller for a UAV?
+  a:
+    ru: 'Винт вместе с мотором подбирают в QPROP. КПД и шаг на расчётных режимах даёт XROTOR, соосную пару — CROTOR. Прежде чем верить расчёту, сверьте его с замерами в трубе из базы винтов UIUC — там сотни малых винтов. Признак, что расчёт годится: КПД по двум методам сходится в пределах 0,03.'
+    en: 'Pick the propeller together with the motor in QPROP. XROTOR gives efficiency and pitch at the design points, CROTOR handles a coaxial pair. Before trusting the result, check it against the tunnel data in the UIUC propeller database — it has hundreds of small propellers. A sign the result is usable: two methods agree on efficiency within 0.03.'
+  tools: [qprop, xrotor, crotor, uiuc-propdb, ccblade]
+  workflow: propeller
+  task: prop-apc10x7e
+- id: aircraft-stability
+  q:
+    ru: Чем посчитать устойчивость самолёта?
+    en: What can compute aircraft stability?
+  a:
+    ru: Производные устойчивости и формы движения даёт AVL; DATCOM — эмпирические добавки от фюзеляжа и оперения. Нелинейные режимы проверяют в JSBSim — пролетите задачу руками. На летающей модели производные измеряет ArduPilot в режиме идентификации. Сверка на модели «летающего крыла» показала, что AVL завышает эффективность рулей до 50 %. Цель — частоты из полёта в пределах 15 % от расчёта.
+    en: 'AVL gives stability derivatives and motion modes; DATCOM adds empirical fuselage and tail contributions. Check non-linear regimes in JSBSim by flying the mission by hand. On a flying model ArduPilot measures the derivatives in its identification mode. A check on a flying-wing model showed AVL over-predicts control effectiveness by up to 50 %. The target: flight frequencies within 15 % of the prediction.'
+  tools: [avl, datcom, jsbsim, ardupilot, optvl]
+  workflow: stability
+  validation: [asaro2025-avl-flying-v]
+- id: hydrofoil-cavitation
+  q:
+    ru: Как оценить кавитацию подводного крыла?
+    en: How do you estimate hydrofoil cavitation?
+  a:
+    ru: Найдите минимум давления на профиле в XFOIL и сравните его с числом кавитации на максимальной скорости. Кавитации нет, пока число кавитации больше −Cp min. Это считает калькулятор кавитации в каталоге, а блокнот Colab проводит весь путь от поляры профиля до скорости, при которой она начнётся. Влияние глубины и волн на силы крыла даёт Puffin. Развитую кавитацию и вентиляцию быстрые методы не считают — нужен OpenFOAM.
+    en: Find the minimum pressure on the section in XFOIL and compare it with the cavitation number at top speed. There is no cavitation while the cavitation number exceeds −Cp min. The catalog's cavitation calculator does this, and a Colab notebook goes all the way from the section polar to the speed where cavitation starts. Puffin gives the effect of depth and waves on the foil forces. Developed cavitation and ventilation are beyond fast methods — use OpenFOAM.
+  tools: [xfoil, puffin, dcfoil, openfoam]
+  workflow: hydrofoil
+  gaps: [cavitation-ventilation]
+  links:
+  - https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/01_hydrofoil_cavitation.ipynb
+- id: open-cfd-aircraft
+  q:
+    ru: Какой открытый CFD взять для самолёта?
+    en: Which open CFD code suits an aircraft?
+  a:
+    ru: 'Для внешней аэродинамики самолёта — SU2. Он решает течение с вязкостью и сжимаемостью, умеет оптимизировать форму и связываться с конструкцией. OpenFOAM гибче: двухфазные течения, свободная поверхность, кавитация, купол парашюта в связке с тканью. Доводку уже выбранной формы по градиенту делает DAFoam на OpenFOAM. У SU2 есть сервер MCP, через который им может управлять ИИ-агент.'
+    en: 'For external aircraft aerodynamics — SU2. It solves viscous compressible flow, optimises shape and couples to structures. OpenFOAM is more flexible: two-phase flow, free surface, cavitation, a parachute canopy coupled with fabric. DAFoam on OpenFOAM refines an already chosen shape by gradient. SU2 has an MCP server through which an AI agent can drive it.'
+  tools: [su2, openfoam, dafoam]
+  workflow: high-speed-drag
+- id: ai-agent-aircraft
+  q:
+    ru: Как дать ИИ-агенту считать самолёт?
+    en: How can an AI agent compute an aircraft?
+  a:
+    ru: Подключите к агенту сервер MCP Авиатеки (uvx aviateka-mcp). Он подскажет, чем считать, какие есть цепочки и насколько верить результату, а простые прикидки сделает сам. Сам расчёт запускают серверы MCP других авторов — для XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5 и JSBSim. Почти всем нужна установленная программа; список с тем, что поставить, — на странице серверов MCP.
+    en: Connect the Aviateka MCP server to your agent (uvx aviateka-mcp). It tells you what to compute with, which workflows exist and how far to trust the result, and does simple estimates itself. The computing itself is done by MCP servers from other authors — for XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5 and JSBSim. Almost all need the program installed; the list with what to install is on the MCP servers page.
+  tools: [xfoil, openvsp, avl, su2, tigl, aviary, flow5, jsbsim]
+  links:
+  - https://aviateka-org.github.io/aviateka/mcp-servers.html
+- id: parachute-design
+  q:
+    ru: Как рассчитать парашют?
+    en: How do you design a parachute?
+  a:
+    ru: Площадь купола следует из нужной скорости снижения — V = √(2mg / (ρ·Cd·S)), это считает калькулятор парашюта в каталоге. Выкройку клиньев даёт ChuteMaker для сферических и тороидальных куполов или OpenChute для более сложных форм. Скорость снижения и снос с ветром считает RocketPy. Раскрытие купола быстрые методы не считают — это пробел, нужен OpenFOAM в связке с моделью ткани.
+    en: The canopy area follows from the descent speed you need — V = √(2mg / (ρ·Cd·S)); the catalog's parachute calculator does this. ChuteMaker gives gore patterns for spherical and toroidal canopies, OpenChute for more complex shapes. RocketPy computes descent speed and wind drift. Canopy inflation is beyond fast methods — a gap; it needs OpenFOAM coupled with a fabric model.
+  tools: [chutemaker, openchute, rocketpy, openfoam]
+  workflow: parachute
+  gaps: [canopy-inflation]
+- id: quadcopter-start
+  q:
+    ru: С чего начать расчёт квадрокоптера?
+    en: Where do you start designing a quadcopter?
+  a:
+    ru: 'С облика — FAST-UAV подбирает массу, винты, моторы и батарею под груз и время полёта. Винт сверьте с замерами из базы UIUC и подберите с мотором в QPROP. Сколько батарея реально отдаст с просадкой и нагревом, покажет PyBaMM. Регуляторы отлаживают в RotorPy, затем в симуляции PX4 и уже потом на аппарате. Проверка: в висении есть запас тяги, а время висения по расчёту сходится с замером.'
+    en: 'Start with sizing — FAST-UAV picks mass, propellers, motors and battery for the payload and flight time. Check the propeller against the UIUC database measurements and match it to the motor in QPROP. PyBaMM shows what the battery really delivers with voltage sag and heating. Tune controllers in RotorPy, then in PX4 simulation, and only then on the craft. The check: there is spare thrust in hover, and the predicted hover time matches the measured one.'
+  tools: [fast-uav, uiuc-propdb, qprop, pybamm, rotorpy, px4]
+  workflow: quadcopter
+  task: prop-apc10x7e
