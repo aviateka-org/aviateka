@@ -51,16 +51,34 @@ grep -rl "aviateka-org.github.io/aviateka" --exclude-dir=.git . | xargs sed -i "
 Официальный каталог MCP обновляется сам при каждом выпуске (`release.yml`). Остальные каталоги наполняются вручную, и именно они приводят людей и агентов. Порядок:
 
 1. **Glama** — войти на <https://glama.ai/mcp/servers> через GitHub (аккаунт хранителя из `glama.json`), «Add Server» → `https://github.com/aviateka-org/aviateka`. Glama сам соберёт сервер и проверит инструменты; файл `glama.json` подтверждает, кто хранитель. Адрес карточки: `https://glama.ai/mcp/servers/aviateka-org/aviateka`.
-2. **awesome-mcp-servers** (punkpeye) — только после того, как карточка на Glama одобрена: их робот требует ссылку на Glama. Форк, строка в разделе по алфавиту, запрос на слияние. Строка:
+2. **awesome-mcp-servers** (punkpeye) — только после того, как карточка на Glama закреплена. Их правила (CONTRIBUTING, 12.2026): в README проекта должна быть обратная ссылка на карточку Glama — она уже есть, значок под заголовком README; запись — в раздел **«🚀 Aerospace & Astrodynamics»**, по алфавиту (мы встаём первыми); в описании запроса на слияние упомянуть эту обратную ссылку. Форк, одна строка, запрос на слияние. Строка:
 
 ```markdown
-- [aviateka-org/aviateka](https://github.com/aviateka-org/aviateka) [glama](https://glama.ai/mcp/servers/aviateka-org/aviateka) 🐍 🏠 🍎 🪟 🐧 - Open catalog of aircraft design tools: 113 open-source codes (aero, stability, structures, WIG, rotorcraft, rockets) with workflows, validation data and engineering calculators.
+- [aviateka-org/aviateka](https://github.com/aviateka-org/aviateka) [![aviateka-org/aviateka MCP server](https://glama.ai/mcp/servers/aviateka-org/aviateka/badges/score.svg)](https://glama.ai/mcp/servers/aviateka-org/aviateka) 🐍 🏠 🍎 🪟 🐧 - Open catalog of aircraft design tools (114 codes: aero, stability, structures, WIG, rotorcraft, rockets) with workflows, a validation matrix against tests, a map of MCP servers for XFOIL/OpenVSP/AVL/SU2, and engineering calculators.
 ```
 
-   Раздел выбрать по текущему оглавлению списка (на 12.2026 ближе всего «Data Science Tools»; если появится раздел науки или инженерии — туда).
-3. **mcp.so** — форма «Submit» на сайте или обращение в их репозитории.
+   Текст запроса на слияние:
 
-The official MCP Registry updates itself on every release. Other directories are manual and they are what brings people and agents: Glama first (sign in with the maintainer's GitHub account listed in `glama.json`, Add Server), then awesome-mcp-servers (its bot requires the Glama link; entry line above), then mcp.so.
+```text
+Add aviateka-org/aviateka to Aerospace & Astrodynamics
+
+Aviateka is an open, bilingual (EN/RU) catalog of aircraft-design tools exposed as an MCP server:
+search 114 open codes by discipline, fidelity and aircraft type, get design workflows, a validation
+matrix (how far codes were from wind-tunnel data, with sources), a map of MCP servers for XFOIL,
+OpenVSP, AVL, SU2, TiGL, Aviary, flow5 and JSBSim, and simple engineering calculators.
+Install: uvx aviateka-mcp. Listed in the official MCP Registry as io.github.aviateka-org/aviateka.
+
+Glama backlink: the README links the Glama listing with its score badge, right under the title.
+```
+
+3. **mcp.so** — форма «Submit» на сайте (нужен вход). Название: Aviateka; ссылка: `https://github.com/aviateka-org/aviateka`; описание — первая фраза из запроса выше.
+4. **Авиационные awesome-списки** — пока не подаём. `mahran-sayed/awesome-aerospace-engineering` прямо запрещает самопродвижение и не обновлялся с 07.2024. `awesomelistsio/awesome-aerospace-engineering` живой, но пишет, что отклоняет ранние проекты и добавленные ради продвижения. Вернуться, когда появятся внешние пользователи (звёзды, обращения, присланные сверки); строка для раздела «Aerospace Software and Tools»:
+
+```markdown
+- **[Aviateka](https://aviateka-org.github.io/aviateka/)** - Open catalog of aircraft design tools with workflows, a validation matrix against wind-tunnel data and an MCP server for AI agents.
+```
+
+The official MCP Registry updates itself on every release. Other directories are manual and they are what brings people and agents: Glama first (sign in with the maintainer's GitHub account listed in `glama.json`, Add Server), then awesome-mcp-servers (needs the Glama backlink in our README, already there; section Aerospace & Astrodynamics; entry and PR text above), then mcp.so. Aviation awesome lists: not yet — one forbids self-promotion, the other declines early-stage projects.
 
 ## MCP без установки / Remote MCP (Hugging Face Space)
 
