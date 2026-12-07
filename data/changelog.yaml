@@ -1,4 +1,9 @@
 # Журнал версий, новые сверху / changelog, newest first
+- version: 0.20.2
+  date: '2026-12-07'
+  changes:
+  - ru: 'Робот свежести: новые даты и статусы (3): precice, pybamm, tigl.'
+    en: 'Freshness bot: new dates and statuses (3): precice, pybamm, tigl.'
 - version: 0.20.1
   date: '2026-12-07'
   changes:

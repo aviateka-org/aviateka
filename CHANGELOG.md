@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.20.2 — 2026-12-07
+
+- Робот свежести: новые даты и статусы (3): precice, pybamm, tigl.
+
+- Freshness bot: new dates and statuses (3): precice, pybamm, tigl.
+
 ## 0.20.1 — 2026-12-07
 
 - Сервер доступен без установки по адресу https://aviateka-mcp.onrender.com/mcp (Render, бесплатный тариф: засыпает через 15 минут без вызовов, первый ответ после паузы — около минуты). Адрес записан в server.json и виден в официальном каталоге MCP; в README — как добавить его в Claude своим коннектором.
