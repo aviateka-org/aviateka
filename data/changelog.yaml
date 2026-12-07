@@ -1,4 +1,9 @@
 # Журнал версий, новые сверху / changelog, newest first
+- version: 0.18.0
+  date: '2026-12-07'
+  changes:
+  - ru: 'Карта серверов MCP: поле mcp в карточке (10 серверов для XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim; новая карточка aerospace-mcp), фильтр «есть сервер MCP» на сайте и search_tools(has_mcp=True), страница mcp-servers.html. Таблица сверки: 7 записей (было 2). Задачи-эталоны: E387 при Re 200 000, экраноплан у воды, винт APC 10×7E — get_validation(task=…), страница tasks.html. 10 страниц-ответов с разметкой FAQ. Лёгкий каталог для телефона lite.html (около 20 КБ). Три новых блокнота Colab: бесхвостка, квадрокоптер, парашют. Исправлены битые ссылки. Робот свежести сам прогоняет все проверки; робот статистики читает GoatCounter.'
+    en: 'MCP server map: an mcp field on tool cards (10 servers for XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim; new aerospace-mcp card), a ''has an MCP server'' filter on the site and search_tools(has_mcp=True), page mcp-servers.html. Validation matrix: 7 rows (was 2). Benchmark tasks: E387 at Re 200,000, a WIG model near water, the APC 10×7E propeller — get_validation(task=…), page tasks.html. 10 answer pages with FAQ markup. A light phone catalog, lite.html (about 20 KB). Three new Colab notebooks: flying wing, quadcopter, parachute. Broken links fixed. The freshness bot runs all checks itself; the stats bot reads GoatCounter.'
 - version: 0.17.1
   date: '2026-12-07'
   changes:
