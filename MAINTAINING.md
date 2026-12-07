@@ -106,4 +106,8 @@ Space files are in `deploy/hf-space/`. Create a Docker Space on the maintainer's
 
 Файл `render.yaml` в корне — готовый Blueprint. В Render: New → Blueprint → репозиторий aviateka-org/aviateka. Сервис соберёт каталог из `data/` и поднимет сервер на `https://<имя>.onrender.com/mcp`; после каждого слияния в main пересобирается сам. Бесплатный тариф засыпает через 15 минут без вызовов и просыпается около минуты ([Render, free](https://render.com/docs/free)); перед подачей в каталог коннекторов Claude перевести на тариф без сна или на свою машину. Проверка на месте до выкладки: `python -m aviateka_mcp.server --http --host 0.0.0.0 --port 8765` и вызов с чужим заголовком Host — 07.12.2026 прошло (initialize, 14 инструментов, calculate).
 
+Работает с 07.12.2026: Blueprint «aviateka», сервис aviateka-mcp, адрес https://aviateka-mcp.onrender.com/mcp; приложение Render на GitHub установлено на aviateka-org с доступом только к этому репозиторию. Адрес записан в `server.json` (`remotes`) и уходит в каталог MCP с каждым выпуском.
+
+Live since 2026-12-07 at https://aviateka-mcp.onrender.com/mcp; listed in `server.json` `remotes`.
+
 `render.yaml` is a ready Blueprint: Render → New → Blueprint → this repository. It builds the catalog from `data/`, serves `/mcp`, and redeploys on every merge to main. The free plan sleeps after 15 idle minutes; switch to an always-on plan before submitting to the Claude connectors directory.

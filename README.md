@@ -57,6 +57,10 @@
 
 ## MCP-сервер / MCP server
 
+**Без установки / Nothing to install:** `https://aviateka-mcp.onrender.com/mcp` (streamable HTTP). В Claude: Настройки → Коннекторы → Добавить свой коннектор, вставить адрес; или по ссылке / In Claude, add it as a custom connector, or follow [this link](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Aviateka&connectorUrl=https%3A%2F%2Faviateka-mcp.onrender.com%2Fmcp). Бесплатный хостинг засыпает через 15 минут без вызовов: первый ответ после паузы — около минуты. / Free hosting sleeps after 15 idle minutes: the first answer after a pause takes about a minute.
+
+Своя копия / Run your own:
+
 ```bash
 uvx aviateka-mcp            # или / or: pip install aviateka-mcp && aviateka-mcp
 aviateka-mcp --http --port 8000

@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.20.1 — 2026-12-07
+
+- Сервер доступен без установки по адресу https://aviateka-mcp.onrender.com/mcp (Render, бесплатный тариф: засыпает через 15 минут без вызовов, первый ответ после паузы — около минуты). Адрес записан в server.json и виден в официальном каталоге MCP; в README — как добавить его в Claude своим коннектором.
+
+- The server is available with nothing to install at https://aviateka-mcp.onrender.com/mcp (Render free plan: sleeps after 15 idle minutes, the first answer after a pause takes about a minute). The address is in server.json and shows in the official MCP Registry; the README explains how to add it to Claude as a custom connector.
+
 ## 0.20.0 — 2026-12-07
 
 - Две новые карточки, 116 программ. PassWing — открытая (GPL-3.0) настольная программа из Китая, открыта 9 сентября 2026: профиль с XFOIL, крыло по VLM, устойчивость самолёта, винт по BEMT и VLM. Profili 2 — старая закрытая программа для моделистов с библиотекой 2 200+ профилей; в карточке её сервер MCP profili-mcp (MIT, 14 инструментов). На карте серверов MCP 12 записей: добавлен второй сервер для XFOIL (Saxeman, 7 инструментов, с пакетными расчётами и печатью сечения; лицензии в репозитории нет). Калькуляторы отдают 5 значащих цифр вместо 15–16: точнее исходные данные не известны, а лишние знаки стоили агенту токенов.
