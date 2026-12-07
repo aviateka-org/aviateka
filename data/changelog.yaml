@@ -1,4 +1,9 @@
 # Журнал версий, новые сверху / changelog, newest first
+- version: 0.20.1
+  date: '2026-12-07'
+  changes:
+  - ru: 'Сервер доступен без установки по адресу https://aviateka-mcp.onrender.com/mcp (Render, бесплатный тариф: засыпает через 15 минут без вызовов, первый ответ после паузы — около минуты). Адрес записан в server.json и виден в официальном каталоге MCP; в README — как добавить его в Claude своим коннектором.'
+    en: 'The server is available with nothing to install at https://aviateka-mcp.onrender.com/mcp (Render free plan: sleeps after 15 idle minutes, the first answer after a pause takes about a minute). The address is in server.json and shows in the official MCP Registry; the README explains how to add it to Claude as a custom connector.'
 - version: 0.20.0
   date: '2026-12-07'
   changes:
