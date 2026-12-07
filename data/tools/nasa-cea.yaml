@@ -4,7 +4,7 @@ id: nasa-cea
 name: NASA CEA
 url: https://github.com/nasa/cea
 org: NASA Glenn
-last_commit: '2026-09-25'
+last_commit: '2026-12-04'
 license: Apache-2.0
 code: Fortran, Python
 disciplines: [propulsion]

@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.17.1 — 2026-12-07
+
+- Робот свежести: новые даты и статусы (22): ardupilot, aviary, dafoam, eilmer, flow5, fluidx3d, jsbsim, kitemodels-jl, nasa-cea, openaerostruct, openmdao, openrocket, optvl, precice, pterasoftware, px4, pybamm, pynastran, rocketpy, sharpy, tigl, tudat.
+
+- Freshness bot: new dates and statuses (22): ardupilot, aviary, dafoam, eilmer, flow5, fluidx3d, jsbsim, kitemodels-jl, nasa-cea, openaerostruct, openmdao, openrocket, optvl, precice, pterasoftware, px4, pybamm, pynastran, rocketpy, sharpy, tigl, tudat.
+
 ## 0.17.0 — 2026-12-07
 
 - Дешевле и понятнее для людей и агентов. 11 калькуляторов MCP собраны в один инструмент calculate(name, params): список инструментов вдвое короче, около 2,6 тыс. токенов; прежние имена калькуляторов убраны, их вызывают через calculate, calculate(name="help") показывает параметры. На сайте — дешёвый JSON для агентов: оглавление api/index.json и карточка на файл api/tools/<id>.json, ссылки в llms.txt. На страницах инструментов — прямая правка карточки на GitHub и значок «Aviateka — listed» для README авторов. Два примера в Colab: подводное крыло → начало кавитации (NeuralFoil) и крыло у воды (вихревая решётка с зеркалом) со сверкой. Флаг --host для запуска сервера в облаке и файлы Hugging Face Space (deploy/hf-space). Робот статистики раз в неделю пишет в ветку stats скачивания с PyPI по системам, запись в каталоге MCP и звёзды. glama.json, примеры вопросов агенту и свежие цифры в README.

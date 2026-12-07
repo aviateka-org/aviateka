@@ -4,7 +4,7 @@ id: px4
 name: PX4
 url: https://github.com/PX4/PX4-Autopilot
 org: PX4 / Dronecode
-last_commit: '2026-11-27'
+last_commit: '2026-12-07'
 license: BSD-3-Clause
 code: C++
 disciplines: [flightsim, sysid]

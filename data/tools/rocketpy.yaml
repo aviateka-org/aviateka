@@ -4,7 +4,7 @@ id: rocketpy
 name: RocketPy
 url: https://github.com/RocketPy-Team/RocketPy
 org: RocketPy Team
-last_commit: '2026-07-21'
+last_commit: '2026-12-02'
 license: MIT
 code: Python
 disciplines: [flightsim]

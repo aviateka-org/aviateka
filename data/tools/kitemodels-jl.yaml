@@ -4,7 +4,7 @@ id: kitemodels-jl
 name: KiteModels.jl
 url: https://github.com/OpenSourceAWE/KiteModels.jl
 org: U. Fechner, OpenSourceAWE
-last_commit: '2026-10-29'
+last_commit: '2026-11-28'
 license: MIT
 code: Julia
 disciplines: [flightsim]

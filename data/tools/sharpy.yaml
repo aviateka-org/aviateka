@@ -4,7 +4,7 @@ id: sharpy
 name: SHARPy
 url: https://github.com/ImperialCollegeLondon/sharpy
 org: Imperial College London
-last_commit: '2026-10-12'
+last_commit: '2026-12-03'
 code: Python, C++
 disciplines: [aeroelastic, structures, flightsim]
 map: [aeroelastic, L2]

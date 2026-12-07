@@ -4,7 +4,7 @@ id: tigl
 name: TiGL / CPACS
 url: https://github.com/DLR-SC/tigl
 org: DLR
-last_commit: '2026-11-25'
+last_commit: '2026-11-27'
 code: C++, Python
 disciplines: [geometry]
 map: [geometry, L1]

@@ -4,7 +4,7 @@ id: optvl
 name: OptVL
 url: https://github.com/joanibal/optvl
 org: J. Anibal
-last_commit: '2026-08-27'
+last_commit: '2026-12-01'
 code: Python, Fortran
 disciplines: [aero, stability, mdo]
 map: [aero, L1]

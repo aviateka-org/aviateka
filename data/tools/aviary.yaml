@@ -4,7 +4,7 @@ id: aviary
 name: Aviary
 url: https://github.com/OpenMDAO/Aviary
 org: NASA
-last_commit: '2026-11-24'
+last_commit: '2026-12-01'
 code: Python
 disciplines: [mdo, structures]
 map: [mdo, L0]
