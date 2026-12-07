@@ -47,6 +47,9 @@
 |---|---|
 | Подводное крыло: поляра профиля (NeuralFoil) → скорость начала кавитации / Hydrofoil: section polar (NeuralFoil) → cavitation onset speed | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/01_hydrofoil_cavitation.ipynb) |
 | Крыло у воды: прирост подъёмной силы и падение индуктивного сопротивления (вихревая решётка с зеркалом) и сверка с опытом / Wing near water: lift gain and induced-drag drop (mirror-image VLM), checked against tests | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/02_wig_ground_effect.ipynb) |
+| Бесхвостка: нейтральная точка, центровка и балансировка при разной крутке / Flying wing: neutral point, CG and trim versus washout | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/03_flying_wing_stability.ipynb) |
+| Квадрокоптер: мощность висения, диаметр винта и время полёта / Quadcopter: hover power, propeller size and flight time | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/04_quadcopter_hover.ipynb) |
+| Парашют: размер купола, снижение и снос, выкройка клина / Parachute: canopy size, descent and drift, gore pattern | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aviateka-org/aviateka/blob/main/notebooks/05_parachute.ipynb) |
 
 ## MCP-сервер / MCP server
 
