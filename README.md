@@ -11,7 +11,7 @@
 - О проекте / About: <https://aviateka-org.github.io/aviateka/>
 - Каталог / Catalog: <https://aviateka-org.github.io/aviateka/catalog.html>
 - Все инструменты списком / All tools as a list: <https://aviateka-org.github.io/aviateka/tools/>
-- Для ИИ-агентов / For AI agents: [llms.txt](https://aviateka-org.github.io/aviateka/llms.txt), [data.json](https://aviateka-org.github.io/aviateka/data.json), `uvx aviateka-mcp`
+- Для ИИ-агентов / For AI agents: [llms.txt](https://aviateka-org.github.io/aviateka/llms.txt), [data.json](https://aviateka-org.github.io/aviateka/data.json), `uvx aviateka-mcp`, запись в [каталоге MCP](https://registry.modelcontextprotocol.io/v0/servers?search=aviateka) / [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=aviateka) entry `io.github.aviateka-org/aviateka`
 - Как помочь / Contribute: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Журнал версий / Changelog: [CHANGELOG.md](CHANGELOG.md)
 
@@ -19,14 +19,25 @@
 
 | Раздел | Section | Где / Where |
 |---|---|---|
-| Карточки 86 открытых программ: аэродинамика, профили, винты, устойчивость, моделирование полёта, конструкция, аэроупругость, оптимизация, гидродинамика, раскрой ткани | Cards for 86 open tools across aero, airfoils, propulsion, stability, flight simulation, structures, aeroelasticity, MDO, hydrodynamics, fabric patterns | `data/tools/` |
-| Рабочие цепочки: с чего начать и чем проверить | Workflows: where to start and how to check | `data/workflows.yaml` |
+| Карточки 113 открытых программ: аэродинамика, профили, винты, устойчивость, моделирование полёта, конструкция, аэроупругость, оптимизация, гидродинамика, раскрой ткани | Cards for 113 open tools across aero, airfoils, propulsion, stability, flight simulation, structures, aeroelasticity, MDO, hydrodynamics, fabric patterns | `data/tools/` |
+| 32 рабочие цепочки: с чего начать и чем проверить | 32 workflows: where to start and how to check | `data/workflows.yaml` |
 | Таблица сверки: насколько программы совпали с опытом | Validation matrix: how well codes matched measurements | `data/validation.yaml` |
-| Пустые ниши с разметкой «окно» и «запрещено» | Gaps marked "window" or "forbidden" | `data/gaps.yaml` |
+| 24 пустые ниши с разметкой «окно» и «запрещено» | 24 gaps marked "window" or "forbidden" | `data/gaps.yaml` |
 | Эталонные цифры, термины, кейс «Стриж» | Reference numbers, glossary, the Strizh case | `data/` |
 | Классификатор летательных аппаратов: 9 ветвей, 34 листа, покрытие каталога по каждому, сквозные признаки, деление у ИКАО, FAA, EASA, РФ и ИМО | Craft classifier: 9 branches, 34 leaves, catalog coverage of each, facets, ICAO, FAA, EASA, Russian and IMO splits | `data/classifier.yaml` |
 | Порядок разработки малой командой: этапы с воротами, способы проверки, порядок доработки, карточка испытания, 11 стандартов-источников с датой и доступом | Development process for small teams: stages with gates, verification methods, change procedure, test card, 11 source standards with date and access | `data/process.yaml` |
-| Калькуляторы: атмосфера, Рейнольдс и Мах, сваливание, нагрузка на крыло, подобие по Фруду, кавитация, спуск на парашюте | Calculators: atmosphere, Reynolds and Mach, stall, wing loading, Froude scaling, cavitation, parachute descent | `aviateka_mcp/calc.py`, `web/calc.js` |
+| Калькуляторы: атмосфера до 86 км, Рейнольдс и Мах, сваливание, нагрузка на крыло, подобие по Фруду, кавитация, спуск на парашюте, подъёмная сила аэростата, мощность висения винта, запас скорости ракеты, нагрев при входе в атмосферу | Calculators: atmosphere to 86 km, Reynolds and Mach, stall, wing loading, Froude scaling, cavitation, parachute descent, balloon lift, rotor hover power, rocket delta-v, entry heating | `aviateka_mcp/calc.py`, `web/calc.js` |
+
+## Что спросить у агента / What to ask your agent
+
+Подключите сервер (ниже) и спросите своими словами / Connect the server (below) and ask in your own words:
+
+- «Чем посчитать крыло экраноплана у воды и чем проверить результат?» / "Which open tool models a WIG wing near water, and how do I check it?"
+- «Подбери программы для устойчивости бесхвостки на этапе эскиза» / "Pick tools for flying-wing stability at the sketch stage"
+- «Какая скорость сваливания у 150 кг при 10 м² и CLmax 1,2?» / "Stall speed for 150 kg, 10 m², CLmax 1.2?"
+- «Когда начнётся кавитация у подводного крыла на 60 км/ч и глубине 0,5 м?» / "When does a hydrofoil start to cavitate at 60 km/h and 0.5 m depth?"
+- «Насколько VLM совпадает с продувками для крыла с низким удлинением?» / "How well does VLM match wind-tunnel data for low-aspect-ratio wings?"
+- «Каких открытых инструментов не хватает для винтокрылых?» / "Which open tools are missing for rotorcraft?"
 
 ## MCP-сервер / MCP server
 
@@ -35,7 +46,7 @@ uvx aviateka-mcp            # или / or: pip install aviateka-mcp && aviateka-
 aviateka-mcp --http --port 8000
 ```
 
-Claude Desktop:
+Claude Desktop, Cursor и другие клиенты MCP / and other MCP clients:
 
 ```json
 { "mcpServers": { "aviateka": { "command": "uvx", "args": ["aviateka-mcp"] } } }
