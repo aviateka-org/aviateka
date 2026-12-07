@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.21.0 — 2026-12-07
+
+- Матрица сверки выросла с 7 до 12 записей. Новые: AVL, XFLR5 и VSPAERO против продувок двух прямоугольных крыльев NACA 230xx в трубе HAW Hamburg (Sahraoui и др., 2026) — все три занижают наклон кривой подъёмной силы, на 13–14 %, 9–10 % и 4–5 %; SU2 и OpenFOAM (rhoCentralFoam) против давления на треугольном крыле при M 2 (Stoldt, 2021) — 2,5–4 % и 7 %. Новая карточка: Lift-Off — программа для расчёта авиамоделей, открытая в 2018 году, сейчас экспонат.
+
+- The validation matrix grows from 7 to 12 rows. New: AVL, XFLR5 and VSPAERO against tunnel tests of two rectangular NACA 230xx wings at HAW Hamburg (Sahraoui et al., 2026) — all three under-predict the lift-curve slope, by 13–14 %, 9–10 % and 4–5 %; SU2 and OpenFOAM (rhoCentralFoam) against pressure on a delta wing at M 2 (Stoldt, 2021) — 2.5–4 % and 7 %. New card: Lift-Off, a model-aircraft design program opened in 2018, now an exhibit.
+
 ## 0.20.1 — 2026-12-07
 
 - Сервер доступен без установки по адресу https://aviateka-mcp.onrender.com/mcp (Render, бесплатный тариф: засыпает через 15 минут без вызовов, первый ответ после паузы — около минуты). Адрес записан в server.json и виден в официальном каталоге MCP; в README — как добавить его в Claude своим коннектором.

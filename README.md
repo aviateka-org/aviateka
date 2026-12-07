@@ -20,7 +20,7 @@
 
 | Раздел | Section | Где / Where |
 |---|---|---|
-| Карточки 116 программ: аэродинамика, профили, винты, устойчивость, моделирование полёта, конструкция, аэроупругость, оптимизация, гидродинамика, раскрой ткани | Cards for 116 tools across aero, airfoils, propulsion, stability, flight simulation, structures, aeroelasticity, MDO, hydrodynamics, fabric patterns | `data/tools/` |
+| Карточки 117 программ: аэродинамика, профили, винты, устойчивость, моделирование полёта, конструкция, аэроупругость, оптимизация, гидродинамика, раскрой ткани | Cards for 117 tools across aero, airfoils, propulsion, stability, flight simulation, structures, aeroelasticity, MDO, hydrodynamics, fabric patterns | `data/tools/` |
 | 32 рабочие цепочки: с чего начать и чем проверить | 32 workflows: where to start and how to check | `data/workflows.yaml` |
 | Таблица сверки: насколько программы совпали с опытом | Validation matrix: how well codes matched measurements | `data/validation.yaml` |
 | Серверы MCP для самих программ (XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim и др.): что поставить, жив ли, как проверен — [страница](https://aviateka-org.github.io/aviateka/mcp-servers.html) | MCP servers for the programs themselves: what to install, alive or not, how checked — [page](https://aviateka-org.github.io/aviateka/mcp-servers.html) | поле `mcp` в `data/tools/` |

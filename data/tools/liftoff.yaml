@@ -1,0 +1,27 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: liftoff
+name: Lift-Off
+url: https://github.com/lift-off/liftoff
+org: lift-off
+last_commit: '2022-09-12'
+license: GPL-3.0
+code: Delphi (Pascal)
+status: stale
+disciplines: [airfoil, aero, stability, structures]
+map: [aero, L0]
+fidelity: [L0]
+stages: [concept]
+aircraft: [rc, glider]
+summary:
+  ru: 'Программа для расчёта авиамоделей под Windows, которую авторы открыли после двадцати лет развития. По модулям исходников: геометрия крыла, нагрузка на крыло, нейтральная точка, расчёт лонжерона, варианты модели. База из 2 200+ профилей с полярами по числам Рейнольдса (поляры посчитаны XFOIL), импорт профилей из Profili. Методы восходят к AERODESIGN.'
+  en: 'A Windows program for model aircraft design, opened by its authors after two decades of development. By its source modules: wing geometry, wing loading, neutral point, spar sizing, model variants. A database of 2,200+ airfoils with polars over Reynolds numbers (computed with XFOIL) and airfoil import from Profili. Its methods descend from AERODESIGN.'
+use:
+  ru: 'Быстрая прикидка планера или модели: крыло, нагрузка, центровка и лонжерон в одном окне, без своей аэродинамики. Полезна и как готовая база профилей с полярами под малые числа Рейнольдса.'
+  en: 'A quick first pass for a glider or model: wing, loading, balance point and spar in one window, without an aerodynamic solver of its own. Also useful as a ready airfoil database with polars at low Reynolds numbers.'
+caveat:
+  ru: 'Последний коммит в 2022 году, это экспонат. Собрать из исходников трудно: нужны Delphi 7 и платная библиотека Developer Express Bars 5; пользователям README предлагает установщик с сайта авторов — его доступность не проверял. Сверки с продувками не нашёл. Методы ручные (L0): для крыла со стреловидностью или V лучше XFLR5.'
+  en: 'Last commit in 2022: an exhibit. Building from source is hard: it needs Delphi 7 and the paid Developer Express Bars 5 library; the README points users to an installer on the authors'' site, whose availability was not checked. No comparison with wind-tunnel data found. The methods are hand methods (L0): for swept or dihedral wings XFLR5 is the better choice.'
+sources:
+- https://github.com/lift-off/liftoff
+- https://github.com/lift-off/liftoff/tree/master/src

@@ -193,3 +193,133 @@
   kind: published
   added: '2026-12-07'
   added_by: editorial
+- id: sahraoui2026-avl-naca230-wings
+  tool: avl
+  tool_version: '3.37'
+  case:
+    ru: Два прямоугольных крыла с профилями NACA 23012 и NACA 23009, Re 220 000, 25 м/с
+    en: Two rectangular wings with NACA 23012 and NACA 23009 sections, Re 220,000, 25 m/s
+  reference:
+    ru: Продувки в трубе Гёттингенского типа Гамбургского университета прикладных наук (HAW Hamburg)
+    en: Tests in the Göttingen-type tunnel of Hamburg University of Applied Sciences (HAW Hamburg)
+  parameter: airfoil
+  points:
+  - {at: NACA 23012, quantity: CL_alpha per deg, computed: 0.0689, measured: 0.0798, diff_pct: 13.6, direction: under}
+  - {at: NACA 23012, quantity: CL at 0°, computed: 0.0794, measured: 0.0914, diff_pct: 13.1, direction: under}
+  - {at: NACA 23012, quantity: zero-lift angle, computed: -1.15, measured: -1.35, diff_pct: 14.8, direction: under}
+  - {at: NACA 23009, quantity: CL_alpha per deg, computed: 0.0689, measured: 0.0793, diff_pct: 13.1, direction: under}
+  - {at: NACA 23009, quantity: CL at 0°, computed: 0.0783, measured: 0.0893, diff_pct: 12.3, direction: under}
+  - {at: NACA 23009, quantity: zero-lift angle, computed: -1.13, measured: -1.13, diff_pct: 0, direction: null}
+  summary:
+    ru: Наклон кривой подъёмной силы занижен на 13–14 %, подъёмная сила при нуле — на 12–13 %. Из трёх быстрых программ этой статьи AVL дальше всех от опыта.
+    en: Lift-curve slope under-predicted by 13–14 %, lift at zero incidence by 12–13 %. Of the three fast codes in this paper, AVL is furthest from the test.
+  caveats:
+    ru: Сравнивается только линейный участок, максимум подъёмной силы AVL не считает. Удлинение крыльев в тексте не названо (только на рисунке). Труба с открытой рабочей частью, угол атаки поправлен по Ригельсу; погрешность опытного CL около 2,6 %. Авторы предлагают свою модель на основе VSPAERO, то есть сравнение делала заинтересованная сторона. Обычно решётка завышает наклон, здесь все три программы его занижают.
+    en: Only the linear range is compared; AVL does not compute maximum lift. The wings' aspect ratio is not stated in the text (only in a figure). Open-jet tunnel with Riegels' angle correction; test CL uncertainty about 2.6 %. The authors propose their own VSPAERO-based model, so the comparison was made by an interested party. Vortex lattices usually over-predict the slope; here all three codes under-predict it.
+  source: https://www.jafmonline.net/article_2970_6db291ac9963003618ca6aa15063c4d6.pdf
+  source_date: 2026-07
+  kind: published
+  added: '2026-12-07'
+  added_by: editorial
+- id: sahraoui2026-xflr5-naca230-wings
+  tool: xflr5
+  tool_version: '6.48'
+  case:
+    ru: Два прямоугольных крыла с профилями NACA 23012 и NACA 23009, Re 220 000, 25 м/с; трёхмерный панельный метод, 2 550 панелей
+    en: Two rectangular wings with NACA 23012 and NACA 23009 sections, Re 220,000, 25 m/s; 3D panel method, 2,550 panels
+  reference:
+    ru: Продувки в трубе Гёттингенского типа Гамбургского университета прикладных наук (HAW Hamburg)
+    en: Tests in the Göttingen-type tunnel of Hamburg University of Applied Sciences (HAW Hamburg)
+  parameter: airfoil
+  points:
+  - {at: NACA 23012, quantity: CL_alpha per deg, computed: 0.0725, measured: 0.0798, diff_pct: 9.1, direction: under}
+  - {at: NACA 23012, quantity: CL at 0°, computed: 0.0858, measured: 0.0914, diff_pct: 6.1, direction: under}
+  - {at: NACA 23012, quantity: zero-lift angle, computed: -1.18, measured: -1.35, diff_pct: 12.6, direction: under}
+  - {at: NACA 23009, quantity: CL_alpha per deg, computed: 0.0717, measured: 0.0793, diff_pct: 9.6, direction: under}
+  - {at: NACA 23009, quantity: CL at 0°, computed: 0.0834, measured: 0.0893, diff_pct: 6.6, direction: under}
+  - {at: NACA 23009, quantity: zero-lift angle, computed: -1.16, measured: -1.13, diff_pct: 2.7, direction: over}
+  summary:
+    ru: Наклон кривой подъёмной силы занижен на 9–10 %, подъёмная сила при нуле — на 6–7 %. Ближе к опыту, чем AVL, но дальше, чем VSPAERO.
+    en: Lift-curve slope under-predicted by 9–10 %, lift at zero incidence by 6–7 %. Closer to the test than AVL, further than VSPAERO.
+  caveats:
+    ru: Только линейный участок. Поляры профиля считались XFOIL при Ncrit 9. Остальные оговорки — как у строки AVL из той же статьи.
+    en: Linear range only. Section polars came from XFOIL at Ncrit 9. Other caveats as for the AVL row from the same paper.
+  source: https://www.jafmonline.net/article_2970_6db291ac9963003618ca6aa15063c4d6.pdf
+  source_date: 2026-07
+  kind: published
+  added: '2026-12-07'
+  added_by: editorial
+- id: sahraoui2026-vspaero-naca230-wings
+  tool: openvsp
+  tool_version: '3.20.1'
+  case:
+    ru: Два прямоугольных крыла с профилями NACA 23012 и NACA 23009, Re 220 000, M 0,06; решётка VSPAERO 57 × 50 панелей
+    en: Two rectangular wings with NACA 23012 and NACA 23009 sections, Re 220,000, M 0.06; VSPAERO lattice of 57 × 50 panels
+  reference:
+    ru: Продувки в трубе Гёттингенского типа Гамбургского университета прикладных наук (HAW Hamburg)
+    en: Tests in the Göttingen-type tunnel of Hamburg University of Applied Sciences (HAW Hamburg)
+  parameter: airfoil
+  points:
+  - {at: NACA 23012, quantity: CL_alpha per deg, computed: 0.0755, measured: 0.0798, diff_pct: 5.3, direction: under}
+  - {at: NACA 23012, quantity: CL at 0°, computed: 0.0853, measured: 0.0914, diff_pct: 6.6, direction: under}
+  - {at: NACA 23012, quantity: zero-lift angle, computed: -1.15, measured: -1.35, diff_pct: 14.8, direction: under}
+  - {at: NACA 23009, quantity: CL_alpha per deg, computed: 0.0761, measured: 0.0793, diff_pct: 4.0, direction: under}
+  - {at: NACA 23009, quantity: CL at 0°, computed: 0.0792, measured: 0.0893, diff_pct: 11.3, direction: under}
+  - {at: NACA 23009, quantity: zero-lift angle, computed: -1.06, measured: -1.13, diff_pct: 6.2, direction: under}
+  summary:
+    ru: Наклон кривой подъёмной силы занижен на 4–5 % — лучший результат из трёх быстрых программ этой статьи; подъёмная сила при нуле занижена на 7–11 %.
+    en: Lift-curve slope under-predicted by 4–5 % — the best of the three fast codes in this paper; lift at zero incidence under-predicted by 7–11 %.
+  caveats:
+    ru: Авторы строят свою модель на VSPAERO, поэтому заинтересованы в его результате. Только линейный участок; ошибка угла нулевой подъёмной силы в процентах выглядит большой, но это около 0,2°. Остальные оговорки — как у строки AVL из той же статьи.
+    en: The authors build their own model on VSPAERO, so they have a stake in its result. Linear range only; the zero-lift angle error looks large in percent but is about 0.2°. Other caveats as for the AVL row from the same paper.
+  source: https://www.jafmonline.net/article_2970_6db291ac9963003618ca6aa15063c4d6.pdf
+  source_date: 2026-07
+  kind: published
+  added: '2026-12-07'
+  added_by: editorial
+- id: stoldt2021-su2-delta-wing-m2
+  tool: su2
+  tool_version: '6.2'
+  case:
+    ru: Острое треугольное крыло со стреловидностью 67,5° при M 2 и угле атаки 12°, Re 24 млн по корневой хорде; модель турбулентности SST
+    en: Sharp-edged delta wing with 67.5° sweep at M 2 and 12° incidence, Re 24 million on root chord; SST turbulence model
+  reference:
+    ru: Давление на подветренной стороне на 93,1 % корневой хорды из продувок Miller и Wood (NASA, 1984)
+    en: Lee-side pressure at 93.1 % root chord from the Miller and Wood tunnel tests (NASA, 1984)
+  parameter: flux_scheme
+  points:
+  - {at: 'JST and ROE', quantity: lee-side Cp (average disagreement), diff_pct: 4, direction: null}
+  summary:
+    ru: Распределение давления совпало с опытом в среднем на 2,5–4 %, в пределах погрешности сверки; вторичный вихрь у кромки воспроизведён, как на шелковинках в опыте.
+    en: The pressure distribution matched the test by 2.5–4 % on average, within the validation uncertainty; the secondary vortex near the edge is reproduced, as the tufts in the test show.
+  caveats:
+    ru: Магистерская диссертация, а не журнальная статья. Один случай и только давление в одном сечении — сил и моментов нет. В таблице стоит верхняя граница диапазона 2,5–4 %; медианная разница давления 0,005–0,006 в единицах Cp.
+    en: A master's thesis, not a journal paper. One case and pressure at one station only — no forces or moments. The table holds the upper end of the 2.5–4 % range; the median pressure difference is 0.005–0.006 in Cp units.
+  source: https://ucalgary.scholaris.ca/bitstreams/54cc9c22-597d-451b-a3ca-59748bd00acc/download
+  source_date: 2021-06
+  kind: published
+  added: '2026-12-07'
+  added_by: editorial
+- id: stoldt2021-openfoam-delta-wing-m2
+  tool: openfoam
+  tool_version: v6 (rhoCentralFoam)
+  case:
+    ru: То же острое треугольное крыло, M 2, угол атаки 12°; решатель rhoCentralFoam, модель турбулентности SST
+    en: The same sharp-edged delta wing, M 2, 12° incidence; rhoCentralFoam solver, SST turbulence model
+  reference:
+    ru: Давление на подветренной стороне на 93,1 % корневой хорды из продувок Miller и Wood (NASA, 1984)
+    en: Lee-side pressure at 93.1 % root chord from the Miller and Wood tunnel tests (NASA, 1984)
+  parameter: solver
+  points:
+  - {at: rhoCentralFoam, quantity: lee-side Cp (average disagreement), diff_pct: 7, direction: null}
+  summary:
+    ru: В среднем 7 % от опыта — заметно дальше, чем SU2 на той же сетке; вторичный вихрь у кромки затухает быстрее, чем в опыте.
+    en: 7 % from the test on average — clearly further than SU2 on the same grids; the secondary vortex near the edge dies out faster than in the test.
+  caveats:
+    ru: Магистерская диссертация. Один случай, только давление. Формально результат тоже в пределах погрешности сверки. Для одно- и двумерных задач с ударными волнами автор, наоборот, советует rhoCentralFoam.
+    en: A master's thesis. One case, pressure only. Formally this result is also within the validation uncertainty. For 1D and 2D problems with shock waves the author recommends rhoCentralFoam instead.
+  source: https://ucalgary.scholaris.ca/bitstreams/54cc9c22-597d-451b-a3ca-59748bd00acc/download
+  source_date: 2021-06
+  kind: published
+  added: '2026-12-07'
+  added_by: editorial
