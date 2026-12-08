@@ -1,34 +1,47 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "pypi_last_7_days": {
-  "without_mirrors": 237,
-  "with_mirrors": 981,
-  "linux": 23,
-  "darwin": 0,
+  "without_mirrors": 1516,
+  "with_mirrors": 3943,
+  "linux": 100,
+  "darwin": 28,
   "windows": 0,
-  "unknown_os": 214,
+  "unknown_os": 1388,
   "days": 7,
-  "from": "2026-11-30",
-  "to": "2026-12-06",
-  "people_os": 23
+  "from": "2026-12-01",
+  "to": "2026-12-07",
+  "people_os": 128
  },
  "registry": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "latest_version": "0.21.0",
   "status": "active",
   "versions": 22
  },
  "repo": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "stars": 0,
   "forks": 0,
   "watchers": 1,
   "open_issues": 1
  },
  "site": {
-  "date": "2026-12-07",
-  "pageviews_7d": 0,
-  "top_pages": []
+  "date": "2026-12-08",
+  "pageviews_7d": 12,
+  "top_pages": [
+   {
+    "path": "/aviateka/lite.html",
+    "count": 5
+   },
+   {
+    "path": "/aviateka",
+    "count": 4
+   },
+   {
+    "path": "/aviateka/mcp-servers.html",
+    "count": 3
+   }
+  ]
  },
  "failed": [],
  "note_ru": "unknown_os — сканеры и зеркала; людей ищи в linux/darwin/windows, и то не все они люди.",
