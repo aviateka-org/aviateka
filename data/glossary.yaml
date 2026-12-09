@@ -461,3 +461,73 @@
   search:
     zh: 构型管理
     ja: 構成管理
+- id: fwh
+  term:
+    ru: Уравнение Фокса Уильямса — Хокингса
+    en: Ffowcs Williams–Hawkings equation
+  definition:
+    ru: Способ посчитать шум вдали от винта по давлению на лопастях, не моделируя сам воздух между лопастью и слушателем.
+    en: A way to compute noise far from a rotor from the pressure on its blades, without modelling the air between blade and listener.
+  search:
+    zh: FW-H方程
+    ja: FW-H方程式
+- id: broadband-noise
+  term:
+    ru: Широкополосный шум
+    en: Broadband noise
+  definition:
+    ru: Шум без отдельных тонов, похожий на шипение, от вихрей у кромок лопасти. У медленных винтов eVTOL часто главный.
+    en: Noise without distinct tones, like a hiss, from turbulence at the blade edges. Often the main source for slow eVTOL rotors.
+  search:
+    zh: 宽频噪声
+    ja: 広帯域騒音
+- id: bvi
+  term:
+    ru: Удар лопасти о вихрь
+    en: Blade-vortex interaction (BVI)
+  definition:
+    ru: Хлопающий шум, когда лопасть проходит рядом с вихрем от предыдущей лопасти; сильнее всего при снижении вертолёта.
+    en: A slapping noise when a blade passes close to a vortex shed by the blade ahead; strongest when a helicopter descends.
+  search:
+    zh: 桨涡干扰
+    ja: ブレード渦干渉
+- id: contrail
+  term:
+    ru: Инверсионный след
+    en: Contrail
+  definition:
+    ru: Полоса из ледяных кристаллов за самолётом. Во влажном холодном воздухе держится часами и нагревает планету.
+    en: A line of ice crystals behind an aircraft. In cold humid air it lasts for hours and warms the planet.
+  search:
+    zh: 凝结尾迹
+    ja: 飛行機雲
+- id: cycle-analysis
+  term:
+    ru: Расчёт цикла двигателя
+    en: Engine cycle analysis
+  definition:
+    ru: Расчёт давлений, температур и расходов воздуха по узлам двигателя, чтобы узнать тягу и расход топлива.
+    en: Pressures, temperatures and flows through the engine components, to find thrust and fuel flow.
+  search:
+    zh: 发动机循环分析
+    ja: サイクル解析
+- id: piv
+  term:
+    ru: Измерение скорости по частицам (PIV)
+    en: Particle image velocimetry (PIV)
+  definition:
+    ru: В поток добавляют мелкие частицы, подсвечивают лазером и по их смещению между двумя снимками находят скорости.
+    en: Small particles are added to the flow and lit by a laser; velocities come from how they move between two images.
+  search:
+    zh: 粒子图像测速
+    ja: 粒子画像流速測定法
+- id: clt
+  term:
+    ru: Классическая теория слоистых пластин
+    en: Classical laminate theory (CLT)
+  definition:
+    ru: Как из свойств отдельных слоёв композита получить жёсткость всей панели; сдвиг поперёк толщины не учитывает.
+    en: How to get the stiffness of a whole composite panel from its plies; through-thickness shear is ignored.
+  search:
+    zh: 经典层合板理论
+    ja: 古典積層理論

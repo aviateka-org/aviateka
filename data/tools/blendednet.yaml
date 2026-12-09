@@ -1,0 +1,27 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: blendednet
+name: BlendedNet
+url: https://doi.org/10.7910/DVN/VJT9EP
+org: MIT (F. Ahmed group) and MIT Lincoln Laboratory
+status: unknown
+code: Data (RANS, Spalart–Allmaras model)
+disciplines: [aero, cfd]
+map: [aero, L3]
+fidelity: [L3]
+stages: [concept]
+aircraft: [transport]
+summary:
+  ru: 'Наборы расчётов обтекания «летающего крыла» — схемы, где фюзеляж плавно переходит в крыло. BlendedNet: 999 геометрий, около девяти режимов на каждую, 8 830 расчётов RANS. BlendedNet++: 12 492 геометрии по одному режиму. Силы, моменты и распределения давления и трения по поверхности.'
+  en: 'Flow solution sets for blended wing body aircraft, where the fuselage blends into the wing. BlendedNet: 999 geometries at about nine conditions each, 8,830 RANS solutions. BlendedNet++: 12,492 geometries at one condition each. Forces, moments and surface pressure and friction.'
+use:
+  ru: 'Обучить быструю нейросетевую оценку аэродинамики летающего крыла или проверить свою; в BlendedNet++ есть задача обратного проектирования — форма по заданным характеристикам.'
+  en: 'Train a fast neural estimate of blended-wing aerodynamics or test your own; BlendedNet++ adds an inverse design task, shape from target performance.'
+caveat:
+  ru: 'Лицензию на Harvard Dataverse не проверял. Только расчёты, без сверки с продувками. Диапазоны чисел Маха и Рейнольдса в аннотации не указаны.'
+  en: 'The licence on Harvard Dataverse was not checked. Computations only, no wind-tunnel comparison. Mach and Reynolds ranges are not given in the abstract.'
+sources:
+- https://doi.org/10.7910/DVN/VJT9EP
+- https://doi.org/10.7910/DVN/ICIDK4
+- https://arxiv.org/abs/2509.07209
+- https://arxiv.org/abs/2512.03280

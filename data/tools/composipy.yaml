@@ -1,0 +1,25 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: composipy
+name: composipy
+url: https://github.com/rafaelpsilva07/composipy
+org: rafaelpsilva07 (independent author)
+last_commit: '2026-09-28'
+license: MIT
+code: Python
+disciplines: [structures]
+map: [structures, L1]
+fidelity: [L1]
+stages: [preliminary, detail]
+aircraft: [transport, ga, glider, uav, evtol, racer, rc]
+summary:
+  ru: 'Расчёт слоистых композитных панелей по классической теории слоистых пластин: матрица жёсткости ABD, напряжения и деформации по слоям, потеря устойчивости пластины, подбор укладки через параметры слоистости.'
+  en: 'Composite laminate panels by classical laminate theory: the ABD stiffness matrix, ply stresses and strains, plate buckling, and lay-up optimisation through lamination parameters.'
+use:
+  ru: 'Быстро подобрать укладку обшивки или стенки лонжерона: какая схема слоёв выдержит нагрузку и не потеряет устойчивость. Для сложной формы потом — расчёт методом конечных элементов.'
+  en: 'Quickly choose a lay-up for a skin or spar web: which ply scheme carries the load without buckling. For complex shapes, follow with a finite-element model.'
+caveat:
+  ru: 'Один автор; сверки с испытаниями или коммерческим расчётом методом конечных элементов в репозитории не нашёл. Теория классическая, без сдвига поперёк толщины: для толстых панелей и сэндвича неточна.'
+  en: 'A single author; no comparison with tests or commercial finite-element results found in the repository. Classical theory without through-thickness shear: inaccurate for thick panels and sandwich.'
+sources:
+- https://github.com/rafaelpsilva07/composipy

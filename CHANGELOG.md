@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.22.0 — 2026-12-09
+
+- Две новые области — «Шум» и «Выбросы и климат». 11 карточек: OpenCOPTER, PSU-WOPWOP, AcousticAnalogies.jl (шум винтов и роторов), pyCycle (цикл газотурбинного двигателя), Pyleecan (электромоторы), OpenAP и pycontrails (топливо, выбросы, инверсионные следы), composipy (композитные панели), OpenPIV (измерение потока в трубе), AirfRANS и BlendedNet (наборы расчётов для обучения нейросетей). Маршруты «Шум винта и ротора» и «Топливо, выбросы и инверсионные следы рейса». Четыре пустоты: обледенение, оценка стоимости, анализ безопасности по ARP4761, шум на местности. Семь новых терминов.
+
+- Two new areas: Noise and Emissions & climate. 11 cards: OpenCOPTER, PSU-WOPWOP, AcousticAnalogies.jl (propeller and rotor noise), pyCycle (gas-turbine cycle), Pyleecan (electric motors), OpenAP and pycontrails (fuel, emissions, contrails), composipy (composite panels), OpenPIV (flow measurement in tunnels), AirfRANS and BlendedNet (solution sets for training neural networks). Workflows for rotor noise and for fuel, emissions and contrails. Four gaps: icing, cost estimation, ARP4761 safety assessment, community noise. Seven new terms.
+
 ## 0.21.0 — 2026-12-07
 
 - Матрица сверки выросла с 7 до 12 записей. Новые: AVL, XFLR5 и VSPAERO против продувок двух прямоугольных крыльев NACA 230xx в трубе HAW Hamburg (Sahraoui и др., 2026) — все три занижают наклон кривой подъёмной силы, на 13–14 %, 9–10 % и 4–5 %; SU2 и OpenFOAM (rhoCentralFoam) против давления на треугольном крыле при M 2 (Stoldt, 2021) — 2,5–4 % и 7 %. Новая карточка: Lift-Off — программа для расчёта авиамоделей, открытая в 2018 году, сейчас экспонат. Обновлены даты коммитов preCICE, PyBaMM и TiGL (вместо запроса робота #14); у двух строк сверки (Flying V, VSPAERO) заменены ссылки, которые перестали открываться.

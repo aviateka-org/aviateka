@@ -1,0 +1,27 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: airfrans
+name: AirfRANS
+url: https://github.com/Extrality/AirfRANS
+org: Extrality and ISIR, Sorbonne University
+last_commit: '2023-06-06'
+license: ODbL-1.0
+code: Data; Python scripts and the airfrans library
+disciplines: [airfoil, cfd]
+map: [airfoil, L3]
+fidelity: [L3]
+stages: [concept, preliminary]
+aircraft: [ga, glider, uav, rc]
+summary:
+  ru: 'Набор из 1 000 расчётов обтекания профилей NACA четырёх- и пятизначных серий: несжимаемый поток, уравнения RANS, число Рейнольдса от 2 до 6 млн, угол атаки от −5° до 15°. Поля течения целиком — для обучения нейросетей.'
+  en: 'A set of 1,000 flow solutions around NACA 4- and 5-digit airfoils: incompressible RANS, Reynolds number 2 to 6 million, angle of attack −5° to 15°. Full flow fields, for training neural networks.'
+use:
+  ru: 'Обучить и проверить быструю нейросетевую замену расчёта профиля. Есть готовые задачи: мало примеров, выход за обученный диапазон чисел Рейнольдса и углов. Библиотека airfrans упрощает загрузку.'
+  en: 'Train and test a fast neural replacement for airfoil analysis. Ready tasks include few-example training and going beyond the trained Reynolds and angle ranges. The airfrans library makes loading easy.'
+caveat:
+  ru: 'Это данные, а не программа: код последний раз менялся в 2023 году, сами расчёты не меняются. Только несжимаемый поток и только профили NACA: для малых чисел Рейнольдса авиамоделей и для сжимаемости не подходит. Лицензия ODbL требует делиться производной базой на тех же условиях.'
+  en: 'This is data, not a program: the code last changed in 2023, the solutions do not change. Incompressible flow and NACA airfoils only: not for model-aircraft Reynolds numbers or compressible flow. The ODbL licence requires sharing derived databases on the same terms.'
+sources:
+- https://github.com/Extrality/AirfRANS
+- https://github.com/Extrality/airfrans_lib
+- https://arxiv.org/abs/2212.07564

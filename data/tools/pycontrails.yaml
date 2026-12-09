@@ -1,0 +1,27 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: pycontrails
+name: pycontrails
+url: https://github.com/contrailcirrus/pycontrails
+org: Breakthrough Energy (contrails team)
+last_commit: '2026-12-07'
+license: Apache-2.0
+code: Python
+disciplines: [environment]
+map: [environment, L1]
+fidelity: [L1]
+stages: [concept, preliminary]
+aircraft: [transport]
+summary:
+  ru: 'Библиотека для оценки влияния полёта на климат: образуется ли инверсионный след, сколько он живёт и насколько греет планету. Главная модель — CoCiP Шумана; есть расчёт расхода топлива и выбросов.'
+  en: 'A library for the climate effect of flights: whether a contrail forms, how long it lives and how much it warms. The main model is Schumann CoCiP; fuel burn and emissions are included.'
+use:
+  ru: 'Посчитать климатический эффект следов для рейса или сетки маршрутов; сравнить высоты и маршруты в обход областей, где следы держатся долго.'
+  en: 'Compute the contrail climate effect for a flight or a grid of routes; compare altitudes and routes that avoid regions where contrails persist.'
+caveat:
+  ru: 'Нужны данные о погоде: в примерах — реанализ ERA5, для него нужна учётная запись Copernicus и около 1 ГБ данных на день. Независимая проверка по снимкам со спутников: модель не предсказала след примерно в половине случаев, когда он был виден, во многом из-за ошибок влажности в данных о погоде. Нужен Python 3.12 или новее.'
+  en: 'Needs weather data: the examples use the ERA5 reanalysis, which needs a Copernicus account and about 1 GB per day. An independent check against satellite images: the model missed about half of the observed contrails, largely due to humidity errors in the weather data. Needs Python 3.12 or newer.'
+sources:
+- https://github.com/contrailcirrus/pycontrails
+- https://py.contrails.org/notebooks/CoCiP.html
+- https://meetingorganizer.copernicus.org/EGU26/EGU26-15065.html

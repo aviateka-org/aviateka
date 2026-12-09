@@ -923,3 +923,57 @@
   check:
     ru: В висении остаётся запас тяги на управление и порывы, а время висения по расчёту сходится с замером.
     en: Hover leaves thrust margin for control and gusts, and the computed hover time matches a measurement.
+- id: rotor-noise
+  aircraft: [evtol, uav, rotorcraft]
+  stage: preliminary
+  title:
+    ru: 'Шум винта и ротора: от геометрии до уровня у наблюдателя'
+    en: 'Propeller and rotor noise: from geometry to the level at an observer'
+  goal:
+    ru: Оценить шум винтов на висении и в полёте и выбрать форму лопасти с учётом шума.
+    en: Estimate propeller noise in hover and forward flight and choose a blade shape with noise in mind.
+  steps:
+  - tool: openvsp
+    what:
+      ru: Геометрия винтов и их расположение
+      en: Rotor geometry and layout
+  - tool: opencopter
+    what:
+      ru: Нагрузки на лопасти с учётом влияния винтов друг на друга
+      en: Blade loads including rotor-to-rotor interaction
+  - tool: psu-wopwop
+    what:
+      ru: Тональный и широкополосный шум у наблюдателя
+      en: Tonal and broadband noise at an observer
+  - tool: acousticanalogies
+    what:
+      ru: Быстрый шум прямо в оптимизации формы лопасти
+      en: Fast noise inside blade shape optimisation
+  check:
+    ru: Расчётный спектр сверяют с замером хотя бы одного винта на стенде; тональные пики совпадают по частоте с частотой прохождения лопастей.
+    en: Check the computed spectrum against a bench measurement of at least one propeller; tonal peaks fall at the blade-passing frequency.
+- id: fuel-emissions
+  aircraft: [transport]
+  stage: concept
+  title:
+    ru: Топливо, выбросы и инверсионные следы рейса
+    en: Fuel, emissions and contrails of a flight
+  goal:
+    ru: Сравнить проект с серийными самолётами по топливу и выбросам и оценить вклад инверсионных следов в климат.
+    en: Compare a design with production aircraft on fuel and emissions and estimate the climate effect of its contrails.
+  steps:
+  - tool: openap
+    what:
+      ru: Топливо и выбросы рейса для серийного типа — точка отсчёта
+      en: Fuel and emissions of a flight for a production type, as the baseline
+  - tool: pycycle
+    what:
+      ru: Цикл своего двигателя — расход топлива по высоте и скорости
+      en: Your own engine cycle, fuel flow over altitude and speed
+  - tool: pycontrails
+    what:
+      ru: Инверсионные следы и их климатический эффект на маршруте
+      en: Contrails and their climate effect along the route
+  check:
+    ru: Расход топлива по OpenAP для серийного типа сходится с опубликованными данными рейса; влияние следов оценено хотя бы при двух вариантах погоды.
+    en: OpenAP fuel burn for the production type matches published flight data; the contrail effect is checked for at least two weather cases.

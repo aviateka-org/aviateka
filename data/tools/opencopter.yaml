@@ -1,0 +1,26 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: opencopter
+name: OpenCOPTER
+url: https://github.com/PsuAeroacoustics/OpenCOPTER
+org: Penn State University (aeroacoustics group)
+last_commit: '2026-11-14'
+license: MIT
+code: D, with C, C++ and Python bindings
+disciplines: [aero, propulsion, acoustics]
+map: [acoustics, L2]
+fidelity: [L2]
+stages: [preliminary]
+aircraft: [rotorcraft, evtol, uav, compound]
+summary:
+  ru: 'Библиотека для быстрого расчёта аэродинамики нескольких винтов сразу, с учётом того, как их следы мешают друг другу. След переносится моделью притока, а не свободными вихрями, поэтому расчёт быстрый и устойчивый. Сделана под расчёт шума: нагрузки на лопасти передаются в PSU-WOPWOP.'
+  en: 'A library for fast aerodynamics of several rotors at once, including how their wakes interfere. The wake is carried by a dynamic inflow model rather than free vortices, so runs are fast and stable. Built for noise prediction: blade loads are passed on to PSU-WOPWOP.'
+use:
+  ru: 'Мультикоптер и eVTOL: нагрузки на лопасти при взаимном влиянии винтов, затем шум через PSU-WOPWOP. В примерах есть связка с OpenVSP и проверка на опыте HART II — шум от удара лопасти о вихрь.'
+  en: 'Multicopters and eVTOL: blade loads with rotor-to-rotor interaction, then noise through PSU-WOPWOP. Examples include an OpenVSP link and a check against the HART II test, blade-vortex interaction noise.'
+caveat:
+  ru: 'Ядро написано на языке D: для сборки нужен его компилятор, проще всего по инструкции авторов через Anaconda. Для шума нужен PSU-WOPWOP, который выдают по запросу. Сверку с HART II видел только как картинку на сайте авторов, цифр расхождения не нашёл.'
+  en: 'The core is written in D: building needs a D compiler, easiest through Anaconda following the authors. Noise needs PSU-WOPWOP, which is given on request. The HART II comparison was seen only as a figure on the authors site; no error figures found.'
+sources:
+- https://github.com/PsuAeroacoustics/OpenCOPTER
+- https://aeroacoustics.psu.edu/software

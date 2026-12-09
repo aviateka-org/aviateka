@@ -49,6 +49,14 @@ disciplines:
   name:
     ru: 'Гидродинамика: корпус, крыло у поверхности, кавитация'
     en: 'Hydrodynamics: hull, near-surface foils, cavitation'
+- id: acoustics
+  name:
+    ru: Шум
+    en: Noise & acoustics
+- id: environment
+  name:
+    ru: Выбросы и климат
+    en: Emissions & climate
 fidelity:
 - id: L0
   name:
