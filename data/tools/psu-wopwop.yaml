@@ -18,8 +18,8 @@ use:
   ru: 'Последнее звено цепочки «геометрия → нагрузки на лопасти → шум». Нагрузки дают OpenCOPTER, FLOWUnsteady или простой расчёт по элементам лопасти. Бесплатная надстройка VSP2WOPWOP готовит входные файлы прямо из модели OpenVSP. Тот же код встроен в коммерческую программу CHARM.'
   en: 'The last link of the chain geometry → blade loads → noise. Loads come from OpenCOPTER, FLOWUnsteady or a simple blade-element calculation. The free add-on VSP2WOPWOP writes the input files straight from an OpenVSP model. The same code is built into the commercial CHARM program.'
 caveat:
-  ru: 'Напрямую не скачивается: пакет с программой, примерами и руководством выдают по запросу на сайте авторов. Условия лицензии на странице не указаны. У VSP2WOPWOP в репозитории нет файла лицензии, последние изменения — 2023 год.'
-  en: 'No direct download: a package with the program, test cases and manual is given on request through the authors site. Licence terms are not stated on the page. VSP2WOPWOP has no licence file in its repository and was last changed in 2023.'
+  ru: 'Напрямую не скачивается: пакет с программой, примерами и руководством выдают по запросу. Запрос — анкета Microsoft Forms на сайте авторов: имя, почта, организация, страна, должность, цель использования; заявки рассматривают распорядители выдачи и отвечают письмом. Сборки есть для Windows, Linux и macOS. Условия лицензии до одобрения нигде не опубликованы. У VSP2WOPWOP в репозитории нет файла лицензии, последние изменения — 2023 год.'
+  en: 'No direct download: a package with the program, test cases and manual is given on request. The request is a Microsoft Forms questionnaire on the authors site: name, email, organisation, country, role and intended use; distribution administrators review it and reply by email. Builds exist for Windows, Linux and macOS. Licence terms are not published anywhere before approval. VSP2WOPWOP has no licence file in its repository and was last changed in 2023.'
 sources:
 - https://aeroacoustics.psu.edu/software
 - https://github.com/DanWeitsman/VSP2WOPWOP
