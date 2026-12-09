@@ -1,0 +1,26 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: openap
+name: OpenAP
+url: https://github.com/junzis/openap
+org: TU Delft (J. Sun, J. Hoekstra, J. Ellerbroek)
+last_commit: '2026-09-22'
+license: LGPL-3.0
+code: Python
+disciplines: [environment, flightsim]
+map: [environment, L0]
+fidelity: [L0]
+stages: [concept]
+aircraft: [transport]
+summary:
+  ru: 'Открытая модель лётных характеристик пассажирских самолётов: тяга, сопротивление, расход топлива и выбросы по участкам полёта. Данные взяты из открытых источников: литература, банк данных ИКАО по выбросам двигателей, записи полётов.'
+  en: 'An open performance model of airliners: thrust, drag, fuel flow and emissions by flight phase. Data come from open sources: literature, the ICAO engine emissions databank, recorded flights.'
+use:
+  ru: 'Оценить топливо и выбросы рейса для существующего типа самолёта; сравнить свой проект с серийными машинами; дать траекторию с расходом для pycontrails.'
+  en: 'Estimate fuel and emissions of a flight for an existing aircraft type; compare your design with production aircraft; feed a trajectory with fuel flow into pycontrails.'
+caveat:
+  ru: 'Только существующие пассажирские типы: для нового самолёта модели нет, её придётся собрать самому. Авторы сверяли модель с другой моделью характеристик и примерами записей полётов; ошибку для своей задачи проверяйте сами. Нужен Python 3.11 или новее.'
+  en: 'Existing airliner types only: there is no model for a new aircraft, you build it yourself. The authors compared it with another performance model and sample flight data; check the error for your own task. Needs Python 3.11 or newer.'
+sources:
+- https://github.com/junzis/openap
+- https://repository.tudelft.nl/file/File_cf301e95-a762-449e-8511-bd4c55eb2481

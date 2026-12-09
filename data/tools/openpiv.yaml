@@ -1,0 +1,26 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: openpiv
+name: OpenPIV
+url: https://github.com/OpenPIV/openpiv-python
+org: OpenPIV community (A. Liberzon and others)
+last_commit: '2026-12-05'
+license: GPL-3.0
+code: Python, Cython; a separate MATLAB version
+disciplines: [sysid]
+map: [sysid, EXP]
+fidelity: [EXP]
+stages: [test]
+aircraft: [rc, uav, glider, flapping, hpa, evtol]
+summary:
+  ru: 'Обработка снимков потока с частицами (метод PIV): из пары кадров получают поле скоростей. Версия для MATLAB умеет оценивать силы по следу за телом.'
+  en: 'Processing of particle images of a flow (the PIV method): a velocity field from each image pair. The MATLAB version can estimate forces from the wake behind a body.'
+use:
+  ru: 'Продувка модели в трубе с лазерным ножом: увидеть срыв потока, вихри за крылом или винтом, сравнить с расчётом. Пример авторов — след за летящим скворцом в трубе.'
+  en: 'A wind-tunnel test with a laser sheet: see flow separation, vortices behind a wing or propeller, compare with a calculation. The authors example is the wake of a starling flying in a tunnel.'
+caveat:
+  ru: 'Версия на Python, по словам авторов, ещё в состоянии беты: возможны ошибки и смена интерфейса. Программа только обрабатывает снимки — нужны лазер, камера и частицы в потоке.'
+  en: 'The authors call the Python version beta: bugs and interface changes are possible. It only processes images: you need a laser, a camera and seeding particles.'
+sources:
+- https://github.com/OpenPIV/openpiv-python
+- https://arxiv.org/abs/2007.12967

@@ -1,4 +1,9 @@
 # Журнал версий, новые сверху / changelog, newest first
+- version: 0.22.0
+  date: '2026-12-09'
+  changes:
+  - ru: 'Две новые области — «Шум» и «Выбросы и климат». 11 карточек: OpenCOPTER, PSU-WOPWOP, AcousticAnalogies.jl (шум винтов и роторов), pyCycle (цикл газотурбинного двигателя), Pyleecan (электромоторы), OpenAP и pycontrails (топливо, выбросы, инверсионные следы), composipy (композитные панели), OpenPIV (измерение потока в трубе), AirfRANS и BlendedNet (наборы расчётов для обучения нейросетей). Маршруты «Шум винта и ротора» и «Топливо, выбросы и инверсионные следы рейса». Четыре пустоты: обледенение, оценка стоимости, анализ безопасности по ARP4761, шум на местности. Семь новых терминов.'
+    en: 'Two new areas: Noise and Emissions & climate. 11 cards: OpenCOPTER, PSU-WOPWOP, AcousticAnalogies.jl (propeller and rotor noise), pyCycle (gas-turbine cycle), Pyleecan (electric motors), OpenAP and pycontrails (fuel, emissions, contrails), composipy (composite panels), OpenPIV (flow measurement in tunnels), AirfRANS and BlendedNet (solution sets for training neural networks). Workflows for rotor noise and for fuel, emissions and contrails. Four gaps: icing, cost estimation, ARP4761 safety assessment, community noise. Seven new terms.'
 - version: 0.21.0
   date: '2026-12-07'
   changes:

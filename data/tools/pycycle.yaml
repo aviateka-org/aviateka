@@ -1,0 +1,28 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: pycycle
+name: pyCycle
+url: https://github.com/OpenMDAO/pyCycle
+org: NASA Glenn Research Center (OpenMDAO team)
+last_commit: '2026-05-20'
+license: Apache-2.0
+code: Python (OpenMDAO)
+disciplines: [propulsion, mdo]
+map: [propulsion, L1]
+fidelity: [L1]
+stages: [concept, preliminary]
+aircraft: [transport, highspeed, rotorcraft, ga]
+summary:
+  ru: 'Расчёт термодинамического цикла газотурбинного двигателя из блоков: вход, компрессор, камера сгорания, турбина, сопло. Построен на OpenMDAO и даёт точные производные, поэтому двигатель можно оптимизировать вместе с самолётом.'
+  en: 'Thermodynamic cycle analysis of gas-turbine engines built from blocks: inlet, compressor, combustor, turbine, nozzle. Built on OpenMDAO with exact derivatives, so the engine can be optimised together with the aircraft.'
+use:
+  ru: 'Тяга и расход топлива двигателя на разных высотах и скоростях; подбор цикла вместе с самолётом; варианты на водороде (так делали в TU Delft). Ставится из PyPI как om-pycycle.'
+  en: 'Engine thrust and fuel flow over altitude and speed; choosing the cycle together with the aircraft; hydrogen variants (as done at TU Delft). Installs from PyPI as om-pycycle.'
+caveat:
+  ru: 'Авторы честно пишут, что документации почти нет — учиться придётся по примерам и статье. Расчёт совпал с той же моделью в NASA NPSS в пределах 0,03 %, но это сверка с другой программой, а не с двигателем.'
+  en: 'The authors say plainly that documentation is nearly non-existent: learn from the examples and the paper. Results match the same model in NASA NPSS within 0.03 %, but that is a check against another program, not an engine.'
+sources:
+- https://github.com/OpenMDAO/pyCycle
+- https://doi.org/10.3390/aerospace6080087
+- https://pypi.org/project/om-pycycle/
+- https://repository.tudelft.nl/file/File_5cece33a-db5e-4a81-8f86-25f691a9de68

@@ -330,6 +330,59 @@ gaps:
   sources:
   - https://dspace.mit.edu/handle/1721.1/33563
   - https://www.boatdesign.net/goto/post?id=501823
+- id: icing
+  mark: window
+  title:
+    ru: Открытый расчёт обледенения крыла и винта
+    en: Open ice-accretion prediction for wings and rotors
+  near:
+    ru: 'Доработка SU2 под трёхмерное обледенение (ÉTS Montréal, 2021); PoliMIce в связке с SU2 и OpenFOAM — внутренний код Миланского политехника; открытая база опытов AIAA Ice Prediction Workshop.'
+    en: 'An SU2 extension for 3D icing (ÉTS Montréal, 2021); PoliMIce coupled with SU2 and OpenFOAM, an in-house code of Politecnico di Milano; the open experimental database of the AIAA Ice Prediction Workshop.'
+  why:
+    ru: Решатели течения открыты, а расчёт капель и нарастания льда остаётся в исследовательских и закрытых кодах. Эталоны для сверки уже есть.
+    en: Flow solvers are open, while droplet and ice-growth codes stay research or in-house. Reference cases for checking already exist.
+  sources:
+  - https://core.ac.uk/download/489500688.pdf
+  - https://re.public.polimi.it/bitstream/11311/1220295/3/MOREM_OA_03-22.pdf
+- id: cost-estimation
+  mark: window
+  title:
+    ru: Открытая оценка стоимости разработки, производства и эксплуатации
+    en: Open estimate of development, production and operating cost
+  near:
+    ru: 'Статистические формулы стоимости из учебников проектирования; LYFE — модель жизненного цикла самолёта на дискретных событиях, описанная в статье.'
+    en: 'Statistical cost formulas from design textbooks; LYFE, a discrete-event life-cycle model of an aircraft described in a paper.'
+  why:
+    ru: Формулы стоимости калибруют по закрытым базам производителей и эксплуатантов. Открытого откалиброванного инструмента нет.
+    en: Cost formulas are calibrated on confidential manufacturer and operator databases. No open calibrated tool exists.
+  sources:
+  - https://core.ac.uk/download/478618434.pdf
+- id: safety-assessment
+  mark: window
+  title:
+    ru: 'Открытая цепочка анализа безопасности по ARP4761: опасности, виды отказов, деревья неисправностей'
+    en: 'An open ARP4761 safety chain: hazards, failure modes, fault trees'
+  near:
+    ru: 'EMFTA (SEI, Университет Карнеги — Меллон) — деревья неисправностей в среде OSATE; связанные анализы есть в коммерческих программах.'
+    en: 'EMFTA (SEI, Carnegie Mellon) builds fault trees inside OSATE; linked analyses exist in commercial tools.'
+  why:
+    ru: Стандарт требует связанных анализов — функциональные опасности, виды отказов, деревья неисправностей. Открытые программы закрывают отдельные куски, связку — нет.
+    en: The standard needs linked analyses of functional hazards, failure modes and fault trees. Open tools cover single pieces, not the chain.
+  sources:
+  - https://www.sei.cmu.edu/blog/emfta-an-open-source-tool-for-fault-tree-analysis/
+- id: community-noise
+  mark: window
+  title:
+    ru: 'Шум на местности: от винта до карты шума вокруг площадки'
+    en: 'Community noise: from the rotor to a noise map around the site'
+  near:
+    ru: 'Цепочка OpenCOPTER → PSU-WOPWOP даёт шум у наблюдателя; в проектах ASCENT шум вертолётов и eVTOL считают связкой PSU HeloSim, CHARM и PSU-WOPWOP.'
+    en: 'The OpenCOPTER → PSU-WOPWOP chain gives noise at an observer; ASCENT projects compute helicopter and eVTOL noise with PSU HeloSim, CHARM and PSU-WOPWOP.'
+  why:
+    ru: Открытые программы считают шум одного аппарата у одного наблюдателя. Распространение над местностью и карта шума вокруг площадки в открытом виде не собраны, а связка ASCENT частично стоит на коммерческом CHARM.
+    en: Open tools give noise of one aircraft at one observer. Propagation over terrain and a noise map around a site are not assembled openly, and the ASCENT chain partly relies on commercial CHARM.
+  sources:
+  - https://s3.wp.wsu.edu/uploads/sites/2479/2026/04/ASCENT-Project-049-2025-Annual-Report.pdf
 out_of_scope:
 - ru: Боевые аппараты и ракетное оружие — вне каталога; общие программы аэродинамики подходят и им, но отдельной ветви не будет.
   en: Combat aircraft and missiles are outside the catalog; general aerodynamics codes apply to them too, but there will be no branch for them.

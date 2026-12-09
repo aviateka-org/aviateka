@@ -136,7 +136,7 @@ def get_changelog(lang: Lang = "") -> dict:
 
 @tool()
 def search_tools(query: Query = "",
-                 discipline: Annotated[str, Field(description="aero, airfoil, cfd, propulsion, stability, flightsim, sysid, structures, aeroelastic, mdo, geometry, hydro")] = "",
+                 discipline: Annotated[str, Field(description="aero, airfoil, cfd, propulsion, stability, flightsim, sysid, structures, aeroelastic, mdo, geometry, hydro, acoustics, environment")] = "",
                  aircraft: Annotated[str, Field(description="transport, ga, racer, glider, rc, uav, hale, evtol, rotorcraft, autogyro, compound, cyclocopter, hpa, flapping, wig, hydrofoil, seaplane, paraglider, hangglider, parachute, kite, balloon, airship, highspeed, reentry, rocket, planetary, hovercraft")] = "",
                  stage: Annotated[str, Field(description="concept, preliminary, detail, test")] = "",
                  fidelity: Annotated[str, Field(description="L0, L1, L2, L3, EXP")] = "",

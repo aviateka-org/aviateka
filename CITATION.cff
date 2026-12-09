@@ -4,8 +4,8 @@ title: "Авиатека / Aviateka: open library of design tools for aircraft, 
 type: dataset
 authors:
   - name: "Aviateka contributors"
-version: "0.21.0"
-date-released: "2026-12-07"
+version: "0.22.0"
+date-released: "2026-12-09"
 license: CC-BY-4.0
 repository-code: "https://github.com/aviateka-org/aviateka"
 url: "https://aviateka-org.github.io/aviateka/"

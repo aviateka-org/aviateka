@@ -1,0 +1,26 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: acousticanalogies
+name: AcousticAnalogies.jl
+url: https://github.com/OpenMDAO/AcousticAnalogies.jl
+org: NASA Glenn Research Center (OpenMDAO team)
+last_commit: '2026-03-31'
+license: Apache-2.0
+code: Julia
+disciplines: [acoustics, propulsion]
+map: [acoustics, L1]
+fidelity: [L1]
+stages: [concept, preliminary]
+aircraft: [evtol, uav, rotorcraft, ga]
+summary:
+  ru: 'Шум винтов и роторов на чистом Julia: тональный — по форме 1A Фарассата, широкополосный — по методу Брукса и Бёрли. Расчёт дифференцируемый, поэтому шум можно ставить прямо в оптимизацию формы винта.'
+  en: 'Propeller and rotor noise in pure Julia: tonal noise by Farassat Formulation 1A, broadband noise by the Brooks–Burley method. The calculation is differentiable, so noise can go straight into propeller shape optimisation.'
+use:
+  ru: 'Когда винт подбирают с ограничением по шуму: связать с расчётом лопасти (например, CCBlade) и оптимизировать по градиенту. Есть пример с OpenFAST.'
+  en: 'When a propeller is designed under a noise limit: couple it with a blade calculation (for example CCBlade) and optimise with gradients. An OpenFAST example is included.'
+caveat:
+  ru: 'Авторы сверяли весь расчёт с программой NASA ANOPP2, а модели широкополосного шума — с графиками исходного отчёта Брукса, Поупа и Марколини. Сверку с замером шума настоящего винта не нашёл. Полная документация ещё пишется. Нужен Julia.'
+  en: 'The authors compared the whole calculation with NASA ANOPP2, and the broadband models with plots from the original Brooks, Pope and Marcolini report. No comparison with a measured propeller found. Full documentation is still being written. Needs Julia.'
+sources:
+- https://github.com/OpenMDAO/AcousticAnalogies.jl
+- https://software.nasa.gov/software/LEW-20281-1

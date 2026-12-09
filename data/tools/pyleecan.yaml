@@ -1,0 +1,25 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: pyleecan
+name: Pyleecan
+url: https://github.com/Eomys/pyleecan
+org: EOMYS Engineering
+last_commit: '2026-11-19'
+license: Apache-2.0
+code: Python
+disciplines: [propulsion]
+map: [propulsion, L2]
+fidelity: [L1, L2]
+stages: [preliminary, detail]
+aircraft: [evtol, uav, ga]
+summary:
+  ru: 'Проектирование электромоторов: геометрия статора и ротора, обмотка, магнитное поле, потери, оптимизация сразу по нескольким целям. Магнитное поле считает через FEMM методом конечных элементов.'
+  en: 'Electric motor design: stator and rotor geometry, winding, magnetic field, losses, multi-objective optimisation. The magnetic field is computed through FEMM with finite elements.'
+use:
+  ru: 'Мотор для eVTOL или электросамолёта под требования винта: момент, обороты, масса. Сначала винт (QPROP или AcousticAnalogies.jl), потом мотор здесь.'
+  en: 'A motor for an eVTOL or electric aircraft to the propeller requirements: torque, speed, mass. First the propeller (QPROP or AcousticAnalogies.jl), then the motor here.'
+caveat:
+  ru: 'Сайт с документацией сейчас закрыт на переезд; авторы пишут, что проект продолжится. Связка с FEMM работает только под Windows. Сверку с испытаниями авиационных моторов не искал.'
+  en: 'The documentation site is down while it moves; the authors say the project continues. The FEMM link works on Windows only. Comparisons with tests of aircraft motors were not looked for.'
+sources:
+- https://github.com/Eomys/pyleecan
