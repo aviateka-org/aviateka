@@ -57,6 +57,10 @@ disciplines:
   name:
     ru: Выбросы и климат
     en: Emissions & climate
+- id: systems
+  name:
+    ru: Системы и требования
+    en: Systems engineering & requirements
 fidelity:
 - id: L0
   name:

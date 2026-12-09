@@ -1,0 +1,27 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: capella
+name: Eclipse Capella
+url: https://github.com/eclipse-capella/capella
+org: Eclipse Foundation (developed by Thales, now with Obeo)
+last_commit: '2026-12-02'
+license: EPL-2.0
+code: Java (Eclipse RCP)
+disciplines: [systems]
+map: [systems, L0]
+fidelity: [L0]
+stages: [concept, preliminary]
+aircraft: [transport, ga, uav, evtol, rotorcraft, hale]
+summary:
+  ru: 'Открытая среда системного проектирования по методу Arcadia: от задач заказчика и функций аппарата к логической и физической архитектуре, интерфейсам и требованиям. Метод и программа пришли из Thales и применяются в авиации и космосе.'
+  en: 'An open model-based systems engineering workbench built on the Arcadia method: from customer needs and aircraft functions to logical and physical architecture, interfaces and requirements. Method and tool come from Thales and are used in aerospace.'
+use:
+  ru: 'Разложить аппарат на функции и подсистемы до расчётов: что должно делать каждое устройство, кто с кем обменивается данными и энергией, откуда берётся каждое требование. Даёт основу для анализа отказов и безопасности.'
+  en: 'Break an aircraft into functions and subsystems before any analysis: what each unit must do, who exchanges data and power with whom, where each requirement comes from. A basis for failure and safety analysis.'
+caveat:
+  ru: 'Это не расчётная программа: аэродинамику и прочность она не считает, а связывает требования и архитектуру. Метод Arcadia требует обучения. Часть расширений коммерческая.'
+  en: 'Not an analysis code: it does not compute aerodynamics or strength, it links requirements and architecture. The Arcadia method takes learning. Some add-ons are commercial.'
+sources:
+- https://github.com/eclipse-capella/capella
+- https://mbse-capella.org/
+- https://projects.eclipse.org/projects/polarsys.capella/governance
