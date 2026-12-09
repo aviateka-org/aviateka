@@ -323,3 +323,43 @@
   kind: published
   added: '2026-12-07'
   added_by: editorial
+- id: du2025-vspaero-propellers
+  tool: openvsp
+  tool_version: 3.35.3
+  case:
+    ru: Винты APC Electric 11×8 и 11×10 и винт NACA 5868-9 при углах установки лопасти 15°, 25° и 35°; нестационарная вихревая решётка (UVLM) и квазистационарная во вращающейся системе координат (MRF-VLM)
+    en: APC Electric 11×8 and 11×10 propellers and the NACA 5868-9 propeller at blade angles of 15°, 25° and 35°; unsteady vortex lattice (UVLM) and quasi-steady multiple-reference-frame lattice (MRF-VLM)
+  reference:
+    ru: Опубликованные продувки винтов, на которые ссылается статья
+    en: Published propeller tunnel tests cited by the paper
+  parameter: case
+  points:
+  - at: APC 11×8, J 0.3–0.61
+    quantity: efficiency, UVLM (max error)
+    diff_pct: 6.1
+  - at: APC 11×8, J 0.3–0.61
+    quantity: efficiency, MRF-VLM (max error)
+    diff_pct: 3.6
+  - at: APC 11×10, J above 0.175
+    quantity: efficiency, MRF-VLM (max error)
+    diff_pct: 10.43
+  - at: NACA 5868-9, blade angle 15°
+    quantity: efficiency, MRF-VLM (mean error)
+    diff_pct: 5.2
+  - at: NACA 5868-9, blade angle 25°
+    quantity: efficiency, MRF-VLM (mean error)
+    diff_pct: 7.9
+  - at: NACA 5868-9, blade angle 35°
+    quantity: efficiency, MRF-VLM (mean error)
+    diff_pct: 19.4
+  summary:
+    ru: Вихревая решётка VSPAERO даёт КПД винта с ошибкой до 4–6 % при малом шаге и средней поступи; с ростом шага ошибка растёт до 10–19 %, особенно при малой поступи.
+    en: The VSPAERO vortex lattice gives propeller efficiency within 4–6 % at low pitch and moderate advance ratio; at higher pitch the error grows to 10–19 %, especially at low advance ratio.
+  caveats:
+    ru: Статья на китайском. По точкам в ней только графики, в карточку перенесены лишь оценки ошибок из текста; знак ошибки не указан. Для винта 11×10 и для малых поступей авторы пишут о большом разбросе без цифр.
+    en: The paper is in Chinese. Point values are only in plots; only the error bounds stated in the text are carried here, without sign. For the 11×10 propeller and low advance ratios the authors report wide scatter without numbers.
+  source: https://doi.org/10.3969/j.issn.2095-1248.2025.06.004
+  source_date: 2025-12
+  kind: published
+  added: '2026-12-09'
+  added_by: editorial

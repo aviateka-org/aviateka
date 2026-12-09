@@ -1,0 +1,27 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: phenglei
+name: PHengLEI (风雷, NNW-PHengLEI)
+url: https://www.osredm.com/PHengLEI/PHengLEI
+org: China Aerodynamics Research and Development Center (CARDC), National Numerical Wind-tunnel project
+last_commit: '2026-06-30'
+code: C++, CMake, MPI
+disciplines: [cfd]
+map: [cfd, L3]
+fidelity: [L3]
+stages: [preliminary, detail]
+aircraft: [transport, ga, highspeed, rotorcraft, uav]
+summary:
+  ru: 'Китайский государственный открытый пакет расчёта течений «Фэнлэй» из проекта «Национальная численная аэродинамическая труба». Структурированные, неструктурированные и смешанные сетки, перекрывающиеся и подвижные сетки; сжимаемый и несжимаемый поток; модели турбулентности SA и SST, RANS, DES и LES; расчёт на тысячах процессоров и на видеокартах.'
+  en: 'China''s state open-source CFD package from the National Numerical Wind-tunnel project. Structured, unstructured and hybrid grids, overset and moving grids; compressible and incompressible flow; SA and SST turbulence models, RANS, DES and LES; runs on thousands of processors and on GPUs.'
+use:
+  ru: 'Полный расчёт обтекания самолёта или крыла как альтернатива SU2 и OpenFOAM, особенно если нужны китайские учебные примеры и сообщество. В библиотеке примеров — пластина, профили NACA0012, NACA4412, RAE2822 и трёхэлементный профиль 30P30N.'
+  en: 'Full flow analysis of an aircraft or wing as an alternative to SU2 and OpenFOAM, especially with Chinese tutorials and community. The case library includes a flat plate, NACA0012, NACA4412, RAE2822 and the 30P30N three-element airfoil.'
+caveat:
+  ru: 'Код лежит на китайской площадке «Хуншань» (osredm.com): чтобы скачать, нужно завести там учётную запись и сделать копию репозитория. Лицензия — в файле LICENSE в корне проекта, сам файл не читал. Дата — выпуск v2606 от 30.06.2026, коммиты не смотрел. Документация в основном на китайском. Сверки с продувками опубликованы в китайских журналах, в карточку их пока не переносил.'
+  en: 'The code sits on the Chinese Hongshan platform (osredm.com): downloading needs an account there and a fork of the repository. The licence is in the LICENSE file at the project root, which was not read. The date is the v2606 release of 30 June 2026; commits were not checked. Documentation is mostly Chinese. Comparisons with tunnel tests are published in Chinese journals and are not yet carried into this card.'
+sources:
+- https://docs.osredm.com/phenglei/
+- https://www.osredm.com/PHengLEI
+- https://kqdlxxb.xml-journal.net/article/doi/10.7638/kqdlxxb-2025.0270
+- https://www.topcfd.cn/38715/

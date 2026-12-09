@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.23.0 — 2026-12-09
+
+- Китайский слой: карточка PHengLEI («Фэнлэй») — открытый пакет расчёта течений проекта «Национальная численная аэродинамическая труба» КНР; в матрицу сверки добавлена запись из китайской статьи о винтах в OpenVSP (КПД с ошибкой 4–6 % при малом шаге, до 10–19 % при большом) — 13 записей. Новая область «Системы и требования»: Eclipse Capella и Eclipse SysON для системного проектирования.
+
+- Chinese layer: a PHengLEI card, the open-source CFD package of China's National Numerical Wind-tunnel project; the validation matrix gains a record from a Chinese paper on OpenVSP propellers (efficiency within 4–6 % at low pitch, 10–19 % at high pitch), now 13 records. New area Systems engineering & requirements: Eclipse Capella and Eclipse SysON.
+
 ## 0.22.0 — 2026-12-09
 
 - Две новые области — «Шум» и «Выбросы и климат». 11 карточек: OpenCOPTER, PSU-WOPWOP, AcousticAnalogies.jl (шум винтов и роторов), pyCycle (цикл газотурбинного двигателя), Pyleecan (электромоторы), OpenAP и pycontrails (топливо, выбросы, инверсионные следы), composipy (композитные панели), OpenPIV (измерение потока в трубе), AirfRANS и BlendedNet (наборы расчётов для обучения нейросетей). Маршруты «Шум винта и ротора» и «Топливо, выбросы и инверсионные следы рейса». Четыре пустоты: обледенение, оценка стоимости, анализ безопасности по ARP4761, шум на местности. Семь новых терминов.

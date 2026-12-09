@@ -1,0 +1,27 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: syson
+name: Eclipse SysON
+url: https://github.com/eclipse-syson/syson
+org: Eclipse Foundation (developed by Obeo)
+last_commit: '2026-12-08'
+license: EPL-2.0
+code: Java, TypeScript (web application)
+disciplines: [systems]
+map: [systems, L0]
+fidelity: [L0]
+stages: [concept, preliminary]
+aircraft: [transport, ga, uav, evtol, rotorcraft, hale]
+summary:
+  ru: 'Открытый редактор моделей на языке SysML v2 — новом стандарте системного проектирования — прямо в браузере: графический, текстовый и табличный виды одной модели.'
+  en: 'An open web-based editor for SysML v2, the new systems-modelling standard: graphical, textual and form views of the same model.'
+use:
+  ru: 'Когда проект ведут по стандарту SysML v2 или модель нужно передавать между программами через его текстовый формат. Тот же разработчик готовит вариант Capella на основе SysON.'
+  en: 'When the project follows SysML v2 or the model must move between tools through its textual format. The same developer is building a Capella variant on top of SysON.'
+caveat:
+  ru: 'Стандарт SysML v2 новый, программы вокруг него ещё развиваются; часть возможностей языка в редакторе может отсутствовать. Расчётов не делает.'
+  en: 'SysML v2 is new and tools around it are still growing; parts of the language may be missing from the editor. It does not compute anything.'
+sources:
+- https://github.com/eclipse-syson/syson
+- https://mbse-syson.org
+- https://projects.eclipse.org/proposals/eclipse-syson

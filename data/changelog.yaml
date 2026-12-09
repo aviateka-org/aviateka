@@ -1,4 +1,9 @@
 # Журнал версий, новые сверху / changelog, newest first
+- version: 0.23.0
+  date: '2026-12-09'
+  changes:
+  - ru: 'Китайский слой: карточка PHengLEI («Фэнлэй») — открытый пакет расчёта течений проекта «Национальная численная аэродинамическая труба» КНР; в матрицу сверки добавлена запись из китайской статьи о винтах в OpenVSP (КПД с ошибкой 4–6 % при малом шаге, до 10–19 % при большом) — 13 записей. Новая область «Системы и требования»: Eclipse Capella и Eclipse SysON для системного проектирования.'
+    en: 'Chinese layer: a PHengLEI card, the open-source CFD package of China''s National Numerical Wind-tunnel project; the validation matrix gains a record from a Chinese paper on OpenVSP propellers (efficiency within 4–6 % at low pitch, 10–19 % at high pitch), now 13 records. New area Systems engineering & requirements: Eclipse Capella and Eclipse SysON.'
 - version: 0.22.0
   date: '2026-12-09'
   changes:
