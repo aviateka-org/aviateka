@@ -5,6 +5,7 @@ name: BlendedNet
 url: https://doi.org/10.7910/DVN/VJT9EP
 org: MIT (F. Ahmed group) and MIT Lincoln Laboratory
 status: unknown
+license: MIT
 code: Data (RANS, Spalart–Allmaras model)
 disciplines: [aero, cfd]
 map: [aero, L3]
@@ -18,8 +19,8 @@ use:
   ru: 'Обучить быструю нейросетевую оценку аэродинамики летающего крыла или проверить свою; в BlendedNet++ есть задача обратного проектирования — форма по заданным характеристикам.'
   en: 'Train a fast neural estimate of blended-wing aerodynamics or test your own; BlendedNet++ adds an inverse design task, shape from target performance.'
 caveat:
-  ru: 'Лицензию на Harvard Dataverse не проверял. Только расчёты, без сверки с продувками. Диапазоны чисел Маха и Рейнольдса в аннотации не указаны.'
-  en: 'The licence on Harvard Dataverse was not checked. Computations only, no wind-tunnel comparison. Mach and Reynolds ranges are not given in the abstract.'
+  ru: 'Лицензии по страницам Harvard Dataverse (проверено 09.12.2026): BlendedNet — MIT, BlendedNet++ — CC0 1.0, то есть без ограничений. BlendedNet — один архив 23 ГБ, опубликован 13.08.2025; сетка 9–14 млн ячеек на расчёт. Только расчёты, без сверки с продувками. Диапазоны чисел Маха и Рейнольдса в описании не указаны.'
+  en: 'Licences per the Harvard Dataverse pages (checked 2026-12-09): BlendedNet is MIT, BlendedNet++ is CC0 1.0, i.e. unrestricted. BlendedNet is a single 23 GB archive published 2025-08-13; 9–14 million cells per solution. Computations only, no wind-tunnel comparison. Mach and Reynolds ranges are not given in the description.'
 sources:
 - https://doi.org/10.7910/DVN/VJT9EP
 - https://doi.org/10.7910/DVN/ICIDK4
