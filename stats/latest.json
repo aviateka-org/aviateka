@@ -1,32 +1,32 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-13",
  "pypi_last_7_days": {
-  "without_mirrors": 1717,
-  "with_mirrors": 4843,
-  "linux": 126,
+  "without_mirrors": 1765,
+  "with_mirrors": 5321,
+  "linux": 117,
   "darwin": 36,
   "windows": 0,
-  "unknown_os": 1555,
+  "unknown_os": 1612,
   "days": 7,
-  "from": "2026-12-03",
-  "to": "2026-12-09",
-  "people_os": 162
+  "from": "2026-12-06",
+  "to": "2026-12-12",
+  "people_os": 153
  },
  "registry": {
-  "date": "2026-12-10",
+  "date": "2026-12-13",
   "latest_version": "0.23.0",
   "status": "active",
   "versions": 24
  },
  "repo": {
-  "date": "2026-12-10",
-  "stars": 0,
+  "date": "2026-12-13",
+  "stars": 1,
   "forks": 0,
   "watchers": 1,
   "open_issues": 1
  },
  "site": {
-  "date": "2026-12-10",
+  "date": "2026-12-13",
   "pageviews_7d": 14,
   "top_pages": [
    {
