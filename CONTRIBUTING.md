@@ -38,7 +38,7 @@
 
 1. Сделайте ответвление (fork) и ветку.
 2. Правьте YAML. Каждый текст — на двух языках: `ru` и `en`.
-3. Проверьте: `pip install pyyaml jsonschema` и `python scripts/build_catalog.py --check`.
+3. Проверьте: `pip install techteka jsonschema` и `python scripts/build_catalog.py --check`.
 4. Откройте запрос на слияние (pull request). Проверка запустится сама.
 
 ### Правила данных

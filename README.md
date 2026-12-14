@@ -78,7 +78,7 @@ Claude Desktop, Cursor и другие клиенты MCP / and other MCP client
 
 ```bash
 git clone https://github.com/aviateka-org/aviateka && cd aviateka
-pip install pyyaml jsonschema -e .
+pip install jsonschema -e .        # движок techteka ставится сам / the techteka engine comes as a dependency
 python scripts/build_catalog.py      # data/ → aviateka_mcp/catalog.json
 python web/build_page.py             # → web/dist/index.html (о проекте), catalog.html, data.json
 python tests/test_mcp.py             # сквозная проверка / end-to-end test

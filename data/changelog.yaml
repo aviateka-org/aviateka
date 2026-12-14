@@ -1,4 +1,9 @@
 # Журнал версий, новые сверху / changelog, newest first
+- version: 0.24.0
+  date: '2026-12-14'
+  changes:
+  - ru: 'Движок вынесен в общий пакет techteka — семью каталогов Техтеки (Авиатека, Принтека, дальше водный транспорт и электроника). Данные, сайт и ответы сервера прежние, байт в байт. Поиск программ теперь находит карточку и по её коду, поиск цепочек — по коду цепочки. Новая зависимость пакета: techteka.'
+    en: 'The engine moved into the shared techteka package, the Techteka catalog family (Aviateka, Printeka, next water craft and electronics). Data, site and server answers are unchanged byte for byte. Tool search now also matches a card''s id, and workflow search a workflow''s id. New package dependency: techteka.'
 - version: 0.23.1
   date: '2026-12-09'
   changes:

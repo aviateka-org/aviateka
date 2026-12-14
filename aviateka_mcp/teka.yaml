@@ -1,0 +1,227 @@
+# Настройки каталога для движка Техтеки / catalog settings for the Techteka engine
+slug: aviateka
+name:
+  ru: Авиатека
+  en: Aviateka
+package: aviateka-mcp
+module: aviateka_mcp
+registry: io.github.aviateka-org/aviateka
+kind:
+  key: aircraft
+  label:
+    ru: тип аппарата
+    en: aircraft type
+site:
+  counts:
+  - tools
+  - active
+  - workflows
+  - gaps
+  - benchmarks
+  - glossary
+  - validation
+  - leaves
+  - uncovered
+  - standards
+  catalog_description: 'Карта открытых инструментов проектирования: самолёты, тканевые аппараты, экранопланы, суда на подводных крыльях. Chart of open design tools: aircraft, fabric craft, WIG craft, hydrofoils.'
+  lite_description: Лёгкий каталог открытых программ проектирования для телефона. A light catalog of open design tools for phones.
+  all_list: Все инструменты списком / All tools as a list
+pages:
+  dataset:
+    name: 'Авиатека / Aviateka: каталог открытых инструментов проектирования летательных аппаратов'
+    alternate: 'Aviateka: catalog of open aircraft design tools'
+    about: Карточки программ с уровнем точности, этапом проекта, статусом и источниками; рабочие цепочки, пробелы, эталонные цифры и таблица сверки расчётов с опытом. Tool cards with fidelity level, design stage, status and sources; workflows, gaps, reference numbers and a validation matrix comparing codes with measurements.
+    keywords:
+    - aircraft design
+    - conceptual design
+    - open source
+    - vortex lattice
+    - WIG craft
+    - ekranoplan
+    - hydrofoil
+    - MCP
+    - проектирование самолётов
+    - экраноплан
+    - подводные крылья
+    - открытые программы
+  nav:
+  - - catalog.html
+    - Каталог / Catalog
+  - - tools/index.html
+    - Все инструменты / All tools
+  - - mcp-servers.html
+    - Серверы MCP / MCP servers
+  - - tasks.html
+    - Задачи-эталоны / Benchmarks
+  - - q/index.html
+    - Вопросы / Questions
+  labels:
+    ru:
+      disc: Раздел
+      fid: Уровень точности
+      stg: Этапы проекта
+      air: Аппараты
+    en:
+      disc: Discipline
+      fid: Fidelity level
+      stg: Design stages
+      air: Aircraft
+  tools_index:
+    h1: Все инструменты
+    description: '{n} открытых программ для проектирования летательных аппаратов всех видов. {n} open tools for designing aircraft, WIG craft and hydrofoils.'
+  mcp:
+    h1: Серверы MCP для авиационных программ
+    lead_ru: 'Через них ИИ-агент сам запускает расчёт: строит поляру в XFOIL, правит геометрию в OpenVSP, считает AVL или SU2.'
+    role_ru: Авиатека подсказывает, чем считать и насколько верить результату. Эти серверы дают сам расчёт.
+    alive_ru: живой
+    h2: MCP servers for aircraft-design programs
+    lead_en: 'Through them an AI agent runs the calculation itself: an XFOIL polar, an OpenVSP geometry edit, an AVL or SU2 run.'
+    role_en: Aviateka tells you what to compute with and how far to trust it; these servers do the computing.
+    description: '{n} серверов MCP: XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim — что нужно поставить и живы ли. {n} MCP servers for aircraft-design programs: what each needs and whether it is alive.'
+  questions:
+    description: Чем посчитать крыло экраноплана, чем заменить XFOIL, как посчитать винт и другие вопросы проектирования. Common aircraft-design questions with short sourced answers.
+  tasks:
+    description: 'Три случая с открытыми опытными данными: профиль при малом Рейнольдсе, экраноплан у воды, малый винт. Three cases with open test data: a low-Reynolds airfoil, a WIG model near water, a small propeller.'
+  llms:
+    intro: 'Aviateka is an open catalog of design tools for aircraft, WIG craft (ekranoplans) and hydrofoils: what each program computes, its fidelity level, design stage, whether it is alive, and how well its numbers matched experiments. It also ships an MCP server so AI assistants can query it: `uvx aviateka-mcp` '
+    card: the full card of one tool, its workflows and validation rows
+    data: tools, workflows, gaps, benchmarks, glossary, validation matrix
+    tasks: three cases with open test data (low-Reynolds airfoil, WIG model near water, small propeller) — compute one with any code and send the numbers
+    mcp: servers by other authors that let an agent run XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim and more; what each needs installed, its state, and how we checked it
+    examples:
+    - title: 'Hydrofoil: section polar to cavitation onset (Colab)'
+      path: notebooks/01_hydrofoil_cavitation.ipynb
+    - title: 'Wing near water: ground-effect lift and induced drag, checked against tests (Colab)'
+      path: notebooks/02_wig_ground_effect.ipynb
+    - title: 'Flying wing: neutral point, CG and trim versus washout (Colab)'
+      path: notebooks/03_flying_wing_stability.ipynb
+    - title: 'Quadcopter: hover power, propeller size and flight time (Colab)'
+      path: notebooks/04_quadcopter_hover.ipynb
+    - title: 'Parachute: canopy size, descent and drift, gore pattern (Colab)'
+      path: notebooks/05_parachute.ipynb
+    forms: new tool, correction, calculation, topic
+  llms_full:
+    disc: Discipline
+    fid: fidelity
+    kind: aircraft
+    tail: validation
+server:
+  instructions: 'Aviateka / Авиатека — a curated catalog of open aircraft-design tools (aerodynamics, propellers, stability, flight test, structures, aeroelasticity, MDO) for flying craft of every kind, from aircraft and rotorcraft to balloons, WIG, hydrofoils and civil rockets, with bilingual RU/EN data as of {as_of}. Start with find_workflows for a task or aircraft type, then search_tools / get_tool for details. Check list_gaps before promising that a tool exists; get_validation and list_benchmarks show expected accuracy. Statuses: active = code changed within 365 days; stale = older; unknown = date not checked. Licences marked null were not verified: check the repository. Many tools have an MCP server of their own (XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim…): search_tools(has_mcp=True) lists them, get_tool shows how to install each. Every tool only reads the catalog: no side effects, no network calls. Long sections (get_process, get_classifier, list_gaps, glossary) answer with an outline first; ask for a part to get details. Answers follow the query''s language (Russian if it has Cyrillic, else English); pass lang=''ru'' or ''en'' to choose.'
+  describe:
+    get_taxonomy: 'Returns the filter ids for search_tools and find_workflows: disciplines, fidelity levels (L0 handbook … L3
+
+      CFD/FEM, EXP measured), stages, aircraft types, statuses. For kinds of craft and their coverage use get_classifier.'
+    get_changelog: Returns the catalog version, numbering rules and the change history, newest first. Use it to see what is new.
+    search_tools: 'Finds individual open aircraft-design programs by free text (e.g. ''флаттер'', ''propeller'', ''low Reynolds'') and
+
+      filters. Returns count and brief cards (id, name, url, status, licence, summary, when to use), active tools first.
+
+      For a whole design task use find_workflows; for one card in full use get_tool.'
+    get_tool: 'Returns one tool''s full card: links, licence, last commit, status, scope, summary, when to use, known issues,
+
+      sources, MCP servers, and the workflows and validation rows that use it. Unknown id: did_you_mean.'
+    find_workflows: 'Start here for a design task. Returns recommended tool chains: ordered steps (tool, what to do), a check that
+
+      tells when the result can be trusted, and for steps whose tool was compared with measurements, how far it was
+
+      (validation). For single programs use search_tools.'
+    list_gaps: 'Check before promising a tool exists. Returns niches with no ready open tool (''window'': partial solutions
+
+      nearby; ''forbidden'': blocked by physics for cheap methods) and what the catalog leaves out. Default: outline
+
+      (id, mark, title); a query or detail=True adds what is near, why and sources.'
+    get_classifier: 'Returns the classifier of flying craft: 9 branches by what holds the craft up, 34 leaves, each with catalog
+
+      types and coverage (covered/partial/none). No branch: outline; branch=<id>: one branch; ''all'': plus facets and
+
+      how ICAO, FAA, EASA, UK, the Russian Air Code and IMO split craft. For filter ids use get_taxonomy.'
+    get_process: 'Returns how to run the development of a small experimental craft, built from NASA SP-2016-6105, SAE ARP4754B,
+
+      ARP4761A, EIA-649C, 14 CFR 21.93, FAA AC 90-89C, IMO MSC.1/Circ.1592 and TRL. Without part: an outline of the
+
+      parts; part=<name> gives that part in full; part=''all'' everything.'
+    list_benchmarks: 'Returns published reference numbers for sanity checks (e.g. wind-tunnel L/D of a 200 g model, open vs
+
+      commercial flutter speed) with sources. For how far one catalog tool was from measurements use get_validation.'
+    glossary: 'Returns short RU/EN definitions of aircraft-design terms, with Chinese/Japanese search keywords where useful.
+
+      A query matches the term or its definition. Without a query: only the list of terms (id and name).'
+    get_case: 'Returns a worked design case and its backlog of checks, each mapped to a catalog tool. Available: ''strizh''
+
+      (joined-diamond-wing pylon racer). An unknown id returns the list of available cases.'
+    get_validation: 'Returns the validation matrix: who computed what with which tool and how far it was from measurements (diff_pct,
+
+      over/under), with source, case and caveats. Use it before trusting a tool''s absolute numbers. Also lists benchmark
+
+      tasks (open test data anyone can compute and send in); task=<id> gives one with its rows. For reference numbers
+
+      not tied to a tool use list_benchmarks.'
+    how_to_contribute: 'Returns GitHub issue-form links (no Git needed) for a new tool, a correction, a calculation for the validation
+
+      matrix or a new topic, and the licences.
+
+      Agents: offer these links to the user; do not file issues on the user''s behalf without asking.'
+  params:
+    search_tools.discipline: aero, airfoil, cfd, propulsion, stability, flightsim, sysid, structures, aeroelastic, mdo, geometry, hydro, acoustics, environment, systems
+    search_tools.aircraft: transport, ga, racer, glider, rc, uav, hale, evtol, rotorcraft, autogyro, compound, cyclocopter, hpa, flapping, wig, hydrofoil, seaplane, paraglider, hangglider, parachute, kite, balloon, airship, highspeed, reentry, rocket, planetary, hovercraft
+    find_workflows.aircraft: aircraft type id, see get_taxonomy
+    find_workflows.stage: concept, preliminary, detail or test
+    get_tool.tool_id: catalog id from search_tools, e.g. xfoil, openvsp
+    get_validation.tool_id: catalog id, e.g. xfoil
+    get_validation.quantity: CL, CD, Cm, cl_max…
+  process_parts:
+    standards:
+      ru: стандарты-источники с датой, доступом (бесплатно/платно) и тем, что взять из каждого
+      en: source standards with date, free or paid access and what to take from each
+    stages:
+      ru: этапы с воротами и уровнями готовности
+      en: stages with gates and readiness levels
+    methods:
+      ru: 'четыре способа проверки: анализ, осмотр, демонстрация, испытание'
+      en: 'the four verification methods: analysis, inspection, demonstration, test'
+    change:
+      ru: 'порядок доработки: список влияния и критерий малого и большого изменения (14 CFR 21.93)'
+      en: 'the change procedure: impact checklist and the minor/major test of 14 CFR 21.93'
+    test_card:
+      ru: шаблон карточки испытания
+      en: a test-card template
+    conflicts:
+      ru: где авиация и море расходятся
+      en: where aviation and marine practice disagree
+  case_default: strizh
+  calc:
+    header: Runs one engineering calculator and returns its numbers (5 significant digits); plain arithmetic, nothing is stored. name = one of the calls below, params = its arguments by name (SI units). name='help' returns every calculator with its full notes.
+    short:
+      atmosphere: 'standard atmosphere to 86 km: T, p, rho, a, mu'
+      reynolds_mach: Reynolds and Mach numbers
+      stall_speed: stall and approach speed
+      wing_loading: wing loading, cubic loading, RC class
+      froude_model: 'Froude-scaled flying model: mass, speed, inertias'
+      cavitation: hydrofoil cavitation number and onset speed
+      parachute_descent: parachute descent rate or canopy size
+      buoyancy: 'balloon or airship lift: helium, hydrogen, hot air'
+      rotor_hover: multirotor or helicopter hover power and time
+      rocket_delta_v: ideal delta-v of one rocket stage
+      entry_heating: entry stagnation-point heat flux (Sutton–Graves)
+    digits: 5
+    lang: true
+    params_desc: its arguments by name, SI units
+    docs:
+      atmosphere: 'U.S. Standard Atmosphere 1976 (equal to ISA below 32 km), −500 m to 86 km: temperature, pressure, density, speed of sound, viscosity. altitude_m is geopotential as in ISA tables; geometric=True for height above sea level (matters above ~20 km). delta_t shifts temperature (°C) at standard pressure.'
+      reynolds_mach: Reynolds number (speed × chord / kinematic viscosity) and Mach number at a given altitude.
+      stall_speed: Stall speed from mass, wing area and maximum lift coefficient; also 1.3·Vs approach speed.
+      wing_loading: Wing loading in kg/m² and g/dm², plus cubic wing loading (oz/ft^1.5) with the usual RC-model class.
+      froude_model: 'Dynamically similar (Froude-scaled) flying model: model mass, speed and inertias for a length scale (full/model), plus time and Reynolds factors. rho_full/rho_model when the two fly at different densities.'
+      cavitation: 'Hydrofoil cavitation: cavitation number at speed and depth, and the speed where it starts (sigma = -Cp_min). cp_min is the section''s minimum pressure coefficient (negative, e.g. from XFOIL). Salt water by default.'
+      parachute_descent: 'Steady descent rate, or canopy size for a target rate: V = sqrt(2·m·g / (rho·CD0·S0)). mass_kg: all under the canopy. Canopy as area_m2 (nominal S0) or diameter_m (D0), and/or target_speed_m_s. canopy: flat_circular, extended_skirt_10, ringsail, ringslot, disk_gap_band, conical_ribbon, flat_ribbon, guide_surface_ribbed (CD0 ranges from Knacke / AFFDL-TR-78-151), or pass cd0. Returns the rate with its range, landing energy and equivalent free-fall height.'
+      buoyancy: 'Lift of a balloon, airship or aerostat: L = V·(rho_air − rho_gas), gas at ambient pressure, dry air. gas: helium, hydrogen or hot_air (gas_temp_c = inside air, default 100 °C); for helium/hydrogen gas_temp_c is optional superheat and purity the lifting-gas share. volume_m3 gives gross lift; add mass_kg (everything but the gas) for net lift and the volume needed. Ambient: ISA at altitude_m, or ambient_temp_c / delta_t.'
+      rotor_hover: 'Hover power by momentum theory: T = m·g/n, v_i = sqrt(T/(2·rho·A)), P = T·v_i/FM per rotor. fm: NASA measured 0.58–0.72 for 9–15 in drone rotors. download: share of thrust lost on the body (NASA 5–15 %). drive_efficiency (motor+ESC, NASA 50–77 %) gives electrical power; battery_wh and usable_fraction give hover time. No coaxial or overlap correction.'
+      rocket_delta_v: 'Ideal velocity gain of one stage: dv = Isp·g0·ln(m0/mf), no gravity, drag or steering losses. Give final_mass_kg or propellant_kg; with thrust_N also thrust-to-weight, mass flow and burn time.'
+      entry_heating: 'Atmospheric entry: stagnation-point convective heat flux by Sutton–Graves, q = k·sqrt(rho/Rn)·V³ (Earth air, cold wall, no radiation), plus Mach and dynamic pressure. altitude_m geometric, up to 86 km. W/cm² with a range for k 1.63e-4…1.83e-4.'
+    usage: 'calculate(name=''stall_speed'', params={''mass_kg'': 150, ''wing_area_m2'': 10, ''cl_max'': 1.2})'
+  prompt:
+    name: plan_design
+    param: aircraft_type
+    description: 'Prompt template: plan the analysis chain for an aircraft concept using Aviateka.'
+    en: 'Plan the design analysis for a {x} with the goal: {goal}. Use find_workflows (aircraft=''{x}''), then get_tool for each step. Prefer active tools, say which tools are stale or unverified, check list_gaps for missing capabilities and list_benchmarks for expected accuracy. End with an ordered plan: step, tool, input, output, acceptance check.'
+    ru: 'Спланируй расчёты для аппарата типа {x}, цель: {goal}. Начни с find_workflows (aircraft=''{x}''), затем get_tool по каждому шагу. Предпочитай живые инструменты, отметь устаревшие и непроверенные, проверь list_gaps на отсутствующие возможности и list_benchmarks на ожидаемую точность. В конце — упорядоченный план: шаг, инструмент, вход, выход, критерий приёмки.'
