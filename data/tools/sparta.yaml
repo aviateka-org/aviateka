@@ -4,7 +4,7 @@ id: sparta
 name: SPARTA
 url: https://github.com/sparta/sparta
 org: Sandia National Laboratories
-last_commit: '2026-11-23'
+last_commit: '2026-12-10'
 license: GPL
 code: C++
 disciplines: [cfd]

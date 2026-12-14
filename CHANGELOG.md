@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.23.2 — 2026-12-14
+
+- Робот свежести: новые даты и статусы (24): aerospace-mcp, ardupilot, aviary, capella, dafoam, eilmer, fast-uav, flow5, fluidx3d, gym-pybullet-drones, jsbsim, openmdao, precice, pterasoftware, px4, pybamm, pycontrails, pynastran, pyoptsparse, sparta, su2, syson, tigl, tudat.
+
+- Freshness bot: new dates and statuses (24): aerospace-mcp, ardupilot, aviary, capella, dafoam, eilmer, fast-uav, flow5, fluidx3d, gym-pybullet-drones, jsbsim, openmdao, precice, pterasoftware, px4, pybamm, pycontrails, pynastran, pyoptsparse, sparta, su2, syson, tigl, tudat.
+
 ## 0.23.1 — 2026-12-09
 
 - Хвосты 0.23.0 закрыты через браузер: лицензии BlendedNet (MIT) и BlendedNet++ (CC0); порядок получения PSU-WOPWOP (анкета, проверка заявок, письмо); у OpenCOPTER уточнено, что цифр сверки с HART II нет нигде; у PHengLEI — доступ только после входа, обязательная ссылка на пакет в публикациях, почта команды. Лицензия PHengLEI по-прежнему не прочитана.

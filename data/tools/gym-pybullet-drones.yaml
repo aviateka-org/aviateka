@@ -4,7 +4,7 @@ id: gym-pybullet-drones
 name: gym-pybullet-drones
 url: https://github.com/utiasDSL/gym-pybullet-drones
 org: University of Toronto (Dynamic Systems Lab)
-last_commit: '2026-11-21'
+last_commit: '2026-12-12'
 license: MIT
 code: Python
 disciplines: [flightsim]

@@ -4,7 +4,7 @@ id: fast-uav
 name: FAST-UAV
 url: https://github.com/SizingLab/FAST-UAV
 org: ISAE-SUPAERO, INSA Toulouse
-last_commit: '2026-06-23'
+last_commit: '2026-12-07'
 license: GPL-3.0
 code: Python (FAST-OAD, OpenMDAO)
 disciplines: [mdo]
