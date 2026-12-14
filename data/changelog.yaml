@@ -1,4 +1,9 @@
 # Журнал версий, новые сверху / changelog, newest first
+- version: 0.23.1
+  date: '2026-12-09'
+  changes:
+  - ru: 'Хвосты 0.23.0 закрыты через браузер: лицензии BlendedNet (MIT) и BlendedNet++ (CC0); порядок получения PSU-WOPWOP (анкета, проверка заявок, письмо); у OpenCOPTER уточнено, что цифр сверки с HART II нет нигде; у PHengLEI — доступ только после входа, обязательная ссылка на пакет в публикациях, почта команды. Лицензия PHengLEI по-прежнему не прочитана.'
+    en: '0.23.0 loose ends closed through the browser: BlendedNet (MIT) and BlendedNet++ (CC0) licences; how PSU-WOPWOP is obtained (form, review, email); OpenCOPTER now states that no HART II error figures exist anywhere; PHengLEI access only after sign-in, mandatory attribution in publications, team email. The PHengLEI licence is still unread.'
 - version: 0.23.0
   date: '2026-12-09'
   changes:

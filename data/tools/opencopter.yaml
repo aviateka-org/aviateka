@@ -19,8 +19,10 @@ use:
   ru: 'Мультикоптер и eVTOL: нагрузки на лопасти при взаимном влиянии винтов, затем шум через PSU-WOPWOP. В примерах есть связка с OpenVSP и проверка на опыте HART II — шум от удара лопасти о вихрь.'
   en: 'Multicopters and eVTOL: blade loads with rotor-to-rotor interaction, then noise through PSU-WOPWOP. Examples include an OpenVSP link and a check against the HART II test, blade-vortex interaction noise.'
 caveat:
-  ru: 'Ядро написано на языке D: для сборки нужен его компилятор, проще всего по инструкции авторов через Anaconda. Для шума нужен PSU-WOPWOP, который выдают по запросу. Сверку с HART II видел только как картинку на сайте авторов, цифр расхождения не нашёл.'
-  en: 'The core is written in D: building needs a D compiler, easiest through Anaconda following the authors. Noise needs PSU-WOPWOP, which is given on request. The HART II comparison was seen only as a figure on the authors site; no error figures found.'
+  ru: 'Ядро написано на языке D: для сборки нужен его компилятор, проще всего по инструкции авторов через Anaconda. Для шума нужен PSU-WOPWOP, который выдают по запросу. Сверка с HART II есть только как картинка карт шума на сайте лаборатории, без цифр расхождения. Основная статья о методе (Rau, Greenwood, AIAA AVIATION 2022) сравнивает его с расчётом свободного вихревого следа, а не с испытаниями.'
+  en: 'The core is written in D: building needs a D compiler, easiest through Anaconda following the authors. Noise needs PSU-WOPWOP, which is given on request. The HART II comparison exists only as a noise-contour figure on the lab site, with no error figures. The main method paper (Rau and Greenwood, AIAA AVIATION 2022) compares it with a free-wake calculation, not with tests.'
 sources:
 - https://github.com/PsuAeroacoustics/OpenCOPTER
 - https://aeroacoustics.psu.edu/software
+- https://pure.psu.edu/en/publications/a-dynamic-wake-model-for-multirotor-aircraft/
+- https://psuaeroacoustics.github.io/index.html

@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.23.1 — 2026-12-09
+
+- Хвосты 0.23.0 закрыты через браузер: лицензии BlendedNet (MIT) и BlendedNet++ (CC0); порядок получения PSU-WOPWOP (анкета, проверка заявок, письмо); у OpenCOPTER уточнено, что цифр сверки с HART II нет нигде; у PHengLEI — доступ только после входа, обязательная ссылка на пакет в публикациях, почта команды. Лицензия PHengLEI по-прежнему не прочитана.
+
+- 0.23.0 loose ends closed through the browser: BlendedNet (MIT) and BlendedNet++ (CC0) licences; how PSU-WOPWOP is obtained (form, review, email); OpenCOPTER now states that no HART II error figures exist anywhere; PHengLEI access only after sign-in, mandatory attribution in publications, team email. The PHengLEI licence is still unread.
+
 ## 0.23.0 — 2026-12-09
 
 - Китайский слой: карточка PHengLEI («Фэнлэй») — открытый пакет расчёта течений проекта «Национальная численная аэродинамическая труба» КНР; в матрицу сверки добавлена запись из китайской статьи о винтах в OpenVSP (КПД с ошибкой 4–6 % при малом шаге, до 10–19 % при большом) — 13 записей. Новая область «Системы и требования»: Eclipse Capella и Eclipse SysON для системного проектирования.
