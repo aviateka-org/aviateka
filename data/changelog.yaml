@@ -1,4 +1,9 @@
 # Журнал версий, новые сверху / changelog, newest first
+- version: 0.23.2
+  date: '2026-12-14'
+  changes:
+  - ru: 'Робот свежести: новые даты и статусы (24): aerospace-mcp, ardupilot, aviary, capella, dafoam, eilmer, fast-uav, flow5, fluidx3d, gym-pybullet-drones, jsbsim, openmdao, precice, pterasoftware, px4, pybamm, pycontrails, pynastran, pyoptsparse, sparta, su2, syson, tigl, tudat.'
+    en: 'Freshness bot: new dates and statuses (24): aerospace-mcp, ardupilot, aviary, capella, dafoam, eilmer, fast-uav, flow5, fluidx3d, gym-pybullet-drones, jsbsim, openmdao, precice, pterasoftware, px4, pybamm, pycontrails, pynastran, pyoptsparse, sparta, su2, syson, tigl, tudat.'
 - version: 0.23.1
   date: '2026-12-09'
   changes:
