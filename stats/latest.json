@@ -1,32 +1,32 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "pypi_last_7_days": {
-  "without_mirrors": 1765,
-  "with_mirrors": 5321,
-  "linux": 117,
+  "without_mirrors": 1766,
+  "with_mirrors": 5306,
+  "linux": 118,
   "darwin": 36,
   "windows": 0,
   "unknown_os": 1612,
   "days": 7,
-  "from": "2026-12-06",
-  "to": "2026-12-12",
-  "people_os": 153
+  "from": "2026-12-07",
+  "to": "2026-12-13",
+  "people_os": 154
  },
  "registry": {
-  "date": "2026-12-13",
-  "latest_version": "0.23.0",
+  "date": "2026-12-14",
+  "latest_version": "0.23.1",
   "status": "active",
-  "versions": 24
+  "versions": 25
  },
  "repo": {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "stars": 1,
   "forks": 0,
   "watchers": 1,
-  "open_issues": 1
+  "open_issues": 0
  },
  "site": {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "pageviews_7d": 14,
   "top_pages": [
    {
@@ -44,6 +44,28 @@
    {
     "path": "/aviateka/catalog.html",
     "count": 1
+   }
+  ]
+ },
+ "discussions": {
+  "date": "2026-12-14",
+  "total": 1,
+  "new_7d": 0,
+  "active_7d": 0,
+  "no_reply_7d": 0,
+  "items": [
+   {
+    "number": 2,
+    "title": "Welcome to aviateka Discussions!",
+    "url": "https://github.com/aviateka-org/aviateka/discussions/2",
+    "category": "Announcements",
+    "author": "soulhiler",
+    "created": "2026-11-26",
+    "updated": "2026-11-26",
+    "comments": 0,
+    "upvotes": 1,
+    "last_comment": null,
+    "last_comment_by": null
    }
   ]
  },
