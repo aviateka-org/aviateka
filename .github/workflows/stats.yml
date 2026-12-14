@@ -1,11 +1,13 @@
 # Раз в неделю: скачивания с PyPI (по дням и системам), запись в каталоге MCP, звёзды и обсуждения на GitHub.
 # Пишет только в ветку stats; main не трогает. Запускается до еженедельной сводки (понедельник, 08:45 по Бангкоку).
+# Плановые запуски в этом репозитории стартуют с опозданием до ~10 часов (робот свежести: 03:17 → 13:36 и 13:49 UTC),
+# поэтому сбор в воскресенье, с запасом. / Scheduled runs here start up to ~10 h late, so collect on Sunday with margin.
 # Weekly: PyPI downloads (daily, by OS), MCP Registry entry, GitHub stars and discussions, site visits (GoatCounter). Writes only to the stats branch.
 name: Статистика / Stats
 
 on:
   schedule:
-    - cron: "23 1 * * 1"   # понедельник 01:23 UTC = 08:23 Бангкок / Mondays 01:23 UTC
+    - cron: "23 6 * * 0"   # воскресенье 06:23 UTC = 13:23 Бангкок / Sundays 06:23 UTC
   workflow_dispatch:
 
 permissions:
