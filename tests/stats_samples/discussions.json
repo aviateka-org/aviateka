@@ -1,0 +1,22 @@
+{
+ "data": {
+  "repository": {
+   "discussions": {
+    "totalCount": 1,
+    "nodes": [
+     {
+      "number": 2,
+      "title": "Welcome to aviateka Discussions!",
+      "url": "https://github.com/aviateka-org/aviateka/discussions/2",
+      "createdAt": "2026-11-26T08:30:00Z",
+      "updatedAt": "2026-11-26T08:30:00Z",
+      "upvoteCount": 1,
+      "author": {"login": "soulhiler"},
+      "category": {"name": "Announcements"},
+      "comments": {"totalCount": 0, "nodes": []}
+     }
+    ]
+   }
+  }
+ }
+}
