@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Установка / Install
-        run: pip install pyyaml jsonschema "mcp>=1.2"
+        run: pip install "techteka>=0.1,<0.2" jsonschema "mcp>=1.2"
       - name: Данные по схеме и ссылкам между разделами / Data against schema and cross-references
         run: python scripts/build_catalog.py --check
       - name: Сборка каталога и страницы / Build catalog and page

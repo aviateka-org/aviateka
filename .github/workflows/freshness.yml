@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml jsonschema "mcp>=1.2"
+      - run: pip install "techteka>=0.1,<0.2" jsonschema "mcp>=1.2"
       - name: Даты и ссылки / Dates and links
         run: python scripts/freshness.py --write --report freshness-report.md
       - name: Новая версия, если карточки изменились / New version if cards changed

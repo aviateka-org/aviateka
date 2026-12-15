@@ -4,6 +4,14 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.24.0 — 2026-12-14
+
+- Движок вынесен в общий пакет techteka — семью каталогов Техтеки (Авиатека, Принтека, дальше водный транспорт и электроника). Данные, сайт и ответы сервера прежние, байт в байт. Поиск программ теперь находит карточку и по её коду, поиск цепочек — по коду цепочки. Новая зависимость пакета: techteka.
+- Подготовка к каталогу коннекторов Claude: у всех 14 инструментов есть короткие названия (title), у сервера — название, сайт и значок; новые страницы «Подключить» (адрес, установка, четыре проверенных примера запроса, все инструменты) и «Конфиденциальность» (что хранит сервер, хостинг, сайт и наша статистика); ссылки на них внизу сайта. Список инструментов стал около 3,5 тыс. токенов вместо 3,3 тыс.
+
+- The engine moved into the shared techteka package, the Techteka catalog family (Aviateka, Printeka, next water craft and electronics). Data, site and server answers are unchanged byte for byte. Tool search now also matches a card's id, and workflow search a workflow's id. New package dependency: techteka.
+- Ready for the Claude connectors directory: all 14 tools have short titles, the server has a title, website and icon; new Connect page (address, install, four checked example prompts, all tools) and Privacy page (what the server, host, site and our statistics keep); links in the site footer. The tool list is about 3.5k tokens instead of 3.3k.
+
 ## 0.23.1 — 2026-12-09
 
 - Хвосты 0.23.0 закрыты через браузер: лицензии BlendedNet (MIT) и BlendedNet++ (CC0); порядок получения PSU-WOPWOP (анкета, проверка заявок, письмо); у OpenCOPTER уточнено, что цифр сверки с HART II нет нигде; у PHengLEI — доступ только после входа, обязательная ссылка на пакет в публикациях, почта команды. Лицензия PHengLEI по-прежнему не прочитана.

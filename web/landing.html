@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="icon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Авиатека</title>
 <meta name="description" content="Открытая библиотека инструментов для проектирования летательных аппаратов всех видов: самолётов и винтокрылых, тканевых аппаратов и аэростатов, дирижаблей, гидросамолётов, экранопланов и судов на подводных крыльях, сверхзвуковых и спускаемых аппаратов, гражданских ракет. Open library of design tools for flying craft of every kind: aircraft and rotorcraft, fabric craft and balloons, airships, seaplanes, WIG and hydrofoil craft, high-speed and entry vehicles, civil rockets.">
@@ -202,6 +203,7 @@ const UI = {
   aiMore: 'Все 14 инструментов MCP', news: (v, d) => `Версия ${v} от ${d}`, allVers: 'Все версии и правила нумерации',
   ctaH: 'Знаете программу, которой здесь нет?', ctaBtn: 'Предложить инструмент',
   foot: (c, d) => [`Код — ${c}, данные — CC BY 4.0: берите что угодно, только укажите источник.`, `Данные на ${d}`],
+  conn: 'Подключить к Claude', priv: 'Конфиденциальность',
   repo: 'Исходники и обсуждение на GitHub', guide: 'Правила участия', aria: 'Круг: каталог, люди пользуются, присылают вклад, хранители проверяют, автопроверка, новая версия; в центре таблица сверки'
  },
  en: {
@@ -241,6 +243,7 @@ const UI = {
   aiMore: 'All 14 MCP tools', news: (v, d) => `Version ${v}, ${d}`, allVers: 'All versions and numbering rules',
   ctaH: 'Know a tool that is missing here?', ctaBtn: 'Suggest a tool',
   foot: (c, d) => [`Code is ${c}, data is CC BY 4.0: use anything, just credit the source.`, `Data as of ${d}`],
+  conn: 'Connect to Claude', priv: 'Privacy',
   repo: 'Source and discussion on GitHub', guide: 'Contributing guide', aria: 'Loop: catalog, people use it, they contribute, maintainers check, automatic checks, new version; the validation matrix in the middle'
  }
 };
@@ -309,7 +312,7 @@ function render() {
   $('chlog').href = REPO + '/blob/main/CHANGELOG.md';
   $('ctabtn').href = form('new_tool');
   const [l1, l2] = U('foot')(S.license.code, dt(S.as_of));
-  $('foot').innerHTML = `<span>${esc(l1)}</span><span>${esc(l2)} · ${esc('v' + S.version)}</span><a href="${esc(REPO)}">${esc(U('repo'))}</a><a href="${esc(REPO + '/blob/main/CONTRIBUTING.md')}">${esc(U('guide'))}</a>`;
+  $('foot').innerHTML = `<span>${esc(l1)}</span><span>${esc(l2)} · ${esc('v' + S.version)}</span><a href="${esc(REPO)}">${esc(U('repo'))}</a><a href="${esc(REPO + '/blob/main/CONTRIBUTING.md')}">${esc(U('guide'))}</a><a href="connect.html">${esc(U('conn'))}</a><a href="privacy.html">${esc(U('priv'))}</a>`;
   $('lru').setAttribute('aria-pressed', lang === 'ru'); $('len').setAttribute('aria-pressed', lang === 'en');
   document.title = lang === 'ru' ? 'Авиатека' : 'Aviateka';
   drawRoute();
