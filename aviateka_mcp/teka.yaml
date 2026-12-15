@@ -47,6 +47,8 @@ pages:
   nav:
   - - catalog.html
     - Каталог / Catalog
+  - - connect.html
+    - Подключить / Connect
   - - tools/index.html
     - Все инструменты / All tools
   - - mcp-servers.html
@@ -105,6 +107,33 @@ pages:
     fid: fidelity
     kind: aircraft
     tail: validation
+  icon: icon.svg
+  assets:
+  - icon.svg
+  - icon.png
+  connect:
+    h1: Подключить Авиатеку к Claude
+    h2: Connect Aviateka to Claude
+    description: 'Как подключить Авиатеку к Claude и другим клиентам MCP: адрес сервера, установка, примеры запросов, инструменты. How to connect Aviateka to Claude and other MCP clients.'
+    lead_ru: Авиатека — сервер MCP. Через него Claude и другие помощники ищут открытые программы для проектирования летательных аппаратов, подбирают цепочки шагов, показывают, насколько программы расходятся с опытом, и считают простые инженерные величины.
+    lead_en: Aviateka is an MCP server. Through it Claude and other assistants find open aircraft-design programs, pick tool chains for a design task, show how far programs are from measurements, and compute simple engineering numbers.
+    note_ru: 'Бесплатный хостинг засыпает через 15 минут без вызовов: первый ответ после паузы — около минуты.'
+    note_en: 'Free hosting sleeps after 15 idle minutes: the first answer after a pause takes about a minute.'
+    examples:
+    - ru: Какие открытые программы подходят для профиля крыла на малых числах Рейнольдса?
+      en: Which open programs suit a wing airfoil at low Reynolds numbers?
+      tool: search_tools
+    - ru: 'С чего начать проект планера: какие программы и в каком порядке?'
+      en: 'Where do I start designing a glider: which programs, in what order?'
+      tool: find_workflows
+    - ru: Какая скорость сваливания у модели 2 кг с крылом 0,4 м² при CLmax 1,1?
+      en: What is the stall speed of a 2 kg model with a 0.4 m² wing and CLmax 1.1?
+      tool: calculate
+    - ru: Насколько XFOIL ошибается в максимуме подъёмной силы?
+      en: How far off is XFOIL on maximum lift?
+      tool: get_validation
+  privacy:
+    updated: '2026-12-15'
 server:
   instructions: 'Aviateka / Авиатека — a curated catalog of open aircraft-design tools (aerodynamics, propellers, stability, flight test, structures, aeroelasticity, MDO) for flying craft of every kind, from aircraft and rotorcraft to balloons, WIG, hydrofoils and civil rockets, with bilingual RU/EN data as of {as_of}. Start with find_workflows for a task or aircraft type, then search_tools / get_tool for details. Check list_gaps before promising that a tool exists; get_validation and list_benchmarks show expected accuracy. Statuses: active = code changed within 365 days; stale = older; unknown = date not checked. Licences marked null were not verified: check the repository. Many tools have an MCP server of their own (XFOIL, OpenVSP, AVL, SU2, TiGL, Aviary, flow5, JSBSim…): search_tools(has_mcp=True) lists them, get_tool shows how to install each. Every tool only reads the catalog: no side effects, no network calls. Long sections (get_process, get_classifier, list_gaps, glossary) answer with an outline first; ask for a part to get details. Answers follow the query''s language (Russian if it has Cyrillic, else English); pass lang=''ru'' or ''en'' to choose.'
   describe:
@@ -225,3 +254,21 @@ server:
     description: 'Prompt template: plan the analysis chain for an aircraft concept using Aviateka.'
     en: 'Plan the design analysis for a {x} with the goal: {goal}. Use find_workflows (aircraft=''{x}''), then get_tool for each step. Prefer active tools, say which tools are stale or unverified, check list_gaps for missing capabilities and list_benchmarks for expected accuracy. End with an ordered plan: step, tool, input, output, acceptance check.'
     ru: 'Спланируй расчёты для аппарата типа {x}, цель: {goal}. Начни с find_workflows (aircraft=''{x}''), затем get_tool по каждому шагу. Предпочитай живые инструменты, отметь устаревшие и непроверенные, проверь list_gaps на отсутствующие возможности и list_benchmarks на ожидаемую точность. В конце — упорядоченный план: шаг, инструмент, вход, выход, критерий приёмки.'
+  title: Aviateka — aircraft design tools
+  remote: https://aviateka-mcp.onrender.com/mcp
+  icon: icon.png
+  titles:
+    get_taxonomy: Catalog taxonomy
+    get_changelog: Catalog changelog
+    search_tools: Search design tools
+    get_tool: Tool card
+    find_workflows: Find design workflows
+    list_gaps: Known gaps
+    get_classifier: Coverage classifier
+    get_process: Design process guide
+    list_benchmarks: Reference benchmarks
+    glossary: Glossary
+    get_case: Design case study
+    calculate: Engineering calculators
+    get_validation: Validation against measurements
+    how_to_contribute: How to contribute
