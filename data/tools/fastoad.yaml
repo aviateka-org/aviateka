@@ -4,7 +4,7 @@ id: fastoad
 name: FAST-OAD
 url: https://github.com/fast-aircraft-design/FAST-OAD
 org: ONERA, ISAE-SUPAERO
-last_commit: '2026-11-12'
+last_commit: '2026-12-19'
 code: Python
 disciplines: [mdo]
 map: [mdo, L0]

@@ -4,7 +4,7 @@ id: openpiv
 name: OpenPIV
 url: https://github.com/OpenPIV/openpiv-python
 org: OpenPIV community (A. Liberzon and others)
-last_commit: '2026-12-05'
+last_commit: '2026-12-17'
 license: GPL-3.0
 code: Python, Cython; a separate MATLAB version
 disciplines: [sysid]

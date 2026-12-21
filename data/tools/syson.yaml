@@ -4,7 +4,7 @@ id: syson
 name: Eclipse SysON
 url: https://github.com/eclipse-syson/syson
 org: Eclipse Foundation (developed by Obeo)
-last_commit: '2026-12-08'
+last_commit: '2026-12-17'
 license: EPL-2.0
 code: Java, TypeScript (web application)
 disciplines: [systems]
