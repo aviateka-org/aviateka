@@ -4,7 +4,7 @@ id: capella
 name: Eclipse Capella
 url: https://github.com/eclipse-capella/capella
 org: Eclipse Foundation (developed by Thales, now with Obeo)
-last_commit: '2026-12-02'
+last_commit: '2026-12-18'
 license: EPL-2.0
 code: Java (Eclipse RCP)
 disciplines: [systems]
