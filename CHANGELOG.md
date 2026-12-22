@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.24.0 — 2026-12-22
+
+- Новая карточка SolidCraft — открытая параметрическая САПР на Rust со встроенным сервером MCP: ИИ-агент строит каркас модели или малого беспилотника (нервюры, лонжероны, отсеки) прямо в открытом окне. Только форма, без аэродинамики; проект молодой (с октября 2026), ограничения — в карточке. 133 программы.
+
+- New card: SolidCraft, open parametric CAD in Rust with a built-in MCP server. An AI agent builds the frame of a model or small drone (ribs, spars, bays) right in the open window. Shape only, no aerodynamics; a young project (since October 2026), limits are on the card. 133 programs.
+
 ## 0.23.1 — 2026-12-09
 
 - Хвосты 0.23.0 закрыты через браузер: лицензии BlendedNet (MIT) и BlendedNet++ (CC0); порядок получения PSU-WOPWOP (анкета, проверка заявок, письмо); у OpenCOPTER уточнено, что цифр сверки с HART II нет нигде; у PHengLEI — доступ только после входа, обязательная ссылка на пакет в публикациях, почта команды. Лицензия PHengLEI по-прежнему не прочитана.
