@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aviateka-mcp"
-version = "0.24.0"
+version = "0.25.0"
 description = "Aviateka: open catalog of design tools for flying craft of every kind (RU/EN) with calculators, as an MCP server"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "LICENSE-DATA.md"]
 requires-python = ">=3.10"
 authors = [{ name = "Aviateka contributors" }]
-dependencies = ["mcp>=1.2"]
+dependencies = ["mcp>=1.2", "techteka>=0.1,<0.2"]
 keywords = ["mcp", "aircraft design", "aerodynamics", "ekranoplan", "wing in ground effect", "hydrofoil", "vortex lattice"]
 classifiers = [
   "Programming Language :: Python :: 3",

@@ -54,7 +54,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml jsonschema build "mcp>=1.2"
+      - run: pip install "techteka>=0.1,<0.2" jsonschema build "mcp>=1.2"
       - name: Версии сходятся во всех файлах / Versions agree in all files
         env:
           V: ${{ needs.decide.outputs.version }}
