@@ -1,0 +1,44 @@
+# Карточка инструмента / tool card. Поля описаны в schema/tool.schema.json
+# Fields are described in schema/tool.schema.json
+id: solidcraft
+name: SolidCraft
+url: https://github.com/tangency-labs/solidcraft
+org: Tangency Labs
+last_commit: '2026-12-22'
+license: MIT OR Apache-2.0
+code: Rust
+disciplines: [geometry, structures]
+map: [geometry, L0]
+fidelity: [L0]
+stages: [preliminary, detail]
+aircraft: [rc, uav, glider]
+summary:
+  ru: 'Открытая параметрическая САПР на Rust: настольное приложение, браузер, командная строка и встроенный сервер MCP. Форматы STEP, IGES, 3MF, STL, OBJ, glTF.'
+  en: 'Open parametric CAD in Rust: desktop app, browser, command line and a built-in MCP server. STEP, IGES, 3MF, STL, OBJ and glTF.'
+use:
+  ru: 'Каркас модели или малого беспилотника — нервюры, лонжероны, фюзеляж, места под электронику — который строит ИИ-агент (Claude Code, Cursor, Codex) прямо в открытом окне, а человек смотрит и поправляет.'
+  en: 'The structure of a model or small drone (ribs, spars, fuselage, bays for the electronics) built by an AI agent (Claude Code, Cursor, Codex) right in the open window while a person watches and corrects.'
+caveat:
+  ru: 'Только форма: аэродинамики нет. Центровку и запас устойчивости проверяйте отдельно (flow5, XFLR5, AVL) — для летающего крыла это главное. Проект молодой (с октября 2026): авторы называют его «ранним, но годным для простых деталей», скругления и булевы операции медленные до нового ядра, файлы новых версий не открываются в старых, сборки не подписаны; около 2 тыс. открытых сообщений об ошибках (22.12.2026).'
+  en: 'Shape only, no aerodynamics. Check the CG and static margin separately (flow5, XFLR5, AVL): for a flying wing that is what decides. Young project (since October 2026): the authors call it "early but usable for simple parts", fillets and booleans are slow until the new kernel, files from newer versions do not open in older ones, builds are unsigned; about 2,000 open bug reports (22.12.2026).'
+sources:
+- https://github.com/tangency-labs/solidcraft
+- https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md
+- https://github.com/tangency-labs/solidcraft/releases
+- https://flaviocopes.com/solidcraft/
+mcp:
+- name: solidcraft-cli mcp
+  url: https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md
+  author: Tangency Labs
+  license: MIT OR Apache-2.0
+  tools: 8
+  updated: '2026-12-22'
+  transport: [stdio, http]
+  needs:
+    ru: 'Установленный SolidCraft (Windows, macOS, Linux). Чтобы агент работал в открытом окне, в приложении включают «Let AI agents connect»; без этого сервер строит модель без окна. Команда solidcraft-cli mcp setup сама прописывает сервер в Claude Code, Claude Desktop, Cursor и других.'
+    en: 'SolidCraft installed (Windows, macOS, Linux). For the agent to work in the open window, turn on "Let AI agents connect" in the app; otherwise the server models without a window. solidcraft-cli mcp setup writes the server into Claude Code, Claude Desktop, Cursor and others.'
+  checked: listed
+  checked_on: '2026-12-22'
+  note:
+    ru: 'Встроен в программу. По умолчанию 8 инструментов (поиск и вызов команд, пакет команд, замеры, разбор модели), с открытым окном — ещё 6. Чтение помечено как безопасное; файлы — только в разрешённых папках; доступ по HTTP — только с этого компьютера и по ключу.'
+    en: 'Built into the app. Eight tools by default (find and call commands, batches, measuring, inspecting the model), six more with the window open. Read tools are marked safe; files only in allowed folders; HTTP only from this machine and with a token.'

@@ -1,4 +1,9 @@
 # Журнал версий, новые сверху / changelog, newest first
+- version: 0.24.0
+  date: '2026-12-22'
+  changes:
+  - ru: 'Новая карточка SolidCraft — открытая параметрическая САПР на Rust со встроенным сервером MCP: ИИ-агент строит каркас модели или малого беспилотника (нервюры, лонжероны, отсеки) прямо в открытом окне. Только форма, без аэродинамики; проект молодой (с октября 2026), ограничения — в карточке. 133 программы.'
+    en: 'New card: SolidCraft, open parametric CAD in Rust with a built-in MCP server. An AI agent builds the frame of a model or small drone (ribs, spars, bays) right in the open window. Shape only, no aerodynamics; a young project (since October 2026), limits are on the card. 133 programs.'
 - version: 0.23.1
   date: '2026-12-09'
   changes:
