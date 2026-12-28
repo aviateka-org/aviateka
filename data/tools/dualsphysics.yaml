@@ -4,7 +4,7 @@ id: dualsphysics
 name: DualSPHysics
 url: https://github.com/DualSPHysics/DualSPHysics
 org: Universidade de Vigo, University of Manchester and partners
-last_commit: '2025-04-16'
+last_commit: '2026-12-15'
 license: LGPL-2.1
 code: C++, CUDA
 disciplines: [hydro]

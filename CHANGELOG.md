@@ -4,6 +4,12 @@
 
 Version MAJOR.MINOR.PATCH. MINOR grows when tools, aircraft types, sections or MCP tools are added. PATCH means data fixes without new sections. MAJOR means breaking changes to the data schema or MCP tool names. Every version is logged with its date and changes.
 
+## 0.24.1 — 2026-12-28
+
+- Робот свежести: новые даты и статусы (35): aerosandbox, aerospace-mcp, ardupilot, aviary, capella, dafoam, dualsphysics, eilmer, fast-uav, fastoad, flow5, fluidx3d, gym-pybullet-drones, jsbsim, kitemodels-jl, nasa-cea, neuralfoil, openmdao, openpiv, openrocket, precice, pterasoftware, px4, pybamm, pycontrails, pycycle, pynastran, pyoptsparse, rcaide, solidcraft, sparta, su2, syson, tigl, tudat.
+
+- Freshness bot: new dates and statuses (35): aerosandbox, aerospace-mcp, ardupilot, aviary, capella, dafoam, dualsphysics, eilmer, fast-uav, fastoad, flow5, fluidx3d, gym-pybullet-drones, jsbsim, kitemodels-jl, nasa-cea, neuralfoil, openmdao, openpiv, openrocket, precice, pterasoftware, px4, pybamm, pycontrails, pycycle, pynastran, pyoptsparse, rcaide, solidcraft, sparta, su2, syson, tigl, tudat.
+
 ## 0.24.0 — 2026-12-22
 
 - Новая карточка SolidCraft — открытая параметрическая САПР на Rust со встроенным сервером MCP: ИИ-агент строит каркас модели или малого беспилотника (нервюры, лонжероны, отсеки) прямо в открытом окне. Только форма, без аэродинамики; проект молодой (с октября 2026), ограничения — в карточке. 133 программы.

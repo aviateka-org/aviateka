@@ -4,7 +4,7 @@ id: aerospace-mcp
 name: aerospace-mcp
 url: https://github.com/cheesejaguar/aerospace-mcp
 org: cheesejaguar
-last_commit: '2026-11-02'
+last_commit: '2026-12-11'
 license: MIT
 code: Python, Rust
 disciplines: [aero, airfoil, propulsion, stability, flightsim]
@@ -27,7 +27,7 @@ mcp:
   author: cheesejaguar
   license: MIT
   tools: 47
-  updated: '2026-11-02'
+  updated: '2026-12-11'
   transport: [stdio, http]
   install: uvx aerospace-mcp
   needs:
