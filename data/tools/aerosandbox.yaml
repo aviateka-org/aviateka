@@ -4,7 +4,7 @@ id: aerosandbox
 name: AeroSandbox
 url: https://github.com/peterdsharpe/AeroSandbox
 org: P. Sharpe (MIT)
-last_commit: '2026-10-07'
+last_commit: '2026-12-28'
 license: MIT
 code: Python
 disciplines: [mdo, aero, structures, propulsion, stability]

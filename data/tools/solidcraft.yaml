@@ -4,7 +4,7 @@ id: solidcraft
 name: SolidCraft
 url: https://github.com/tangency-labs/solidcraft
 org: Tangency Labs
-last_commit: '2026-12-22'
+last_commit: '2026-12-28'
 license: MIT OR Apache-2.0
 code: Rust
 disciplines: [geometry, structures]
@@ -32,7 +32,7 @@ mcp:
   author: Tangency Labs
   license: MIT OR Apache-2.0
   tools: 8
-  updated: '2026-12-22'
+  updated: '2026-12-28'
   transport: [stdio, http]
   needs:
     ru: 'Установленный SolidCraft (Windows, macOS, Linux). Чтобы агент работал в открытом окне, в приложении включают «Let AI agents connect»; без этого сервер строит модель без окна. Команда solidcraft-cli mcp setup сама прописывает сервер в Claude Code, Claude Desktop, Cursor и других.'

@@ -4,7 +4,7 @@ id: rcaide
 name: RCAIDE
 url: https://github.com/leadsgroup/RCAIDE_LEADS
 org: LEADS group
-last_commit: '2026-07-25'
+last_commit: '2026-12-16'
 code: Python
 disciplines: [mdo]
 map: [mdo, L0]

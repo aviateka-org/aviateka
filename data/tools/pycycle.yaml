@@ -4,7 +4,7 @@ id: pycycle
 name: pyCycle
 url: https://github.com/OpenMDAO/pyCycle
 org: NASA Glenn Research Center (OpenMDAO team)
-last_commit: '2026-05-20'
+last_commit: '2026-12-22'
 license: Apache-2.0
 code: Python (OpenMDAO)
 disciplines: [propulsion, mdo]
